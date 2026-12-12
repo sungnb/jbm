@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <title>재방문</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- 상단 고정 -->
+    <header class="top-header">
+
+      <h1>재방문</h1>
+
+      <button id="settingsButton" type="button">
+        <span>⚙</span>
+        설정
+      </button>
+
+    </header>
+
+
+    <!-- 설정 영역 -->
+    <section id="settingsPanel" hidden>
+      <h2>설정</h2>
+    </section>
+
+
+    <!-- 가운데 화면 -->
+    <main class="main-content">
+
+      <!-- 재방문 화면 -->
+      <section id="pageRevisit" class="page active">
+
+        <div class="page-heading">
+          <h2>재방문</h2>
+          <p>재방문 대상을 관리합니다.</p>
+        </div>
+
+        <div id="revisitEmptyState" class="empty-state">
+
+          <div class="empty-icon">♧</div>
+
+          <p>등록된 재방문이 없습니다.</p>
+
+          <span>
+            아래 추가 버튼을 눌러 재방문 대상을 등록하세요.
+          </span>
+
+        </div>
+
+        <div id="revisitList"></div>
+
+      </section>
+
+
+      <!-- 추가 화면 -->
+      <section id="pageAdd" class="page" hidden>
+
+        <div class="page-heading">
+          <h2>추가</h2>
+          <p>새로운 재방문 대상을 등록합니다.</p>
+        </div>
+
+      </section>
+
+
+      <!-- 기록 화면 -->
+      <section id="pageRecords" class="page" hidden>
+
+        <div class="page-heading">
+          <h2>기록</h2>
+          <p>방문 기록을 확인합니다.</p>
+        </div>
+
+        <div class="empty-state">
+          <p>아직 기록이 없습니다.</p>
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- 하단 고정 메뉴 -->
+    <nav class="bottom-nav">
+
+      <button type="button" id="addNavButton"
+              data-target="add">
+
+        <span class="nav-icon">＋</span>
+        <span>추가</span>
+
+      </button>
+
+
+      <button type="button" id="revisitNavButton"
+              class="active" data-target="revisit">
+
+        <span class="nav-icon">♧</span>
+        <span>재방문</span>
+
+      </button>
+
+
+      <button type="button" id="recordsNavButton"
+              data-target="records">
+
+        <span class="nav-icon">☷</span>
+        <span>기록</span>
+
+      </button>
+
+    </nav>
+
+  </div>
+
+</body>
+</html>
