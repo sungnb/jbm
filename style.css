@@ -393,3 +393,29 @@ body.dark .nav-button.active {
 body.dark .owner-category-item label {
   color: #dce3eb;
 }
+
+/* =========================
+   날짜와 구분이 화면 밖으로 나가지 않도록
+========================= */
+
+.record-top {
+  width: 100%;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.tag {
+  min-width: 0;
+  font-size: 15px;
+}
+
+.record-date {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.record-source {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
