@@ -142,12 +142,15 @@ document.addEventListener("DOMContentLoaded", function () {
           memo: document.getElementById("ownerMemo").value
         };
 
-        const response = await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify(data)
-        });
+       const response = await fetch(SCRIPT_URL, {
+  method: "POST",
+  headers: {
+    "Content-Type": "text/plain;charset=utf-8"
+  },
+  body: JSON.stringify(data)
+});
 
-        const result = await response.json();
+const result = await response.json();
 
         if (!result.success) {
   throw new Error(
