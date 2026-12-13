@@ -1,129 +1,143 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#18324a">
   <title>재방문</title>
-
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
-
 <body>
 
-  <div class="app">
+  <header class="header">
+    <div class="header-title">재방문</div>
+    <button class="setting-button" id="settingButton">설정</button>
+  </header>
 
-    <!-- 상단 고정 -->
-    <header class="top-header">
+  <main class="main-content">
 
-      <h1>재방문</h1>
-
-      <button id="settingsButton" type="button">
-        <span>⚙</span>
-        설정
-      </button>
-
-    </header>
-
-
-    <!-- 설정 영역 -->
-    <section id="settingsPanel" hidden>
-      <h2>설정</h2>
+    <!-- 재방문 화면 -->
+    <section id="pageRevisit" class="page">
+      <div class="page-heading">재방문</div>
+      <p class="page-description">등록된 집주인을 찾아보세요.</p>
     </section>
 
+    <!-- 추가 화면 -->
+    <section id="pageAdd" class="page hidden">
+      <div class="page-heading">새 집주인 등록</div>
+      <p class="page-description">새로운 집주인의 정보를 입력해 주세요.</p>
 
-    <!-- 가운데 화면 -->
-    <main class="main-content">
+      <form id="addForm">
 
-      <!-- 재방문 화면 -->
-      <section id="pageRevisit" class="page active">
-
-        <div class="page-heading">
-          <h2>재방문</h2>
-          <p>재방문 대상을 관리합니다.</p>
+        <div class="form-group">
+          <label for="ownerCategory">집주인 구분</label>
+          <input
+            type="text"
+            id="ownerCategory"
+            placeholder="예: 화요일 123"
+            required
+          >
         </div>
 
-        <div id="revisitEmptyState" class="empty-state">
-
-          <div class="empty-icon">♧</div>
-
-          <p>등록된 재방문이 없습니다.</p>
-
-          <span>
-            아래 추가 버튼을 눌러 재방문 대상을 등록하세요.
-          </span>
-
+        <div class="form-group">
+          <label for="ownerInfo">집주인 정보</label>
+          <input
+            type="text"
+            id="ownerInfo"
+            placeholder="예: 여자 50~60대"
+          >
         </div>
 
-        <div id="revisitList"></div>
-
-      </section>
-
-
-      <!-- 추가 화면 -->
-      <section id="pageAdd" class="page" hidden>
-
-        <div class="page-heading">
-          <h2>추가</h2>
-          <p>새로운 재방문 대상을 등록합니다.</p>
+        <div class="form-group">
+          <label for="visitDate">최근 방문날짜</label>
+          <input
+            type="date"
+            id="visitDate"
+            required
+          >
         </div>
 
-      </section>
-
-
-      <!-- 기록 화면 -->
-      <section id="pageRecords" class="page" hidden>
-
-        <div class="page-heading">
-          <h2>기록</h2>
-          <p>방문 기록을 확인합니다.</p>
+        <div class="form-group">
+          <label for="ownerPhoto">사진</label>
+          <input
+            type="file"
+            id="ownerPhoto"
+            accept="image/*"
+          >
+          <div id="photoPreview" class="photo-preview">
+            사진을 선택하면 여기에 표시됩니다.
+          </div>
         </div>
 
-        <div class="empty-state">
-          <p>아직 기록이 없습니다.</p>
+        <div class="form-group">
+          <label for="ownerAddress">주소</label>
+          <textarea
+            id="ownerAddress"
+            rows="2"
+            placeholder="주소를 입력해 주세요."
+          ></textarea>
         </div>
 
-      </section>
+        <div class="form-group">
+          <label for="visitContent">첫 방문내용</label>
+          <textarea
+            id="visitContent"
+            rows="4"
+            placeholder="방문한 내용이나 대화를 기록해 주세요."
+          ></textarea>
+        </div>
 
-    </main>
+        <div class="form-group">
+          <label for="ownerPhone">전화번호</label>
+          <input
+            type="tel"
+            id="ownerPhone"
+            placeholder="전화번호를 입력해 주세요."
+          >
+        </div>
 
+        <div class="form-group">
+          <label for="ownerMemo">비고</label>
+          <textarea
+            id="ownerMemo"
+            rows="3"
+            placeholder="추가로 기록할 내용을 입력해 주세요."
+          ></textarea>
+        </div>
 
-    <!-- 하단 고정 메뉴 -->
-    <nav class="bottom-nav">
+        <button type="submit" class="save-button">
+          등록하기
+        </button>
 
-      <button type="button" id="addNavButton"
-              data-target="add">
+      </form>
+    </section>
 
-        <span class="nav-icon">＋</span>
-        <span>추가</span>
+    <!-- 기록 화면 -->
+    <section id="pageRecords" class="page hidden">
+      <div class="page-heading">기록</div>
+      <p class="page-description">저장된 방문 기록을 확인합니다.</p>
+    </section>
 
-      </button>
+  </main>
 
+  <nav class="bottom-nav">
+    <button class="nav-button" data-page="pageAdd">
+      <span>＋</span>
+      추가
+    </button>
 
-      <button type="button" id="revisitNavButton"
-              class="active" data-target="revisit">
+    <button class="nav-button active" data-page="pageRevisit">
+      <span>↻</span>
+      재방문
+    </button>
 
-        <span class="nav-icon">♧</span>
-        <span>재방문</span>
+    <button class="nav-button" data-page="pageRecords">
+      <span>▤</span>
+      기록
+    </button>
+  </nav>
 
-      </button>
-
-
-      <button type="button" id="recordsNavButton"
-              data-target="records">
-
-        <span class="nav-icon">☷</span>
-        <span>기록</span>
-
-      </button>
-
-    </nav>
-
-  </div>
-
+  <script src="script.js"></script>
 </body>
 </html>
