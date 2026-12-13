@@ -160,9 +160,8 @@ const result = await response.json();
   );
 }
 
-        alert("집주인 정보가 저장되었습니다.");
-
-        this.reset();
+       alert(result.message || "집주인 정보가 저장되었습니다.");
+this.reset();
 
         photoPreview.textContent =
           "사진을 선택하면 여기에 표시됩니다.";
