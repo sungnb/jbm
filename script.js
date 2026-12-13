@@ -105,13 +105,65 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   );
 
-  // 설정 버튼
-  document.getElementById("settingButton").addEventListener(
-    "click",
-    function () {
-      alert("설정 기능은 다음 단계에서 추가하겠습니다.");
+   // 설정 기능
+  const settingButton = document.getElementById("settingButton");
+  const settingsPanel = document.getElementById("settingsPanel");
+  const lightTheme = document.getElementById("lightTheme");
+  const darkTheme = document.getElementById("darkTheme");
+  const fontMinus = document.getElementById("fontMinus");
+  const fontPlus = document.getElementById("fontPlus");
+  const fontSizeDisplay = document.getElementById("fontSizeDisplay");
+
+  let fontSize = Number(localStorage.getItem("revisitFontSize")) || 100;
+
+  // 설정 창 열기 / 닫기
+  settingButton.addEventListener("click", function () {
+    settingsPanel.classList.toggle("show");
+  });
+
+  // 화면 테마 적용
+  function setTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+
+    lightTheme.classList.toggle("active", theme === "light");
+    darkTheme.classList.toggle("active", theme === "dark");
+
+    localStorage.setItem("revisitTheme", theme);
+  }
+
+  lightTheme.addEventListener("click", function () {
+    setTheme("light");
+  });
+
+  darkTheme.addEventListener("click", function () {
+    setTheme("dark");
+  });
+
+  // 글자 크기 적용
+  function updateFontSize() {
+    fontSizeDisplay.textContent = fontSize + "%";
+    document.body.style.zoom = fontSize + "%";
+
+    localStorage.setItem("revisitFontSize", fontSize);
+  }
+
+  fontMinus.addEventListener("click", function () {
+    if (fontSize > 80) {
+      fontSize -= 10;
+      updateFontSize();
     }
-  );
+  });
+
+  fontPlus.addEventListener("click", function () {
+    if (fontSize < 150) {
+      fontSize += 10;
+      updateFontSize();
+    }
+  });
+
+  // 저장된 설정 불러오기
+  setTheme(localStorage.getItem("revisitTheme") || "light");
+  updateFontSize();
 
   // 처음 화면
   showPage("pageRevisit");
