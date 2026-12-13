@@ -487,3 +487,163 @@ body {
 .page {
   touch-action: pan-y;
 }
+
+/* =========================
+   재방문 집주인 목록
+========================= */
+
+#ownerList {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* 집주인 한 명의 목록 */
+.owner-list-item {
+  width: 100%;
+  height: 124px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #d9dfe5;
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  grid-template-rows: 1fr 1fr;
+  column-gap: 12px;
+  align-items: center;
+  background: white;
+}
+
+/* 목록 사진 */
+.owner-list-photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+/* 집주인 목록 제목 */
+.owner-list-title {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #253443;
+  text-align: left;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 주소 및 간단한 정보 */
+.owner-list-summary {
+  width: 100%;
+  color: #337fc0;
+  font-size: 14px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 상세 정보 */
+.owner-detail {
+  grid-column: 1 / 3;
+  width: 100%;
+  padding: 14px;
+  background: #f4f6f8;
+  border-radius: 10px;
+  overflow-y: auto;
+}
+
+/* 상세 사진 */
+.owner-detail-photo {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 12px;
+  border-radius: 8px;
+}
+
+/* 상세 정보 한 줄 */
+.owner-detail-line {
+  padding: 8px 0;
+  border-bottom: 1px solid #dce2e8;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 수정 입력 항목 */
+.owner-edit-field {
+  margin-bottom: 14px;
+}
+
+.owner-edit-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.owner-edit-field input,
+.owner-edit-field select,
+.owner-edit-field textarea {
+  width: 100%;
+  border: 2px solid #66839d;
+  border-radius: 8px;
+  padding: 10px;
+  background: white;
+  color: #253443;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+/* 수정 및 저장 버튼 */
+.owner-edit-button,
+.owner-save-button {
+  width: 100%;
+  height: 46px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #3374a9;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 어두운 화면 */
+body.dark .owner-list-item {
+  background: #20242d;
+  border-color: #363c47;
+}
+
+body.dark .owner-list-title {
+  color: #f1f3f6;
+}
+
+body.dark .owner-list-summary {
+  color: #82b8ed;
+}
+
+body.dark .owner-detail {
+  background: #252b35;
+}
+
+body.dark .owner-detail-line {
+  border-color: #414957;
+  color: #e8edf3;
+}
+
+body.dark .owner-edit-field label {
+  color: #e8edf3;
+}
+
+body.dark .owner-edit-field input,
+body.dark .owner-edit-field select,
+body.dark .owner-edit-field textarea {
+  background: #20242d;
+  color: white;
+  border-color: #3374a9;
+}
