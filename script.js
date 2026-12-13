@@ -19,9 +19,13 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelector(".main-content").scrollTop = 0;
   }
 
-  navButtons.forEach(function (button) {
+   navButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       showPage(button.dataset.page);
+
+      if (button.dataset.page === "pageRevisit") {
+        loadOwnerList();
+      }
     });
   });
 
@@ -95,8 +99,338 @@ document.addEventListener("DOMContentLoaded", function () {
   // 집주인 정보 구글 스프레드시트 저장
   // =========================
 
-  const SCRIPT_URL =
+   const SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbwU2KN_lvqC5cGHnHDlx09KnAUHm4GMfkjxJ2ztruonZiqtf2XufRpj8W6W1C-JUcPS/exec";
+
+  // =========================
+  // 집주인 목록 불러오기
+  // =========================
+
+  const ownerList = document.getElementById("ownerList");
+
+  function loadOwnerList() {
+    ownerList.textContent = "집주인 목록을 불러오는 중입니다.";
+
+    const callbackName =
+      "revisitListCallback_" + Date.now();
+
+    const script = document.createElement("script");
+
+    window[callbackName] = function (result) {
+      delete window[callbackName];
+      script.remove();
+
+      if (!result.success) {
+        ownerList.textContent =
+          result.message || "목록을 불러오지 못했습니다.";
+        return;
+      }
+
+      renderOwnerList(result.records || []);
+    };
+
+    script.onerror = function () {
+      delete window[callbackName];
+      script.remove();
+
+      ownerList.textContent =
+        "목록을 불러오지 못했습니다. 연결을 확인해 주세요.";
+    };
+
+    script.src =
+      SCRIPT_URL +
+      "?action=list&callback=" +
+      callbackName;
+
+    document.body.appendChild(script);
+  }
+
+  // =========================
+  // 날짜 형식 변환
+  // =========================
+
+  function convertDateForInput(value) {
+    if (!value) return "";
+
+    const match = String(value).match(
+      /^(\d{4})[.년/-]\s*(\d{1,2})[.월/-]\s*(\d{1,2})/
+    );
+
+    if (match) {
+      return (
+        match[1] + "-" +
+        String(match[2]).padStart(2, "0") + "-" +
+        String(match[3]).padStart(2, "0")
+      );
+    }
+
+    return "";
+  }
+
+  // =========================
+  // 집주인 목록 표시
+  // =========================
+
+  function renderOwnerList(records) {
+    ownerList.innerHTML = "";
+
+    if (records.length === 0) {
+      ownerList.textContent =
+        "등록된 집주인이 없습니다.";
+      return;
+    }
+
+    records.forEach(function (record, index) {
+
+      const rowNumber = index + 2;
+
+      const item = document.createElement("div");
+      item.className = "owner-list-item";
+
+      const title = document.createElement("button");
+      title.type = "button";
+      title.className = "owner-list-title";
+
+      title.textContent =
+        record[0] + " · " +
+        record[1] + "구역 · " +
+        record[2];
+
+      const summary = document.createElement("div");
+      summary.className = "owner-list-summary";
+      summary.textContent =
+        record[5] || "주소 정보 없음";
+
+      const detail = document.createElement("div");
+      detail.className = "owner-detail";
+      detail.hidden = true;
+
+      title.addEventListener("click", function () {
+        detail.hidden = !detail.hidden;
+      });
+
+      item.appendChild(title);
+      item.appendChild(summary);
+      item.appendChild(detail);
+
+      ownerList.appendChild(item);
+
+      renderOwnerDetail(detail, record, rowNumber);
+    });
+  }
+
+  // =========================
+  // 상세 정보 표시
+  // =========================
+
+  function renderOwnerDetail(container, record, rowNumber) {
+
+    container.innerHTML = "";
+
+    const labels = [
+      "요일",
+      "구역번호",
+      "집주인 정보",
+      "최근 방문날짜",
+      "주소",
+      "방문내용",
+      "전화번호",
+      "비고"
+    ];
+
+    const values = [
+      record[0],
+      record[1],
+      record[2],
+      record[3],
+      record[5],
+      record[6],
+      record[7],
+      record[8]
+    ];
+
+    if (record[4]) {
+      const image = document.createElement("img");
+      image.src = record[4];
+      image.alt = "집주인 사진";
+      image.className = "owner-detail-photo";
+      container.appendChild(image);
+    }
+
+    labels.forEach(function (label, index) {
+      const line = document.createElement("div");
+      line.className = "owner-detail-line";
+
+      const name = document.createElement("strong");
+      name.textContent = label + " : ";
+
+      const value = document.createElement("span");
+      value.textContent = values[index] || "";
+
+      line.appendChild(name);
+      line.appendChild(value);
+      container.appendChild(line);
+    });
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = "수정";
+    editButton.className = "owner-edit-button";
+
+    container.appendChild(editButton);
+
+    editButton.addEventListener("click", function () {
+      renderOwnerEdit(container, record, rowNumber);
+    });
+  }
+
+  // =========================
+  // 집주인 정보 수정 화면
+  // =========================
+
+  function renderOwnerEdit(container, record, rowNumber) {
+
+    container.innerHTML = "";
+
+    const fields = [
+      { label: "요일", value: record[0], type: "select",
+        options: ["화요일", "수요일", "목요일", "금요일", "토요일", "일요일"] },
+      { label: "구역번호", value: record[1], type: "number" },
+      { label: "집주인 정보", value: record[2], type: "text" },
+      { label: "최근 방문날짜", value: convertDateForInput(record[3]), type: "date" },
+      { label: "주소", value: record[5], type: "textarea" },
+      { label: "방문내용", value: record[6], type: "textarea" },
+      { label: "전화번호", value: record[7], type: "tel" },
+      { label: "비고", value: record[8], type: "textarea" }
+    ];
+
+    const inputs = [];
+
+    fields.forEach(function (field) {
+
+      const group = document.createElement("div");
+      group.className = "owner-edit-field";
+
+      const label = document.createElement("label");
+      label.textContent = field.label;
+
+      let input;
+
+      if (field.type === "select") {
+        input = document.createElement("select");
+
+        field.options.forEach(function (optionValue) {
+          const option = document.createElement("option");
+          option.value = optionValue;
+          option.textContent = optionValue;
+          input.appendChild(option);
+        });
+
+      } else if (field.type === "textarea") {
+        input = document.createElement("textarea");
+        input.rows = 3;
+
+      } else {
+        input = document.createElement("input");
+        input.type = field.type;
+      }
+
+      input.value = field.value || "";
+
+      group.appendChild(label);
+      group.appendChild(input);
+      container.appendChild(group);
+
+      inputs.push(input);
+    });
+
+    const photoLabel = document.createElement("label");
+    photoLabel.textContent = "사진 변경";
+
+    const photoInput = document.createElement("input");
+    photoInput.type = "file";
+    photoInput.accept = "image/*";
+
+    container.appendChild(photoLabel);
+    container.appendChild(photoInput);
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.textContent = "저장";
+    saveButton.className = "owner-save-button";
+
+    container.appendChild(saveButton);
+
+    saveButton.addEventListener("click", async function () {
+
+      saveButton.disabled = true;
+      saveButton.textContent = "저장 중...";
+
+      try {
+
+        let photoData = "";
+
+        if (photoInput.files[0]) {
+          photoData = await new Promise(function (resolve, reject) {
+            const reader = new FileReader();
+
+            reader.onload = function () {
+              resolve(reader.result);
+            };
+
+            reader.onerror = reject;
+
+            reader.readAsDataURL(photoInput.files[0]);
+          });
+        }
+
+        const data = {
+          action: "updateOwner",
+          rowNumber: rowNumber,
+          ownerDay: inputs[0].value,
+          ownerNumber: inputs[1].value,
+          ownerInfo: inputs[2].value,
+          visitDate: inputs[3].value,
+          ownerAddress: inputs[4].value,
+          visitContent: inputs[5].value,
+          ownerPhone: inputs[6].value,
+          ownerMemo: inputs[7].value,
+          photo: photoData
+        };
+
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error(result.message || "수정에 실패했습니다.");
+        }
+
+        alert(result.message || "수정되었습니다.");
+
+        loadOwnerList();
+
+      } catch (error) {
+
+        alert(
+          "수정에 실패했습니다.\n\n" +
+          error.message
+        );
+
+        saveButton.disabled = false;
+        saveButton.textContent = "저장";
+      }
+    });
+  }
+
+  // 재방문 화면을 처음 열 때 목록 불러오기
+  loadOwnerList();
 
   document.getElementById("addForm").addEventListener(
     "submit",
@@ -160,8 +494,11 @@ const result = await response.json();
   );
 }
 
-       alert(result.message || "집주인 정보가 저장되었습니다.");
-this.reset();
+             alert(result.message || "집주인 정보가 저장되었습니다.");
+
+        this.reset();
+
+        loadOwnerList();
 
         photoPreview.textContent =
           "사진을 선택하면 여기에 표시됩니다.";
