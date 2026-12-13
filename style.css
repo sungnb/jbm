@@ -306,3 +306,90 @@ body.dark .record-theme-btn.active {
   background: #302b50;
   color: white;
 }
+
+/* =========================
+   어두운 화면 전체 적용
+========================= */
+
+body.dark {
+  background: #171b22;
+  color: #e8edf3;
+}
+
+/* 상단 */
+body.dark .header {
+  background: #20242d;
+  color: white;
+}
+
+/* 본문 */
+body.dark .main-content {
+  background: #171b22;
+}
+
+body.dark .page-heading {
+  color: #f1f3f6;
+}
+
+body.dark .page-description {
+  color: #a0aab5;
+}
+
+/* 입력 항목 제목 */
+body.dark .form-group label {
+  color: #dce3eb;
+}
+
+/* 입력창 */
+body.dark .form-group input,
+body.dark .form-group textarea,
+body.dark .owner-category-item input,
+body.dark .owner-category-item select {
+  background: #252b35;
+  color: #f1f3f6;
+  border-color: #414957;
+}
+
+/* 드롭다운 */
+body.dark select {
+  color-scheme: dark;
+}
+
+/* 입력창 선택 시 */
+body.dark .form-group input:focus,
+body.dark .form-group textarea:focus {
+  border-color: #8d7cf5;
+  box-shadow: 0 0 0 2px rgba(141, 124, 245, 0.15);
+}
+
+/* 사진 미리보기 */
+body.dark .photo-preview {
+  background: #252b35;
+  border-color: #414957;
+  color: #a0aab5;
+}
+
+/* 등록 버튼 */
+body.dark .save-button {
+  background: #455a64;
+  color: white;
+}
+
+/* 하단 메뉴 */
+body.dark .bottom-nav {
+  background: #20242d;
+  border-color: #363c47;
+}
+
+body.dark .nav-button {
+  color: #929daa;
+}
+
+body.dark .nav-button.active {
+  color: #a99bff;
+}
+
+/* 집주인 구분 */
+body.dark .owner-category-item label {
+  color: #dce3eb;
+}
