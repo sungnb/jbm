@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
   const pages = document.querySelectorAll(".page");
@@ -151,10 +150,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const result = await response.json();
 
         if (!result.success) {
-          throw new Error(
-            result.message || "저장하지 못했습니다."
-          );
-        }
+  throw new Error(
+    typeof result.message === "string"
+      ? result.message
+      : JSON.stringify(result)
+  );
+}
 
         alert("집주인 정보가 저장되었습니다.");
 
