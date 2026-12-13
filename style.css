@@ -422,3 +422,43 @@ body.dark .owner-category-item label {
   margin: 0;
   padding: 0;
 }
+
+/* =========================
+   집주인 구분 및 집주인 정보 박스 통일
+========================= */
+
+/* 밝은 화면 */
+body:not(.dark) .owner-category-item input,
+body:not(.dark) .owner-category-item select,
+body:not(.dark) #ownerGender,
+body:not(.dark) #ownerAge {
+  width: 100%;
+  height: 49px;
+  min-height: 49px;
+  box-sizing: border-box;
+  border: 5px solid #66839d !important;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 16px;
+}
+
+/* 어두운 화면 */
+body.dark .owner-category-item input,
+body.dark .owner-category-item select,
+body.dark #ownerGender,
+body.dark #ownerAge {
+  width: 100%;
+  height: 49px;
+  min-height: 49px;
+  box-sizing: border-box;
+  border: 5px solid #3374a9 !important;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 16px;
+}
+
+/* 성별·연령 선택 박스 너비 통일 */
+#ownerGender,
+#ownerAge {
+  display: block;
+}
