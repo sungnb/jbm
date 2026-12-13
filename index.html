@@ -31,14 +31,34 @@
       <form id="addForm">
 
         <div class="form-group">
-          <label for="ownerCategory">집주인 구분</label>
-          <input
-            type="text"
-            id="ownerCategory"
-            placeholder="예: 화요일 123"
-            required
-          >
-        </div>
+  <label>집주인 구분</label>
+
+  <div class="owner-category-row">
+    <div class="owner-category-item">
+      <label for="ownerDay">요일 (A열)</label>
+      <select id="ownerDay" required>
+        <option value="">요일 선택</option>
+        <option value="화요일">화요일</option>
+        <option value="수요일">수요일</option>
+        <option value="목요일">목요일</option>
+        <option value="금요일">금요일</option>
+        <option value="토요일">토요일</option>
+        <option value="일요일">일요일</option>
+      </select>
+    </div>
+
+    <div class="owner-category-item">
+      <label for="ownerNumber">구역번호 (B열)</label>
+      <input
+        type="number"
+        id="ownerNumber"
+        placeholder="예: 123"
+        inputmode="numeric"
+        required
+      >
+    </div>
+  </div>
+</div>
 
         <div class="form-group">
           <label for="ownerInfo">집주인 정보</label>
