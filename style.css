@@ -462,3 +462,15 @@ body.dark #ownerAge {
 #ownerAge {
   display: block;
 }
+
+/* 휴대폰 세 화면에서 두 손가락 확대·축소 방지 */
+html,
+body {
+  touch-action: pan-y;
+  overscroll-behavior: none;
+}
+
+.main-content,
+.page {
+  touch-action: pan-y;
+}
