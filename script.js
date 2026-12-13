@@ -40,6 +40,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
   setToday();
 
+  // 집주인 정보: 성별 + 연령 연결
+  function updateOwnerInfo() {
+    const gender = document.getElementById("ownerGender").value;
+    const age = document.getElementById("ownerAge").value;
+
+    document.getElementById("ownerInfo").value =
+      [gender, age].filter(Boolean).join(" ");
+  }
+
+  document.getElementById("ownerGender").addEventListener(
+    "change",
+    updateOwnerInfo
+  );
+
+  document.getElementById("ownerAge").addEventListener(
+    "change",
+    updateOwnerInfo
+  );
+
   // 사진 미리보기
   const ownerPhoto = document.getElementById("ownerPhoto");
   const photoPreview = document.getElementById("photoPreview");
