@@ -494,12 +494,23 @@ const result = await response.json();
   );
 }
 
-             alert(result.message || "집주인 정보가 저장되었습니다.");
+    alert(result.message || "집주인 정보가 저장되었습니다.");
 
-        this.reset();
+this.reset();
 
-        loadOwnerList();
+photoPreview.textContent =
+  "사진을 선택하면 여기에 표시됩니다.";
 
+setToday();
+
+document.getElementById("ownerInfo").value = "";
+
+// 재방문 화면으로 이동
+showPage("pageRevisit");
+
+// 저장된 최신 목록 다시 불러오기
+loadOwnerList();
+        
         photoPreview.textContent =
           "사진을 선택하면 여기에 표시됩니다.";
 
