@@ -188,3 +188,31 @@ body {
 .nav-button.active {
   color: #3374a9;
 }
+
+.owner-category-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.owner-category-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.owner-category-item label {
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.owner-category-item input,
+.owner-category-item select {
+  width: 100%;
+  height: 49px;
+  border: 1px solid #d8e0e7;
+  border-radius: 11px;
+  background: white;
+  color: #253443;
+  padding: 0 10px;
+  font-size: 16px;
+}
