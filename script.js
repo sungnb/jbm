@@ -92,16 +92,93 @@ document.addEventListener("DOMContentLoaded", function () {
     reader.readAsDataURL(file);
   });
 
-  // 등록 버튼
+  // =========================
+  // 집주인 정보 구글 스프레드시트 저장
+  // =========================
+
+  const SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbwU2KN_lvqC5cGHnHDlx09KnAUHm4GMfkjxJ2ztruonZiqtf2XufRpj8W6W1C-JUcPS/exec";
+
   document.getElementById("addForm").addEventListener(
     "submit",
-    function (event) {
+    async function (event) {
       event.preventDefault();
 
-      alert(
-        "입력 화면이 완성되었습니다.\n\n" +
-        "다음 단계에서 구글 스프레드시트 저장 기능을 연결하겠습니다."
+      const submitButton = this.querySelector(
+        'button[type="submit"]'
       );
+
+      submitButton.disabled = true;
+      submitButton.textContent = "저장 중...";
+
+      try {
+        const photoFile = ownerPhoto.files[0];
+
+        let photoData = "";
+
+        if (photoFile) {
+          photoData = await new Promise(function (resolve, reject) {
+            const reader = new FileReader();
+
+            reader.onload = function () {
+              resolve(reader.result);
+            };
+
+            reader.onerror = reject;
+
+            reader.readAsDataURL(photoFile);
+          });
+        }
+
+        const data = {
+          action: "saveOwner",
+          day: document.getElementById("ownerDay").value,
+          number: document.getElementById("ownerNumber").value,
+          ownerInfo: document.getElementById("ownerInfo").value,
+          visitDate: visitDate.value,
+          photo: photoData,
+          address: document.getElementById("ownerAddress").value,
+          content: document.getElementById("visitContent").value,
+          phone: document.getElementById("ownerPhone").value,
+          memo: document.getElementById("ownerMemo").value
+        };
+
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error(
+            result.message || "저장하지 못했습니다."
+          );
+        }
+
+        alert("집주인 정보가 저장되었습니다.");
+
+        this.reset();
+
+        photoPreview.textContent =
+          "사진을 선택하면 여기에 표시됩니다.";
+
+        setToday();
+
+        document.getElementById("ownerInfo").value = "";
+
+      } catch (error) {
+        console.error("저장 오류:", error);
+
+        alert(
+          "저장에 실패했습니다.\n\n" +
+          "오류 내용: " + error.message
+        );
+
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "저장하기";
+      }
     }
   );
 
