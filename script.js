@@ -1,126 +1,100 @@
-/* =====================================
-   재방문 앱 기본 스크립트
-===================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  /* ---------------------------------
-     화면 요소
-  --------------------------------- */
+  const pages = document.querySelectorAll(".page");
+  const navButtons = document.querySelectorAll(".nav-button");
 
-  const settingsButton =
-    document.getElementById("settingsButton");
+  // 화면 전환
+  function showPage(pageId) {
+    pages.forEach(function (page) {
+      page.classList.toggle("hidden", page.id !== pageId);
+    });
 
-  const settingsPanel =
-    document.getElementById("settingsPanel");
-
-  const addNavButton =
-    document.getElementById("addNavButton");
-
-  const revisitNavButton =
-    document.getElementById("revisitNavButton");
-
-  const recordsNavButton =
-    document.getElementById("recordsNavButton");
-
-
-  /* ---------------------------------
-     화면 전환
-  --------------------------------- */
-
-  const pages = {
-    add: document.getElementById("pageAdd"),
-    revisit: document.getElementById("pageRevisit"),
-    records: document.getElementById("pageRecords")
-  };
-
-  const navButtons = {
-    add: addNavButton,
-    revisit: revisitNavButton,
-    records: recordsNavButton
-  };
-
-
-  function showPage(pageName) {
-
-    Object.keys(pages).forEach(function (name) {
-
-      pages[name].hidden = name !== pageName;
-
-      pages[name].classList.toggle(
+    navButtons.forEach(function (button) {
+      button.classList.toggle(
         "active",
-        name === pageName
+        button.dataset.page === pageId
       );
-
-      navButtons[name].classList.toggle(
-        "active",
-        name === pageName
-      );
-
-      if (name === pageName) {
-        navButtons[name].setAttribute(
-          "aria-current",
-          "page"
-        );
-      } else {
-        navButtons[name].removeAttribute(
-          "aria-current"
-        );
-      }
-
     });
 
     document.querySelector(".main-content").scrollTop = 0;
-
-    settingsPanel.hidden = true;
-
-    settingsButton.setAttribute(
-      "aria-expanded",
-      "false"
-    );
-
   }
 
-
-  /* ---------------------------------
-     하단 메뉴 버튼
-  --------------------------------- */
-
-  addNavButton.addEventListener("click", function () {
-    showPage("add");
+  navButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      showPage(button.dataset.page);
+    });
   });
 
-  revisitNavButton.addEventListener("click", function () {
-    showPage("revisit");
+  // 최근 방문날짜 기본값: 오늘
+  const visitDate = document.getElementById("visitDate");
+
+  function setToday() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    visitDate.value = `${year}-${month}-${day}`;
+  }
+
+  setToday();
+
+  // 사진 미리보기
+  const ownerPhoto = document.getElementById("ownerPhoto");
+  const photoPreview = document.getElementById("photoPreview");
+
+  ownerPhoto.addEventListener("change", function () {
+    const file = ownerPhoto.files[0];
+
+    if (!file) {
+      photoPreview.textContent =
+        "사진을 선택하면 여기에 표시됩니다.";
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      alert("이미지 파일을 선택해 주세요.");
+      ownerPhoto.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+      photoPreview.innerHTML = "";
+
+      const image = document.createElement("img");
+      image.src = event.target.result;
+
+      photoPreview.appendChild(image);
+    };
+
+    reader.readAsDataURL(file);
   });
 
-  recordsNavButton.addEventListener("click", function () {
-    showPage("records");
-  });
+  // 등록 버튼
+  document.getElementById("addForm").addEventListener(
+    "submit",
+    function (event) {
+      event.preventDefault();
 
+      alert(
+        "입력 화면이 완성되었습니다.\n\n" +
+        "다음 단계에서 구글 스프레드시트 저장 기능을 연결하겠습니다."
+      );
+    }
+  );
 
-  /* ---------------------------------
-     설정 버튼
-  --------------------------------- */
+  // 설정 버튼
+  document.getElementById("settingButton").addEventListener(
+    "click",
+    function () {
+      alert("설정 기능은 다음 단계에서 추가하겠습니다.");
+    }
+  );
 
-  settingsButton.addEventListener("click", function () {
-
-    const isHidden = settingsPanel.hidden;
-
-    settingsPanel.hidden = !isHidden;
-
-    settingsButton.setAttribute(
-      "aria-expanded",
-      String(isHidden)
-    );
-
-  });
-
-
-  /* ---------------------------------
-     초기 화면 설정
-  --------------------------------- */
-
-  showPage("revisit");
+  // 처음 화면
+  showPage("pageRevisit");
 
 });
