@@ -395,27 +395,26 @@ body.dark .owner-category-item label {
 }
 
 /* =========================
-   날짜와 구분이 화면 밖으로 나가지 않도록
+   날짜 입력창이 화면 밖으로 나가지 않도록
 ========================= */
 
-.record-top {
+.form-group {
   width: 100%;
   min-width: 0;
-  flex-wrap: nowrap;
 }
 
-.tag {
+#visitDate {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
-  font-size: 15px;
+  height: 49px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  font-size: 16px;
 }
 
-.record-date {
-  font-size: 15px;
-  white-space: nowrap;
-}
-
-.record-source {
-  font-size: 15px;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+#visitDate::-webkit-calendar-picker-indicator {
+  margin: 0;
+  padding: 0;
 }
