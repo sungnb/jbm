@@ -389,6 +389,7 @@ renderOwnerDetail(detail, record, rowNumber);
     });
   }
 
+
   // =========================
   // 상세 정보 표시
   // =========================
@@ -403,7 +404,6 @@ renderOwnerDetail(detail, record, rowNumber);
       "집주인 정보",
       "최근 방문날짜",
       "주소",
-      "방문내용",
       "전화번호",
       "비고"
     ];
@@ -415,54 +415,137 @@ renderOwnerDetail(detail, record, rowNumber);
       record[3],
       record[5],
       record[6],
-      record[7],
-      record[8]
+      record[7]
     ];
 
+    // 집주인 사진
     if (record[4]) {
-  const image = document.createElement("img");
-  image.src = getDriveImageUrl(record[4]);
-  image.alt = "집주인 사진";
-  image.className = "owner-detail-photo";
-  container.appendChild(image);
-}
+      const image = document.createElement("img");
+      image.src = getDriveImageUrl(record[4]);
+      image.alt = "집주인 사진";
+      image.className = "owner-detail-photo";
+      container.appendChild(image);
+    }
 
+    // 기본 정보 표시
     labels.forEach(function (label, index) {
+
       const line = document.createElement("div");
       line.className = "owner-detail-line";
 
       const name = document.createElement("strong");
       name.textContent = label + " : ";
 
-     let value;
+      let value;
 
-if (index === 4 && values[index]) {
-  // 주소를 네이버 지도로 연결
-  value = document.createElement("a");
-  value.textContent = values[index];
-  value.href =
-    "https://map.naver.com/p/search/" +
-    encodeURIComponent(values[index]);
-  value.target = "_blank";
-  value.rel = "noopener noreferrer";
+      if (index === 4 && values[index]) {
 
-} else if (index === 6 && values[index]) {
-  // 전화번호를 전화 걸기로 연결
-  value = document.createElement("a");
-  value.textContent = values[index];
-  value.href =
-    "tel:" + values[index].replace(/[^0-9+]/g, "");
+        // 주소를 네이버 지도로 연결
+        value = document.createElement("a");
+        value.textContent = values[index];
+        value.href =
+          "https://map.naver.com/p/search/" +
+          encodeURIComponent(values[index]);
+        value.target = "_blank";
+        value.rel = "noopener noreferrer";
 
-} else {
-  value = document.createElement("span");
-  value.textContent = values[index] || "";
-}
+      } else if (index === 5 && values[index]) {
 
-line.appendChild(name);
-line.appendChild(value);
-container.appendChild(line);
+        // 전화번호를 전화 걸기로 연결
+        value = document.createElement("a");
+        value.textContent = values[index];
+        value.href =
+          "tel:" + values[index].replace(/[^0-9+]/g, "");
+
+      } else {
+
+        value = document.createElement("span");
+        value.textContent = values[index] || "";
+      }
+
+      line.appendChild(name);
+      line.appendChild(value);
+      container.appendChild(line);
     });
 
+    // =========================
+    // 방문 기록 목록
+    // J열(record[9])부터 마지막 열까지
+    // =========================
+
+    const visitTitle = document.createElement("h3");
+    visitTitle.textContent = "재방문 기록";
+    visitTitle.className = "owner-visit-title";
+
+    container.appendChild(visitTitle);
+
+    let visitCount = 0;
+
+    for (let i = 9; i < record.length; i++) {
+
+      const visitValue = String(record[i] || "").trim();
+
+      if (!visitValue) continue;
+
+      visitCount++;
+
+      const parts = visitValue.split("\n");
+
+      const visitDate = parts.shift().trim();
+      const visitContent = parts.join("\n").trim();
+
+      const visitBox = document.createElement("div");
+      visitBox.className = "owner-visit-item";
+
+      // 방문 기록 요약 버튼
+      const summaryButton = document.createElement("button");
+      summaryButton.type = "button";
+      summaryButton.className = "owner-visit-summary";
+
+      summaryButton.textContent =
+        visitDate + "  " +
+        (visitContent.length > 30
+          ? visitContent.substring(0, 30) + "..."
+          : visitContent);
+
+      // 전체 방문 내용
+      const contentBox = document.createElement("div");
+      contentBox.className = "owner-visit-content";
+      contentBox.hidden = true;
+
+      const dateLine = document.createElement("div");
+      dateLine.className = "owner-visit-date";
+      dateLine.textContent = "방문날짜 : " + visitDate;
+
+      const contentLine = document.createElement("div");
+      contentLine.className = "owner-visit-text";
+      contentLine.textContent = visitContent;
+
+      contentBox.appendChild(dateLine);
+      contentBox.appendChild(contentLine);
+
+      // 요약을 누르면 전체 내용 펼치기
+      summaryButton.addEventListener("click", function () {
+        contentBox.hidden = !contentBox.hidden;
+      });
+
+      visitBox.appendChild(summaryButton);
+      visitBox.appendChild(contentBox);
+
+      container.appendChild(visitBox);
+    }
+
+    // 방문 기록이 없는 경우
+    if (visitCount === 0) {
+
+      const emptyMessage = document.createElement("div");
+      emptyMessage.className = "owner-visit-empty";
+      emptyMessage.textContent = "아직 재방문 기록이 없습니다.";
+
+      container.appendChild(emptyMessage);
+    }
+
+    // 집주인 기본 정보 수정 버튼
     const editButton = document.createElement("button");
     editButton.type = "button";
     editButton.textContent = "수정";
