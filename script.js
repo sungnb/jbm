@@ -643,8 +643,7 @@ renderOwnerDetail(detail, record, rowNumber);
     });
   }
 
-
-  // =========================
+      // =========================
   // 상세 정보 표시
   // =========================
 
@@ -672,14 +671,19 @@ renderOwnerDetail(detail, record, rowNumber);
       record[7]
     ];
 
+    // 사진 표시
     if (record[4]) {
+
       const image = document.createElement("img");
+
       image.src = getDriveImageUrl(record[4]);
       image.alt = "집주인 사진";
       image.className = "owner-detail-photo";
+
       container.appendChild(image);
     }
 
+    // 기본 정보 표시
     labels.forEach(function (label, index) {
 
       const line = document.createElement("div");
@@ -694,9 +698,11 @@ renderOwnerDetail(detail, record, rowNumber);
 
         value = document.createElement("a");
         value.textContent = values[index];
+
         value.href =
           "https://map.naver.com/p/search/" +
           encodeURIComponent(values[index]);
+
         value.target = "_blank";
         value.rel = "noopener noreferrer";
 
@@ -704,6 +710,7 @@ renderOwnerDetail(detail, record, rowNumber);
 
         value = document.createElement("a");
         value.textContent = values[index];
+
         value.href =
           "tel:" + values[index].replace(/[^0-9+]/g, "");
 
@@ -715,6 +722,7 @@ renderOwnerDetail(detail, record, rowNumber);
 
       line.appendChild(name);
       line.appendChild(value);
+
       container.appendChild(line);
     });
 
@@ -723,6 +731,7 @@ renderOwnerDetail(detail, record, rowNumber);
     // =========================
 
     const visitTitle = document.createElement("h3");
+
     visitTitle.textContent = "방문 기록";
     visitTitle.className = "owner-visit-title";
 
@@ -744,48 +753,19 @@ renderOwnerDetail(detail, record, rowNumber);
       const visitContent = parts.join("\n").trim();
 
       const visitBox = document.createElement("div");
-      visitBox.className = "owner-visit-item";
 
-      const summaryButton = document.createElement("button");
-      summaryButton.type = "button";
-      summaryButton.className = "owner-visit-summary";
-
-      summaryButton.textContent =
-        visitDate + "  " +
-        (visitContent.length > 30
-          ? visitContent.substring(0, 30) + "..."
-          : visitContent);
-
-      const contentBox = document.createElement("div");
-      contentBox.className = "owner-visit-content";
-      contentBox.hidden = true;
-
-        let visitCount = 0;
-
-    for (let i = 9; i < record.length; i++) {
-
-      const visitValue = String(record[i] || "").trim();
-
-      if (!visitValue) continue;
-
-      visitCount++;
-
-      const parts = visitValue.split(/\r?\n/);
-
-      const visitDate = parts.shift().trim();
-      const visitContent = parts.join("\n").trim();
-
-      const visitBox = document.createElement("div");
       visitBox.className = "owner-visit-item";
 
       visitBox.style.width = "100%";
       visitBox.style.boxSizing = "border-box";
 
       const dateLine = document.createElement("div");
+
       dateLine.className = "owner-visit-date";
       dateLine.textContent = visitDate;
 
       const contentLine = document.createElement("div");
+
       contentLine.className = "owner-visit-text";
       contentLine.textContent = visitContent;
 
@@ -801,6 +781,7 @@ renderOwnerDetail(detail, record, rowNumber);
     if (visitCount === 0) {
 
       const emptyMessage = document.createElement("div");
+
       emptyMessage.className = "owner-visit-empty";
       emptyMessage.textContent = "아직 방문 기록이 없습니다.";
 
@@ -812,19 +793,23 @@ renderOwnerDetail(detail, record, rowNumber);
     // =========================
 
     const buttonArea = document.createElement("div");
+
     buttonArea.className = "owner-edit-actions";
 
     const closeButton = document.createElement("button");
+
     closeButton.type = "button";
     closeButton.textContent = "닫기";
     closeButton.className = "owner-edit-button";
 
     const editButton = document.createElement("button");
+
     editButton.type = "button";
     editButton.textContent = "수정";
     editButton.className = "owner-edit-button";
 
     const addButton = document.createElement("button");
+
     addButton.type = "button";
     addButton.textContent = "추가";
     addButton.className = "owner-save-button";
@@ -837,21 +822,27 @@ renderOwnerDetail(detail, record, rowNumber);
 
     // 상세 화면 닫기
     closeButton.addEventListener("click", function () {
+
       container.innerHTML = "";
       container.hidden = true;
+
     });
 
     // 기본 정보 수정
     editButton.addEventListener("click", function () {
+
       renderOwnerEdit(container, record, rowNumber);
+
     });
 
     // 방문 기록 추가
-    addButton.addEventListener("click", function () {
-      renderOwnerAdd(container, record, rowNumber);
-    });
-  }
+       addButton.addEventListener("click", function () {
 
+      renderOwnerAdd(container, record, rowNumber);
+
+    });
+
+  }
 
   // =========================
   // 집주인 정보 수정 화면
@@ -1145,8 +1136,15 @@ renderOwnerDetail(detail, record, rowNumber);
 
       visitCount++;
 
-      const visitBox = document.createElement("div");
+          const visitBox = document.createElement("div");
       visitBox.className = "owner-visit-item";
+
+      visitBox.style.width = "100%";
+      visitBox.style.boxSizing = "border-box";
+      visitBox.style.border = "1px solid #d5dbe1";
+      visitBox.style.borderRadius = "8px";
+      visitBox.style.padding = "12px";
+      visitBox.style.marginBottom = "10px";
 
       const heading = document.createElement("strong");
       heading.textContent = visitCount + "번째 방문기록";
@@ -1185,14 +1183,24 @@ renderOwnerDetail(detail, record, rowNumber);
 
     container.appendChild(newTitle);
 
-    const dateGroup = document.createElement("div");
+       const dateGroup = document.createElement("div");
     dateGroup.className = "owner-edit-field";
+
+    dateGroup.style.width = "100%";
+    dateGroup.style.maxWidth = "100%";
+    dateGroup.style.boxSizing = "border-box";
 
     const dateLabel = document.createElement("label");
     dateLabel.textContent = "이번 방문날짜";
 
     const newDateInput = document.createElement("input");
     newDateInput.type = "date";
+
+    newDateInput.style.display = "block";
+    newDateInput.style.width = "100%";
+    newDateInput.style.maxWidth = "100%";
+    newDateInput.style.minWidth = "0";
+    newDateInput.style.boxSizing = "border-box";
 
     const today = new Date();
 
