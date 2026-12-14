@@ -408,10 +408,30 @@ function openPhotoViewer(imageUrl) {
       const top = document.createElement("div");
       top.className = "owner-list-top";
 
-// 첫째 줄: 최근 방문날짜
+// 첫째 줄: 최근 방문날짜 + 요일 표시
 const date = document.createElement("div");
 date.className = "owner-list-date";
-date.textContent = record[3] || "";
+
+const dateMatch = String(record[3] || "").match(
+  /^(\d{4})[.년/-]\s*(\d{1,2})[.월/-]\s*(\d{1,2})/
+);
+
+if (dateMatch) {
+  const year = Number(dateMatch[1]);
+  const month = Number(dateMatch[2]);
+  const day = Number(dateMatch[3]);
+
+  const visitDay = new Date(year, month - 1, day);
+  const weekDays = ["일", "월", "화", "수", "목", "금", "토"];
+
+  date.textContent =
+    year + ". " +
+    String(month).padStart(2, "0") + ". " +
+    String(day).padStart(2, "0") +
+    " (" + weekDays[visitDay.getDay()] + ")";
+} else {
+  date.textContent = record[3] || "";
+}
 
 // 둘째 줄: 요일
 const title = document.createElement("button");
@@ -422,7 +442,7 @@ title.textContent = record[0];
 top.appendChild(date);
 top.appendChild(title);
 
-// 둘째 줄: 구역번호 및 I열 링크
+// 셋째 줄: 구역번호 및 I열 링크
 const region = document.createElement("div");
 region.className = "owner-list-region";
 
@@ -440,7 +460,7 @@ if (itemData.linkUrl) {
   region.textContent = record[1] + "구역";
 }
 
-// 셋째 줄: 집주인 정보
+// 넷째 줄: 집주인 정보
 const summary = document.createElement("div");
 summary.className = "owner-list-summary";
 summary.textContent = record[2];
@@ -448,7 +468,6 @@ summary.textContent = record[2];
 info.appendChild(top);
 info.appendChild(region);
 info.appendChild(summary);
-
 // 목록 아래 기능 버튼
 const actions = document.createElement("div");
 actions.className = "owner-list-actions";
@@ -469,31 +488,42 @@ editButton.addEventListener("click", function () {
 actions.appendChild(editButton);
 
 // 주소 버튼: 네이버 지도
-if (record[5]) {
-  const addressButton = document.createElement("a");
-  addressButton.textContent = "📍";
+const addressButton = document.createElement("a");
+addressButton.textContent = "📍";
 addressButton.title = "주소";
 addressButton.setAttribute("aria-label", "주소");
 addressButton.className = "owner-action-button";
+
+if (record[5]) {
   addressButton.href =
     "https://map.naver.com/p/search/" +
     encodeURIComponent(record[5]);
+
   addressButton.target = "_blank";
   addressButton.rel = "noopener noreferrer";
-
-  actions.appendChild(addressButton);
+} else {
+  addressButton.removeAttribute("href");
+  addressButton.setAttribute("aria-disabled", "true");
 }
 
-// 전화 버튼: 전화번호가 있을 때만 표시
+actions.appendChild(addressButton);
+
+// 전화 버튼
+const phoneButton = document.createElement("a");
+phoneButton.textContent = "📞";
+phoneButton.title = "전화";
+phoneButton.setAttribute("aria-label", "전화");
+phoneButton.className = "owner-action-button";
+
 if (record[6]) {
-  const phoneButton = document.createElement("a");
-  phoneButton.textContent = "📞";
-  phoneButton.title = "전화";
-  phoneButton.setAttribute("aria-label", "전화");
-  phoneButton.className = "owner-action-button";
-  phoneButton.href = "tel:" + record[6].replace(/[^0-9+]/g, "");
-  actions.appendChild(phoneButton);
+  phoneButton.href =
+    "tel:" + record[6].replace(/[^0-9+]/g, "");
+} else {
+  phoneButton.removeAttribute("href");
+  phoneButton.setAttribute("aria-disabled", "true");
 }
+
+actions.appendChild(phoneButton);
       
 // 삭제 버튼
 const deleteButton = document.createElement("button");
