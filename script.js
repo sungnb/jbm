@@ -481,20 +481,20 @@ info.appendChild(summary);
 const actions = document.createElement("div");
 actions.className = "owner-list-actions";
 
-// 수정 버튼
-const editButton = document.createElement("button");
-editButton.type = "button";
-editButton.textContent = "✏️";
-editButton.title = "수정";
-editButton.setAttribute("aria-label", "수정");
-editButton.className = "owner-action-button";
+// 상세 보기 버튼
+const viewButton = document.createElement("button");
+viewButton.type = "button";
+viewButton.textContent = "🔍";
+viewButton.title = "상세 보기";
+viewButton.setAttribute("aria-label", "상세 보기");
+viewButton.className = "owner-action-button";
 
-editButton.addEventListener("click", function () {
+viewButton.addEventListener("click", function () {
   detail.hidden = false;
-  renderOwnerEdit(detail, record, rowNumber);
+  renderOwnerDetail(detail, record, rowNumber);
 });
 
-actions.appendChild(editButton);
+actions.appendChild(viewButton);
 
 // 주소 버튼: 네이버 지도
 const addressButton = document.createElement("a");
