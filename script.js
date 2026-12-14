@@ -1061,30 +1061,7 @@ renderOwnerDetail(detail, record, rowNumber);
   function renderOwnerAdd(container, record, rowNumber) {
 
     container.innerHTML = "";
-
-    const title = document.createElement("h3");
-    title.textContent = "방문기록 추가";
-    title.className = "owner-visit-title";
-
-    container.appendChild(title);
-
-    // =========================
-    // 최근 방문날짜
-    // =========================
-
-    const recentDateGroup = document.createElement("div");
-    recentDateGroup.className = "owner-edit-field";
-
-    const recentDateLabel = document.createElement("strong");
-    recentDateLabel.textContent = "방문날짜 (최근 방문날짜)";
-
-    const recentDateText = document.createElement("div");
-    recentDateText.textContent = record[3] || "기록 없음";
-
-    recentDateGroup.appendChild(recentDateLabel);
-    recentDateGroup.appendChild(recentDateText);
-
-    container.appendChild(recentDateGroup);
+ 
 
     // =========================
     // 기존 방문기록 표시
