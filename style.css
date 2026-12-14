@@ -492,9 +492,18 @@ body {
    재방문 집주인 목록
 ========================= */
 
-#ownerList {
+#pageRevisit {
+  padding-left: 8px;
+  padding-right: 8px;
+  box-sizing: border-box;
+}
+
+#pageRevisit #ownerList {
   width: 100%;
   margin-top: 12px;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
 }
 
 /* 집주인 한 명의 목록 */
