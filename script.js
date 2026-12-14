@@ -269,10 +269,99 @@ info.appendChild(top);
 info.appendChild(region);
 info.appendChild(summary);
 
-      // 상세 정보
-      const detail = document.createElement("div");
-      detail.className = "owner-detail";
-      detail.hidden = true;
+// 목록 아래 기능 버튼
+const actions = document.createElement("div");
+actions.className = "owner-list-actions";
+
+// 수정 버튼
+const editButton = document.createElement("button");
+editButton.type = "button";
+editButton.textContent = "수정";
+editButton.className = "owner-action-button";
+
+editButton.addEventListener("click", function () {
+  detail.hidden = false;
+  renderOwnerEdit(detail, record, rowNumber);
+});
+
+actions.appendChild(editButton);
+
+// 주소 버튼: 네이버 지도
+if (record[5]) {
+  const addressButton = document.createElement("a");
+  addressButton.textContent = "주소";
+  addressButton.className = "owner-action-button";
+  addressButton.href =
+    "https://map.naver.com/p/search/" +
+    encodeURIComponent(record[5]);
+  addressButton.target = "_blank";
+  addressButton.rel = "noopener noreferrer";
+
+  actions.appendChild(addressButton);
+}
+
+// 전화 버튼: 전화번호가 있을 때만 표시
+if (record[7]) {
+  const phoneButton = document.createElement("a");
+  phoneButton.textContent = "전화";
+  phoneButton.className = "owner-action-button";
+  phoneButton.href = "tel:" + record[7].replace(/[^0-9+]/g, "");
+
+  actions.appendChild(phoneButton);
+}
+
+// 삭제 버튼
+const deleteButton = document.createElement("button");
+deleteButton.type = "button";
+deleteButton.textContent = "삭제";
+deleteButton.className =
+  "owner-action-button owner-delete-button";
+
+deleteButton.addEventListener("click", async function () {
+  if (!confirm("이 집주인 정보를 삭제하시겠습니까?")) {
+    return;
+  }
+
+  deleteButton.disabled = true;
+  deleteButton.textContent = "삭제 중...";
+
+  try {
+    const response = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "deleteOwner",
+        rowNumber: rowNumber
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(
+        result.message || "삭제에 실패했습니다."
+      );
+    }
+
+    alert(result.message || "삭제되었습니다.");
+    loadOwnerList();
+
+  } catch (error) {
+    alert("삭제에 실패했습니다.\n\n" + error.message);
+
+    deleteButton.disabled = false;
+    deleteButton.textContent = "삭제";
+  }
+});
+
+actions.appendChild(deleteButton);
+
+// 상세 정보
+const detail = document.createElement("div");
+detail.className = "owner-detail";
+detail.hidden = true;
 
       title.addEventListener("click", function () {
         detail.hidden = !detail.hidden;
@@ -282,13 +371,14 @@ info.appendChild(summary);
         detail.hidden = !detail.hidden;
       });
 
-      item.appendChild(photo);
-      item.appendChild(info);
-      item.appendChild(detail);
+     item.appendChild(photo);
+item.appendChild(info);
+item.appendChild(actions);
+item.appendChild(detail);
 
-      ownerList.appendChild(item);
+ownerList.appendChild(item);
 
-      renderOwnerDetail(detail, record, rowNumber);
+renderOwnerDetail(detail, record, rowNumber);
     });
   }
 
@@ -337,12 +427,33 @@ info.appendChild(summary);
       const name = document.createElement("strong");
       name.textContent = label + " : ";
 
-      const value = document.createElement("span");
-      value.textContent = values[index] || "";
+     let value;
 
-      line.appendChild(name);
-      line.appendChild(value);
-      container.appendChild(line);
+if (index === 4 && values[index]) {
+  // 주소를 네이버 지도로 연결
+  value = document.createElement("a");
+  value.textContent = values[index];
+  value.href =
+    "https://map.naver.com/p/search/" +
+    encodeURIComponent(values[index]);
+  value.target = "_blank";
+  value.rel = "noopener noreferrer";
+
+} else if (index === 6 && values[index]) {
+  // 전화번호를 전화 걸기로 연결
+  value = document.createElement("a");
+  value.textContent = values[index];
+  value.href =
+    "tel:" + values[index].replace(/[^0-9+]/g, "");
+
+} else {
+  value = document.createElement("span");
+  value.textContent = values[index] || "";
+}
+
+line.appendChild(name);
+line.appendChild(value);
+container.appendChild(line);
     });
 
     const editButton = document.createElement("button");
