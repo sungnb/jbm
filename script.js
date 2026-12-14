@@ -671,17 +671,29 @@ renderOwnerDetail(detail, record, rowNumber);
       record[7]
     ];
 
-    // 사진 표시
-    if (record[4]) {
+   // 사진 표시
+if (record[4]) {
 
-      const image = document.createElement("img");
+  const image = document.createElement("img");
 
-      image.src = getDriveImageUrl(record[4]);
-      image.alt = "집주인 사진";
-      image.className = "owner-detail-photo";
+  image.src = getDriveImageUrl(record[4]);
+  image.alt = "집주인 사진";
+  image.className = "owner-detail-photo";
 
-      container.appendChild(image);
-    }
+  image.style.display = "block";
+  image.style.width = "100%";
+  image.style.maxWidth = "100%";
+  image.style.height = "auto";
+  image.style.boxSizing = "border-box";
+  image.style.objectFit = "contain";
+  image.style.cursor = "zoom-in";
+
+  image.addEventListener("click", function () {
+    openPhotoViewer(image.src);
+  });
+
+  container.appendChild(image);
+}
 
     // 기본 정보 표시
     labels.forEach(function (label, index) {
