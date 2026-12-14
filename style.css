@@ -763,7 +763,9 @@ body.dark .owner-edit-field textarea {
   margin-top: 0;
 }
 
+
 /* 날짜와 방문내용 입력란 너비 통일 */
+
 #visitDate,
 #visitContent,
 .owner-detail .owner-edit-field input[type="date"],
@@ -775,26 +777,37 @@ body.dark .owner-edit-field textarea {
   box-sizing: border-box;
 }
 
-/* 휴대폰 재방문 날짜 입력란 폭 보정 */
+/* 휴대폰 날짜 입력란 폭 보정 */
 
 @media (max-width: 600px) {
 
   .owner-detail .owner-new-date-group {
     display: block;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
-  .owner-detail .owner-new-date-input {
+  .owner-detail .owner-new-date-input,
+  .owner-detail input[type="date"] {
     display: block !important;
     width: 100% !important;
-    max-width: 100% !important;
     min-width: 0 !important;
-    min-inline-size: 0 !important;
+    max-width: 100% !important;
     box-sizing: border-box !important;
-    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    font-size: 16px !important;
+    text-align: center;
   }
 
+}
+
+/* 방문기록 수정 팝업 버튼 */
+
+.owner-edit-actions button {
+  min-height: 52px;
+  font-size: 20px;
+  font-weight: 700;
 }
