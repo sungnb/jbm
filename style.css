@@ -638,7 +638,11 @@ body {
 .owner-edit-field input,
 .owner-edit-field select,
 .owner-edit-field textarea {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   border: 2px solid #66839d;
   border-radius: 8px;
   padding: 10px;
