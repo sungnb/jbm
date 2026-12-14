@@ -228,26 +228,46 @@ document.addEventListener("DOMContentLoaded", function () {
       const top = document.createElement("div");
       top.className = "owner-list-top";
 
-      const title = document.createElement("button");
-      title.type = "button";
-      title.className = "owner-list-title";
+      // 첫째 줄: 요일
+const title = document.createElement("button");
+title.type = "button";
+title.className = "owner-list-title";
+title.textContent = record[0];
 
-      title.textContent =
-        record[0] + " " + record[1] + "구역";
+// 오른쪽: 최근 방문날짜
+const date = document.createElement("span");
+date.className = "owner-list-date";
+date.textContent = record[3] || "";
 
-      const date = document.createElement("span");
-      date.className = "owner-list-date";
-      date.textContent = record[3] || "";
+top.appendChild(title);
+top.appendChild(date);
 
-      top.appendChild(title);
-      top.appendChild(date);
+// 둘째 줄: 구역번호 및 K열 링크
+const region = document.createElement("div");
+region.className = "owner-list-region";
 
-      const summary = document.createElement("div");
-      summary.className = "owner-list-summary";
-      summary.textContent = record[2];
+if (itemData.linkUrl) {
+  const regionLink = document.createElement("a");
 
-      info.appendChild(top);
-      info.appendChild(summary);
+  regionLink.href = itemData.linkUrl;
+  regionLink.target = "_blank";
+  regionLink.rel = "noopener noreferrer";
+  regionLink.textContent = record[1] + "구역";
+
+  region.appendChild(regionLink);
+
+} else {
+  region.textContent = record[1] + "구역";
+}
+
+// 셋째 줄: 집주인 정보
+const summary = document.createElement("div");
+summary.className = "owner-list-summary";
+summary.textContent = record[2];
+
+info.appendChild(top);
+info.appendChild(region);
+info.appendChild(summary);
 
       // 상세 정보
       const detail = document.createElement("div");
