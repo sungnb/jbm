@@ -1195,24 +1195,14 @@ if (record[4]) {
 
     container.appendChild(newTitle);
 
-       const dateGroup = document.createElement("div");
-    dateGroup.className = "owner-edit-field";
+      const dateGroup = document.createElement("div");
+dateGroup.className = "owner-edit-field";
 
-    dateGroup.style.width = "100%";
-    dateGroup.style.maxWidth = "100%";
-    dateGroup.style.boxSizing = "border-box";
+const dateLabel = document.createElement("label");
+dateLabel.textContent = "이번 방문날짜";
 
-    const dateLabel = document.createElement("label");
-    dateLabel.textContent = "이번 방문날짜";
-
-    const newDateInput = document.createElement("input");
-    newDateInput.type = "date";
-
-    newDateInput.style.display = "block";
-    newDateInput.style.width = "100%";
-    newDateInput.style.maxWidth = "100%";
-    newDateInput.style.minWidth = "0";
-    newDateInput.style.boxSizing = "border-box";
+const newDateInput = document.createElement("input");
+newDateInput.type = "date";
 
     const today = new Date();
 
