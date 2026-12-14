@@ -573,12 +573,25 @@ body {
 }
 
 /* 성별 및 연령 */
+.owner-list-region {
+  margin-top: 7px;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.owner-list-region a {
+  color: #337fc0;
+  text-decoration: underline;
+}
+
 .owner-list-summary {
-  margin-top: 10px;
+  margin-top: 7px;
   color: #337fc0;
   font-size: 16px;
   font-weight: 700;
 }
+
 /* 상세 정보 */
 .owner-detail {
   grid-column: 1 / 3;
