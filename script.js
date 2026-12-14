@@ -445,10 +445,20 @@ top.appendChild(title);
 const region = document.createElement("div");
 region.className = "owner-list-region";
 
-if (itemData.linkUrl) {
+// 같은 행의 I열 링크 사용
+const regionLinkUrl =
+  itemData.linkUrl ||
+  record[8] ||
+  "";
+
+if (
+  /^https?:\/\//i.test(
+    String(regionLinkUrl).trim()
+  )
+) {
   const regionLink = document.createElement("a");
 
-  regionLink.href = itemData.linkUrl;
+  regionLink.href = String(regionLinkUrl).trim();
   regionLink.target = "_blank";
   regionLink.rel = "noopener noreferrer";
   regionLink.textContent = record[1] + "구역";
@@ -1049,10 +1059,11 @@ function renderOwnerEdit(container, record, rowNumber) {
 
   container.appendChild(buttonArea);
 
-  // 취소하면 상세 화면으로 돌아가기
-  cancelButton.addEventListener("click", function () {
-    renderOwnerDetail(container, record, rowNumber);
-  });
+ // 취소하면 수정 내용을 버리고 목록으로 돌아가기
+cancelButton.addEventListener("click", function () {
+  container.innerHTML = "";
+  container.hidden = true;
+});
 
   // =========================
   // 저장
