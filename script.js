@@ -433,9 +433,8 @@ if (dateMatch) {
   date.textContent = record[3] || "";
 }
 
-// 둘째 줄: 요일
-const title = document.createElement("button");
-title.type = "button";
+// 둘째 줄: 요일 (클릭 기능 없음)
+const title = document.createElement("div");
 title.className = "owner-list-title";
 title.textContent = record[0];
 
@@ -579,10 +578,6 @@ actions.appendChild(deleteButton);
 const detail = document.createElement("div");
 detail.className = "owner-detail";
 detail.hidden = true;
-
-      title.addEventListener("click", function () {
-        detail.hidden = !detail.hidden;
-      });
 
       photo.addEventListener("click", function () {
 
