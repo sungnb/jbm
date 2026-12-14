@@ -562,147 +562,398 @@ renderOwnerDetail(detail, record, rowNumber);
   // 집주인 정보 수정 화면
   // =========================
 
-  function renderOwnerEdit(container, record, rowNumber) {
+function renderOwnerEdit(container, record, rowNumber) {
 
-    container.innerHTML = "";
+  container.innerHTML = "";
 
-    const fields = [
-      { label: "요일", value: record[0], type: "select",
-        options: ["화요일", "수요일", "목요일", "금요일", "토요일", "일요일"] },
-      { label: "구역번호", value: record[1], type: "number" },
-      { label: "집주인 정보", value: record[2], type: "text" },
-      { label: "최근 방문날짜", value: convertDateForInput(record[3]), type: "date" },
-      { label: "주소", value: record[5], type: "textarea" },
-      { label: "방문내용", value: record[6], type: "textarea" },
-      { label: "전화번호", value: record[7], type: "tel" },
-      { label: "비고", value: record[8], type: "textarea" }
-    ];
+  // =========================
+  // 수정 화면 제목
+  // =========================
 
-    const inputs = [];
+  const editTitle = document.createElement("h3");
+  editTitle.textContent = "집주인 정보 수정";
+  editTitle.className = "owner-visit-title";
 
-    fields.forEach(function (field) {
+  container.appendChild(editTitle);
 
-      const group = document.createElement("div");
-      group.className = "owner-edit-field";
+  // =========================
+  // 입력 항목 생성 함수
+  // =========================
 
-      const label = document.createElement("label");
-      label.textContent = field.label;
+  function createField(labelText, type, value) {
 
-      let input;
+    const group = document.createElement("div");
+    group.className = "owner-edit-field";
 
-      if (field.type === "select") {
-        input = document.createElement("select");
+    const label = document.createElement("label");
+    label.textContent = labelText;
 
-        field.options.forEach(function (optionValue) {
-          const option = document.createElement("option");
-          option.value = optionValue;
-          option.textContent = optionValue;
-          input.appendChild(option);
-        });
+    let input;
 
-      } else if (field.type === "textarea") {
-        input = document.createElement("textarea");
-        input.rows = 3;
+    if (type === "textarea") {
+      input = document.createElement("textarea");
+      input.rows = 3;
 
-      } else {
-        input = document.createElement("input");
-        input.type = field.type;
+    } else if (type === "select") {
+      input = document.createElement("select");
+
+      const options = [
+        "화요일", "수요일", "목요일",
+        "금요일", "토요일", "일요일"
+      ];
+
+      if (value && !options.includes(value)) {
+        options.unshift(value);
       }
 
-      input.value = field.value || "";
+      options.forEach(function (optionValue) {
+        const option = document.createElement("option");
+        option.value = optionValue;
+        option.textContent = optionValue;
+        input.appendChild(option);
+      });
 
-      group.appendChild(label);
-      group.appendChild(input);
-      container.appendChild(group);
+    } else {
+      input = document.createElement("input");
+      input.type = type;
+    }
 
-      inputs.push(input);
-    });
+    input.value = value || "";
 
-    const photoLabel = document.createElement("label");
-    photoLabel.textContent = "사진 변경";
+    group.appendChild(label);
+    group.appendChild(input);
+    container.appendChild(group);
 
-    const photoInput = document.createElement("input");
-    photoInput.type = "file";
-    photoInput.accept = "image/*";
-
-    container.appendChild(photoLabel);
-    container.appendChild(photoInput);
-
-    const saveButton = document.createElement("button");
-    saveButton.type = "button";
-    saveButton.textContent = "저장";
-    saveButton.className = "owner-save-button";
-
-    container.appendChild(saveButton);
-
-    saveButton.addEventListener("click", async function () {
-
-      saveButton.disabled = true;
-      saveButton.textContent = "저장 중...";
-
-      try {
-
-        let photoData = "";
-
-        if (photoInput.files[0]) {
-          photoData = await new Promise(function (resolve, reject) {
-            const reader = new FileReader();
-
-            reader.onload = function () {
-              resolve(reader.result);
-            };
-
-            reader.onerror = reject;
-
-            reader.readAsDataURL(photoInput.files[0]);
-          });
-        }
-
-        const data = {
-  action: "updateOwner",
-  rowNumber: rowNumber,
-  ownerDay: inputs[0].value,
-  ownerNumber: inputs[1].value,
-  ownerInfo: inputs[2].value,
-  visitDate: inputs[3].value,
-  ownerAddress: inputs[4].value,
-  visitContent: inputs[5].value,
-  ownerPhone: inputs[6].value,
-  ownerMemo: inputs[7].value,
-  photo: photoData
-};
-
-        const response = await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify(data)
-        });
-
-        const result = await response.json();
-
-        if (!result.success) {
-          throw new Error(result.message || "수정에 실패했습니다.");
-        }
-
-        alert(result.message || "수정되었습니다.");
-
-        loadOwnerList();
-
-      } catch (error) {
-
-        alert(
-          "수정에 실패했습니다.\n\n" +
-          error.message
-        );
-
-        saveButton.disabled = false;
-        saveButton.textContent = "저장";
-      }
-    });
+    return input;
   }
 
+  // =========================
+  // 최근 방문날짜
+  // =========================
+
+  const recentDateInput = createField(
+    "최근 방문날짜",
+    "date",
+    convertDateForInput(record[3])
+  );
+
+  // =========================
+  // 기존 방문 기록
+  // =========================
+
+  const visitTitle = document.createElement("h3");
+  visitTitle.textContent = "방문 기록";
+  visitTitle.className = "owner-visit-title";
+
+  container.appendChild(visitTitle);
+
+  const visitList = document.createElement("div");
+  visitList.className = "owner-edit-visit-list";
+
+  container.appendChild(visitList);
+
+  const visitEntries = [];
+
+  function createVisitBox(dateValue, contentValue) {
+
+    const visitBox = document.createElement("div");
+    visitBox.className = "owner-visit-item owner-edit-visit";
+
+    const heading = document.createElement("strong");
+    heading.textContent =
+      "방문 기록 " + (visitEntries.length + 1);
+
+    visitBox.appendChild(heading);
+
+    const dateLabel = document.createElement("label");
+    dateLabel.textContent = "방문날짜";
+
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.value = convertDateForInput(dateValue);
+
+    dateLabel.appendChild(dateInput);
+    visitBox.appendChild(dateLabel);
+
+    const contentLabel = document.createElement("label");
+    contentLabel.textContent = "방문내용";
+
+    const contentInput = document.createElement("textarea");
+    contentInput.rows = 4;
+    contentInput.value = contentValue || "";
+
+    contentLabel.appendChild(contentInput);
+    visitBox.appendChild(contentLabel);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "삭제";
+    deleteButton.className = "owner-delete-button";
+
+    const entry = {
+      box: visitBox,
+      dateInput: dateInput,
+      contentInput: contentInput,
+      deleted: false
+    };
+
+    deleteButton.addEventListener("click", function () {
+
+      if (!confirm("이 방문 기록을 삭제하시겠습니까?")) {
+        return;
+      }
+
+      entry.deleted = true;
+      visitBox.remove();
+
+    });
+
+    visitBox.appendChild(deleteButton);
+
+    visitEntries.push(entry);
+    visitList.appendChild(visitBox);
+  }
+
+  // J열부터 기존 기록 읽기
+  for (let i = 9; i < record.length; i++) {
+
+    const visitValue = String(record[i] || "").trim();
+
+    if (!visitValue) continue;
+
+    const parts = visitValue.split(/\r?\n/);
+
+    const dateValue = parts.shift().trim();
+    const contentValue = parts.join("\n").trim();
+
+    createVisitBox(dateValue, contentValue);
+  }
+
+  if (visitEntries.length === 0) {
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "owner-visit-empty";
+    emptyMessage.textContent = "아직 방문 기록이 없습니다.";
+
+    visitList.appendChild(emptyMessage);
+  }
+
+  // =========================
+  // 새 방문 기록 입력
+  // =========================
+
+  const newVisitBox = document.createElement("div");
+  newVisitBox.className = "owner-visit-item owner-edit-visit";
+
+  const newVisitTitle = document.createElement("strong");
+  newVisitTitle.textContent = "새 방문 기록 추가";
+
+  const newVisitContent = document.createElement("textarea");
+  newVisitContent.rows = 4;
+  newVisitContent.placeholder = "새로운 방문내용을 입력해 주세요.";
+
+  newVisitBox.appendChild(newVisitTitle);
+  newVisitBox.appendChild(newVisitContent);
+
+  container.appendChild(newVisitBox);
+
+  // =========================
+  // 기타 집주인 정보
+  // =========================
+
+  const basicTitle = document.createElement("h3");
+  basicTitle.textContent = "기타 집주인 정보";
+  basicTitle.className = "owner-visit-title";
+
+  container.appendChild(basicTitle);
+
+  const dayInput = createField(
+    "요일",
+    "select",
+    record[0]
+  );
+
+  const numberInput = createField(
+    "구역번호",
+    "number",
+    record[1]
+  );
+
+  const ownerInfoInput = createField(
+    "집주인 정보",
+    "text",
+    record[2]
+  );
+
+  const addressInput = createField(
+    "주소",
+    "textarea",
+    record[5]
+  );
+
+  const phoneInput = createField(
+    "전화번호",
+    "tel",
+    record[6]
+  );
+
+  const memoInput = createField(
+    "비고",
+    "textarea",
+    record[7]
+  );
+
+  // =========================
+  // 사진 변경
+  // =========================
+
+  const photoLabel = document.createElement("label");
+  photoLabel.textContent = "사진 변경";
+
+  const photoInput = document.createElement("input");
+  photoInput.type = "file";
+  photoInput.accept = "image/*";
+
+  container.appendChild(photoLabel);
+  container.appendChild(photoInput);
+
+  // =========================
+  // 취소 / 저장 버튼
+  // =========================
+
+  const buttonArea = document.createElement("div");
+  buttonArea.className = "owner-edit-actions";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.textContent = "취소";
+  cancelButton.className = "owner-edit-button";
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "button";
+  saveButton.textContent = "저장";
+  saveButton.className = "owner-save-button";
+
+  buttonArea.appendChild(cancelButton);
+  buttonArea.appendChild(saveButton);
+
+  container.appendChild(buttonArea);
+
+  // 취소하면 상세 화면으로 돌아가기
+  cancelButton.addEventListener("click", function () {
+    renderOwnerDetail(container, record, rowNumber);
+  });
+
+  // =========================
+  // 저장
+  // =========================
+
+  saveButton.addEventListener("click", async function () {
+
+    saveButton.disabled = true;
+    cancelButton.disabled = true;
+    saveButton.textContent = "저장 중...";
+
+    try {
+
+      // 기존 방문 기록 수집
+      const visits = visitEntries
+        .filter(function (entry) {
+          return !entry.deleted;
+        })
+        .map(function (entry) {
+          return {
+            date: entry.dateInput.value,
+            content: entry.contentInput.value
+          };
+        });
+
+      // 새 방문내용 추가
+      const newContent = newVisitContent.value.trim();
+
+      if (newContent) {
+
+        if (!recentDateInput.value) {
+          throw new Error("최근 방문날짜를 입력해 주세요.");
+        }
+
+        visits.push({
+          date: recentDateInput.value,
+          content: newContent
+        });
+      }
+
+      // 사진 데이터 변환
+      let photoData = "";
+
+      if (photoInput.files[0]) {
+
+        photoData = await new Promise(function (resolve, reject) {
+
+          const reader = new FileReader();
+
+          reader.onload = function () {
+            resolve(reader.result);
+          };
+
+          reader.onerror = reject;
+
+          reader.readAsDataURL(photoInput.files[0]);
+        });
+      }
+
+      // 서버로 전달할 데이터
+      const data = {
+        action: "updateOwner",
+        rowNumber: rowNumber,
+
+        ownerDay: dayInput.value,
+        ownerNumber: numberInput.value,
+        ownerInfo: ownerInfoInput.value,
+
+        visitDate: recentDateInput.value,
+
+        ownerAddress: addressInput.value,
+        ownerPhone: phoneInput.value,
+        ownerMemo: memoInput.value,
+
+        visits: visits,
+        photo: photoData
+      };
+
+      const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (!result.success) {
+        throw new Error(
+          result.message || "수정에 실패했습니다."
+        );
+      }
+
+      alert(result.message || "수정되었습니다.");
+
+      loadOwnerList();
+
+    } catch (error) {
+
+      alert(
+        "수정에 실패했습니다.\n\n" +
+        error.message
+      );
+
+      saveButton.disabled = false;
+      cancelButton.disabled = false;
+      saveButton.textContent = "저장";
+    }
+  });
+}
+  
   // 재방문 화면을 처음 열 때 목록 불러오기
   loadOwnerList();
 
