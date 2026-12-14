@@ -741,3 +741,19 @@ body.dark .owner-edit-field textarea {
   color: white;
   border-color: #3374a9;
 }
+
+/* 수정 화면 취소·저장 버튼 좌우 배치 */
+.owner-edit-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.owner-edit-actions .owner-edit-button,
+.owner-edit-actions .owner-save-button {
+  flex: 1;
+  width: 50%;
+  margin-top: 0;
+}
+
