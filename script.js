@@ -180,27 +180,60 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    records.forEach(function (record, index) {
+    records.forEach(function (itemData) {
 
-      const rowNumber = index + 2;
+      // 실제 스프레드시트 행 번호와 데이터
+      const rowNumber = itemData.rowNumber;
+      const record = itemData.values;
 
       const item = document.createElement("div");
       item.className = "owner-list-item";
+
+      // 왼쪽 원형 사진
+      const photo = document.createElement("img");
+      photo.className = "owner-list-photo";
+      photo.alt = "집주인 사진";
+
+      if (record[4]) {
+        photo.src = record[4];
+      } else {
+        photo.classList.add("no-photo");
+      }
+
+      photo.onerror = function () {
+        photo.removeAttribute("src");
+        photo.classList.add("no-photo");
+      };
+
+      // 오른쪽 정보 영역
+      const info = document.createElement("div");
+      info.className = "owner-list-info";
+
+      const top = document.createElement("div");
+      top.className = "owner-list-top";
 
       const title = document.createElement("button");
       title.type = "button";
       title.className = "owner-list-title";
 
       title.textContent =
-        record[0] + " · " +
-        record[1] + "구역 · " +
-        record[2];
+        record[0] + " " + record[1] + "구역";
+
+      const date = document.createElement("span");
+      date.className = "owner-list-date";
+      date.textContent = record[3] || "";
+
+      top.appendChild(title);
+      top.appendChild(date);
 
       const summary = document.createElement("div");
       summary.className = "owner-list-summary";
-      summary.textContent =
-        record[5] || "주소 정보 없음";
+      summary.textContent = record[2];
 
+      info.appendChild(top);
+      info.appendChild(summary);
+
+      // 상세 정보
       const detail = document.createElement("div");
       detail.className = "owner-detail";
       detail.hidden = true;
@@ -209,8 +242,12 @@ document.addEventListener("DOMContentLoaded", function () {
         detail.hidden = !detail.hidden;
       });
 
-      item.appendChild(title);
-      item.appendChild(summary);
+      photo.addEventListener("click", function () {
+        detail.hidden = !detail.hidden;
+      });
+
+      item.appendChild(photo);
+      item.appendChild(info);
       item.appendChild(detail);
 
       ownerList.appendChild(item);
