@@ -422,8 +422,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const data = {
-          action: "updateOwner",
-          rowNumber: rowNumber,
+          ?action=list&callback=
           ownerDay: inputs[0].value,
           ownerNumber: inputs[1].value,
           ownerInfo: inputs[2].value,
@@ -547,13 +546,6 @@ showPage("pageRevisit");
 
 // 저장된 최신 목록 다시 불러오기
 loadOwnerList();
-        
-        photoPreview.textContent =
-          "사진을 선택하면 여기에 표시됩니다.";
-
-        setToday();
-
-        document.getElementById("ownerInfo").value = "";
 
       } catch (error) {
         console.error("저장 오류:", error);
