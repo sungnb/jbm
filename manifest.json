@@ -1,0 +1,15 @@
+{
+  "name": "재방문",
+  "short_name": "재방문",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#18324a",
+  "theme_color": "#18324a",
+  "icons": [
+    {
+      "src": "재방문192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
