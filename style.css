@@ -775,3 +775,26 @@ body.dark .owner-edit-field textarea {
   box-sizing: border-box;
 }
 
+/* 휴대폰 재방문 날짜 입력란 폭 보정 */
+
+@media (max-width: 600px) {
+
+  .owner-detail .owner-new-date-group {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .owner-detail .owner-new-date-input {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-inline-size: 0 !important;
+    box-sizing: border-box !important;
+    margin: 0;
+  }
+
+}
