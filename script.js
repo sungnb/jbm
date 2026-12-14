@@ -1128,10 +1128,190 @@ if (record[4]) {
 
     let visitCount = 0;
 
-    const visits = [];
+   const visits = [];
 
-    for (let i = 9; i < record.length; i++) {
+// 방문기록 수정 팝업 함수
+function openVisitEditor(visitIndex) {
 
+  const visit = visits[visitIndex];
+
+  const overlay = document.createElement("div");
+
+  overlay.style.position = "fixed";
+  overlay.style.inset = "0";
+  overlay.style.background = "rgba(0,0,0,0.6)";
+  overlay.style.zIndex = "99998";
+  overlay.style.display = "flex";
+  overlay.style.alignItems = "center";
+  overlay.style.justifyContent = "center";
+  overlay.style.padding = "16px";
+  overlay.style.boxSizing = "border-box";
+
+  const popup = document.createElement("div");
+
+  popup.style.width = "100%";
+  popup.style.maxWidth = "450px";
+  popup.style.background = "white";
+  popup.style.borderRadius = "12px";
+  popup.style.padding = "18px";
+  popup.style.boxSizing = "border-box";
+  popup.style.color = "#253443";
+
+  const title = document.createElement("h3");
+  title.textContent = (visitIndex + 1) + "번째 방문기록 수정";
+
+  const dateLabel = document.createElement("label");
+  dateLabel.textContent = "방문날짜";
+  dateLabel.style.display = "block";
+  dateLabel.style.fontWeight = "700";
+  dateLabel.style.marginBottom = "6px";
+
+  const dateInput = document.createElement("input");
+  dateInput.type = "date";
+  dateInput.value = convertDateForInput(visit.date);
+  dateInput.style.width = "100%";
+  dateInput.style.boxSizing = "border-box";
+  dateInput.style.padding = "10px";
+  dateInput.style.marginBottom = "14px";
+
+  const contentLabel = document.createElement("label");
+  contentLabel.textContent = "방문내용";
+  contentLabel.style.display = "block";
+  contentLabel.style.fontWeight = "700";
+  contentLabel.style.marginBottom = "6px";
+
+  const contentInput = document.createElement("textarea");
+  contentInput.rows = 5;
+  contentInput.value = visit.content;
+  contentInput.style.width = "100%";
+  contentInput.style.boxSizing = "border-box";
+  contentInput.style.padding = "10px";
+  contentInput.style.fontFamily = "inherit";
+  contentInput.style.fontSize = "15px";
+  contentInput.style.resize = "vertical";
+
+  const buttons = document.createElement("div");
+
+  buttons.style.display = "flex";
+  buttons.style.justifyContent = "flex-end";
+  buttons.style.gap = "10px";
+  buttons.style.marginTop = "16px";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.textContent = "취소";
+
+  const applyButton = document.createElement("button");
+  applyButton.type = "button";
+  applyButton.textContent = "적용";
+
+  cancelButton.addEventListener("click", function () {
+    overlay.remove();
+  });
+
+  applyButton.addEventListener("click", async function () {
+
+    if (!dateInput.value) {
+      alert("방문날짜를 입력해 주세요.");
+      return;
+    }
+
+    if (!contentInput.value.trim()) {
+      alert("방문내용을 입력해 주세요.");
+      return;
+    }
+
+    applyButton.disabled = true;
+    cancelButton.disabled = true;
+    applyButton.textContent = "저장 중...";
+
+    try {
+
+      const updatedVisits = visits.map(function (item) {
+        return {
+          date: item.date,
+          content: item.content
+        };
+      });
+
+      updatedVisits[visitIndex] = {
+        date: dateInput.value,
+        content: contentInput.value.trim()
+      };
+
+      const data = {
+        action: "updateOwner",
+        rowNumber: rowNumber,
+
+        ownerDay: record[0],
+        ownerNumber: record[1],
+        ownerInfo: record[2],
+
+        // 최근 방문날짜는 그대로 유지
+        visitDate: record[3],
+
+        ownerAddress: record[5],
+        ownerPhone: record[6],
+        ownerMemo: record[7],
+
+        visits: updatedVisits,
+
+        // 사진 변경 없음
+        photo: ""
+      };
+
+      const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (!result.success) {
+        throw new Error(
+          result.message || "방문기록 수정에 실패했습니다."
+        );
+      }
+
+      overlay.remove();
+
+      alert("방문기록이 수정되었습니다.");
+
+      loadOwnerList();
+
+    } catch (error) {
+
+      alert(
+        "방문기록 수정에 실패했습니다.\n\n" +
+        error.message
+      );
+
+      applyButton.disabled = false;
+      cancelButton.disabled = false;
+      applyButton.textContent = "적용";
+    }
+  });
+
+  buttons.appendChild(cancelButton);
+  buttons.appendChild(applyButton);
+
+  popup.appendChild(title);
+  popup.appendChild(dateLabel);
+  popup.appendChild(dateInput);
+  popup.appendChild(contentLabel);
+  popup.appendChild(contentInput);
+  popup.appendChild(buttons);
+
+  overlay.appendChild(popup);
+
+  document.body.appendChild(overlay);
+}
+
+for (let i = 9; i < record.length; i++) {
+  
       const visitValue = String(record[i] || "").trim();
 
       if (!visitValue) continue;
@@ -1141,39 +1321,69 @@ if (record[4]) {
       const date = parts.shift().trim();
       const content = parts.join("\n").trim();
 
-      visits.push({
-        date: date,
-        content: content
-      });
+     visits.push({
+  date: date,
+  content: content
+});
 
-      visitCount++;
+visitCount++;
 
-          const visitBox = document.createElement("div");
-      visitBox.className = "owner-visit-item";
+// 현재 방문기록의 정확한 번호 저장
+const visitIndex = visits.length - 1;
 
-      visitBox.style.width = "100%";
-      visitBox.style.boxSizing = "border-box";
-      visitBox.style.border = "1px solid #d5dbe1";
-      visitBox.style.borderRadius = "8px";
-      visitBox.style.padding = "12px";
-      visitBox.style.marginBottom = "10px";
+const visitBox = document.createElement("div");
+visitBox.className = "owner-visit-item";
 
-      const heading = document.createElement("strong");
-      heading.textContent = visitCount + "번째 방문기록";
+visitBox.style.width = "100%";
+visitBox.style.boxSizing = "border-box";
+visitBox.style.border = "1px solid #d5dbe1";
+visitBox.style.borderRadius = "8px";
+visitBox.style.padding = "12px";
+visitBox.style.marginBottom = "10px";
 
-      const dateLine = document.createElement("div");
-      dateLine.className = "owner-visit-date";
-      dateLine.textContent = "방문날짜 : " + date;
+// 제목과 수정 아이콘
+const headingArea = document.createElement("div");
 
-      const contentLine = document.createElement("div");
-      contentLine.className = "owner-visit-text";
-      contentLine.textContent = content;
+headingArea.style.display = "flex";
+headingArea.style.justifyContent = "space-between";
+headingArea.style.alignItems = "center";
+headingArea.style.marginBottom = "6px";
 
-      visitBox.appendChild(heading);
-      visitBox.appendChild(dateLine);
-      visitBox.appendChild(contentLine);
+const heading = document.createElement("strong");
+heading.textContent = visitCount + "번째 방문기록";
 
-      container.appendChild(visitBox);
+const editButton = document.createElement("button");
+editButton.type = "button";
+editButton.textContent = "✏️";
+editButton.title = "방문기록 수정";
+editButton.setAttribute("aria-label", "방문기록 수정");
+
+editButton.style.border = "none";
+editButton.style.background = "transparent";
+editButton.style.fontSize = "20px";
+editButton.style.cursor = "pointer";
+editButton.style.padding = "4px 8px";
+
+editButton.addEventListener("click", function () {
+  openVisitEditor(visitIndex);
+});
+
+headingArea.appendChild(heading);
+headingArea.appendChild(editButton);
+
+const dateLine = document.createElement("div");
+dateLine.className = "owner-visit-date";
+dateLine.textContent = "방문날짜 : " + date;
+
+const contentLine = document.createElement("div");
+contentLine.className = "owner-visit-text";
+contentLine.textContent = content;
+
+visitBox.appendChild(headingArea);
+visitBox.appendChild(dateLine);
+visitBox.appendChild(contentLine);
+
+container.appendChild(visitBox);
     }
 
     if (visitCount === 0) {
