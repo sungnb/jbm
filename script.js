@@ -276,7 +276,9 @@ actions.className = "owner-list-actions";
 // 수정 버튼
 const editButton = document.createElement("button");
 editButton.type = "button";
-editButton.textContent = "수정";
+editButton.textContent = "✏️";
+editButton.title = "수정";
+editButton.setAttribute("aria-label", "수정");
 editButton.className = "owner-action-button";
 
 editButton.addEventListener("click", function () {
@@ -289,8 +291,10 @@ actions.appendChild(editButton);
 // 주소 버튼: 네이버 지도
 if (record[5]) {
   const addressButton = document.createElement("a");
-  addressButton.textContent = "주소";
-  addressButton.className = "owner-action-button";
+  addressButton.textContent = "📍";
+addressButton.title = "주소";
+addressButton.setAttribute("aria-label", "주소");
+addressButton.className = "owner-action-button";
   addressButton.href =
     "https://map.naver.com/p/search/" +
     encodeURIComponent(record[5]);
@@ -303,8 +307,10 @@ if (record[5]) {
 // 전화 버튼: 전화번호가 있을 때만 표시
 if (record[7]) {
   const phoneButton = document.createElement("a");
-  phoneButton.textContent = "전화";
-  phoneButton.className = "owner-action-button";
+  phoneButton.textContent = "📞";
+phoneButton.title = "전화";
+phoneButton.setAttribute("aria-label", "전화");
+phoneButton.className = "owner-action-button";
   phoneButton.href = "tel:" + record[7].replace(/[^0-9+]/g, "");
 
   actions.appendChild(phoneButton);
@@ -313,7 +319,9 @@ if (record[7]) {
 // 삭제 버튼
 const deleteButton = document.createElement("button");
 deleteButton.type = "button";
-deleteButton.textContent = "삭제";
+deleteButton.textContent = "🗑️";
+deleteButton.title = "삭제";
+deleteButton.setAttribute("aria-label", "삭제");
 deleteButton.className =
   "owner-action-button owner-delete-button";
 
@@ -323,7 +331,7 @@ deleteButton.addEventListener("click", async function () {
   }
 
   deleteButton.disabled = true;
-  deleteButton.textContent = "삭제 중...";
+ deleteButton.textContent = "⏳";
 
   try {
     const response = await fetch(SCRIPT_URL, {
@@ -352,7 +360,7 @@ deleteButton.addEventListener("click", async function () {
     alert("삭제에 실패했습니다.\n\n" + error.message);
 
     deleteButton.disabled = false;
-    deleteButton.textContent = "삭제";
+    deleteButton.textContent = "🗑️";
   }
 });
 
