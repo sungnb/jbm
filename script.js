@@ -165,6 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // 사진 전체 화면 및 확대 기능
 // =========================
 
+
 function openPhotoViewer(imageUrl) {
 
   const overlay = document.createElement("div");
@@ -182,7 +183,6 @@ function openPhotoViewer(imageUrl) {
   overlay.style.overflow = "hidden";
   overlay.style.touchAction = "none";
 
-  // 닫기 버튼
   const closeButton = document.createElement("button");
 
   closeButton.textContent = "×";
@@ -197,7 +197,6 @@ function openPhotoViewer(imageUrl) {
   closeButton.style.border = "none";
   closeButton.style.zIndex = "2";
 
-  // 전체 화면 사진
   const image = document.createElement("img");
 
   image.src = imageUrl;
@@ -208,11 +207,11 @@ function openPhotoViewer(imageUrl) {
   image.style.width = "auto";
   image.style.height = "auto";
   image.style.objectFit = "contain";
+  image.style.position = "absolute";
   image.style.transformOrigin = "center center";
   image.style.touchAction = "none";
   image.style.userSelect = "none";
   image.style.webkitUserSelect = "none";
-  image.style.position = "absolute";
 
   let scale = 1;
   let moveX = 0;
@@ -239,6 +238,7 @@ function openPhotoViewer(imageUrl) {
 
   image.addEventListener("pointerdown", function (event) {
 
+    event.preventDefault();
     image.setPointerCapture(event.pointerId);
 
     pointers.set(event.pointerId, {
@@ -267,6 +267,8 @@ function openPhotoViewer(imageUrl) {
 
     if (!pointers.has(event.pointerId)) return;
 
+    event.preventDefault();
+
     pointers.set(event.pointerId, {
       x: event.clientX,
       y: event.clientY
@@ -283,7 +285,7 @@ function openPhotoViewer(imageUrl) {
       updateImage();
     }
 
-    if (pointers.size === 2) {
+    if (pointers.size === 2 && startDistance > 0) {
 
       const points = Array.from(pointers.values());
 
@@ -300,11 +302,17 @@ function openPhotoViewer(imageUrl) {
         )
       );
 
+      if (scale === 1) {
+        moveX = 0;
+        moveY = 0;
+      }
+
       updateImage();
     }
   });
 
   function endPointer(event) {
+
     pointers.delete(event.pointerId);
 
     if (pointers.size === 1) {
@@ -313,10 +321,36 @@ function openPhotoViewer(imageUrl) {
       lastX = point.x;
       lastY = point.y;
     }
+
+    if (pointers.size === 0) {
+      startDistance = 0;
+    }
   }
 
   image.addEventListener("pointerup", endPointer);
   image.addEventListener("pointercancel", endPointer);
+
+  // PC 마우스 휠 확대 및 축소
+  overlay.addEventListener("wheel", function (event) {
+
+    event.preventDefault();
+
+    scale = Math.min(
+      5,
+      Math.max(
+        1,
+        scale + (event.deltaY < 0 ? 0.2 : -0.2)
+      )
+    );
+
+    if (scale === 1) {
+      moveX = 0;
+      moveY = 0;
+    }
+
+    updateImage();
+
+  }, { passive: false });
 
   // 닫기
   function closeViewer() {
@@ -339,7 +373,6 @@ function openPhotoViewer(imageUrl) {
 
   document.body.style.overflow = "hidden";
 }
-
 
   // =========================
   // 날짜 형식 변환
