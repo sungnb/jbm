@@ -408,19 +408,19 @@ function openPhotoViewer(imageUrl) {
       const top = document.createElement("div");
       top.className = "owner-list-top";
 
-      // 첫째 줄: 요일
+// 첫째 줄: 최근 방문날짜
+const date = document.createElement("div");
+date.className = "owner-list-date";
+date.textContent = record[3] || "";
+
+// 둘째 줄: 요일
 const title = document.createElement("button");
 title.type = "button";
 title.className = "owner-list-title";
 title.textContent = record[0];
 
-// 오른쪽: 최근 방문날짜
-const date = document.createElement("span");
-date.className = "owner-list-date";
-date.textContent = record[3] || "";
-
-top.appendChild(title);
 top.appendChild(date);
+top.appendChild(title);
 
 // 둘째 줄: 구역번호 및 K열 링크
 const region = document.createElement("div");
