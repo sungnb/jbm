@@ -513,7 +513,7 @@ body {
   border-bottom: 1px solid #d9dfe5;
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
+  grid-template-rows: auto auto;
   column-gap: 13px;
   align-items: center;
   background: white;
@@ -522,7 +522,7 @@ body {
 /* 왼쪽 원형 사진 */
 .owner-list-photo {
   grid-column: 1;
-  grid-row: 1 / 3;
+  grid-row: 1;
   width: 88px;
   height: 88px;
   border-radius: 50%;
@@ -541,6 +541,7 @@ body {
   grid-column: 2;
   grid-row: 1;
   min-width: 0;
+  align-self: center;
 }
 
 /* 날짜와 요일 */
@@ -568,6 +569,7 @@ body {
   font-family: inherit;
   font-size: 18px;
   font-weight: 800;
+  padding: 0;
 }
 
 /* 구역번호 */
@@ -583,7 +585,7 @@ body {
   text-decoration: underline;
 }
 
-/* 성별 및 연령 */
+/* 집주인 정보 */
 .owner-list-summary {
   margin-top: 7px;
   color: #337fc0;
@@ -594,6 +596,7 @@ body {
 /* 상세 정보 */
 .owner-detail {
   grid-column: 1 / 3;
+  grid-row: 3;
   width: 100%;
   padding: 14px;
   background: #f4f6f8;
@@ -668,18 +671,17 @@ body.dark .owner-list-item {
 /* 목록의 수정·주소·전화·삭제 버튼 */
 .owner-list-actions {
   grid-column: 1 / 3;
-  grid-row: 3;
-  display: flex;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 0;
   width: 100%;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .owner-action-button {
-  flex: 1;
-  width: 25%;
+  width: 100%;
   height: 42px;
   display: flex;
   align-items: center;
@@ -694,6 +696,11 @@ body.dark .owner-list-item {
   text-decoration: none;
   outline: none;
   box-shadow: none;
+}
+
+.owner-action-button[aria-disabled="true"] {
+  opacity: 0.3;
+  pointer-events: none;
 }
 
 .owner-list-actions a {
