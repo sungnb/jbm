@@ -1405,14 +1405,15 @@ container.appendChild(visitBox);
 
     container.appendChild(newTitle);
 
-      const dateGroup = document.createElement("div");
-dateGroup.className = "owner-edit-field";
+const dateGroup = document.createElement("div");
+dateGroup.className = "owner-edit-field owner-new-date-group";
 
 const dateLabel = document.createElement("label");
 dateLabel.textContent = "이번 방문날짜";
 
 const newDateInput = document.createElement("input");
 newDateInput.type = "date";
+newDateInput.className = "owner-new-date-input";
 
     const today = new Date();
 
