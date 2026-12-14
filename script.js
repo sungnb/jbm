@@ -149,16 +149,196 @@ document.addEventListener("DOMContentLoaded", function () {
   // 구글 드라이브 사진 주소 변환
   // =========================
 
-  function getDriveImageUrl(url) {
-    if (!url) return "";
+ function getDriveImageUrl(url) {
+  if (!url) return "";
 
-    const match = String(url).match(/\/d\/([^/]+)/);
+  const match = String(url).match(/\/d\/([^/]+)/);
 
-    if (!match) return url;
+  if (!match) return url;
 
-    return "https://drive.google.com/thumbnail?id=" +
-      match[1] + "&sz=w600";
+  return "https://drive.google.com/thumbnail?id=" +
+    match[1] + "&sz=w600";
+}
+
+
+// =========================
+// 사진 전체 화면 및 확대 기능
+// =========================
+
+function openPhotoViewer(imageUrl) {
+
+  const overlay = document.createElement("div");
+
+  overlay.style.position = "fixed";
+  overlay.style.top = "0";
+  overlay.style.left = "0";
+  overlay.style.width = "100vw";
+  overlay.style.height = "100vh";
+  overlay.style.background = "#000";
+  overlay.style.zIndex = "99999";
+  overlay.style.display = "flex";
+  overlay.style.alignItems = "center";
+  overlay.style.justifyContent = "center";
+  overlay.style.overflow = "hidden";
+  overlay.style.touchAction = "none";
+
+  // 닫기 버튼
+  const closeButton = document.createElement("button");
+
+  closeButton.textContent = "×";
+  closeButton.style.position = "absolute";
+  closeButton.style.top = "15px";
+  closeButton.style.right = "20px";
+  closeButton.style.width = "45px";
+  closeButton.style.height = "45px";
+  closeButton.style.fontSize = "36px";
+  closeButton.style.color = "#fff";
+  closeButton.style.background = "transparent";
+  closeButton.style.border = "none";
+  closeButton.style.zIndex = "2";
+
+  // 전체 화면 사진
+  const image = document.createElement("img");
+
+  image.src = imageUrl;
+  image.alt = "집주인 사진";
+
+  image.style.maxWidth = "100vw";
+  image.style.maxHeight = "100vh";
+  image.style.width = "auto";
+  image.style.height = "auto";
+  image.style.objectFit = "contain";
+  image.style.transformOrigin = "center center";
+  image.style.touchAction = "none";
+  image.style.userSelect = "none";
+  image.style.webkitUserSelect = "none";
+  image.style.position = "absolute";
+
+  let scale = 1;
+  let moveX = 0;
+  let moveY = 0;
+
+  const pointers = new Map();
+
+  let startDistance = 0;
+  let startScale = 1;
+  let lastX = 0;
+  let lastY = 0;
+
+  function updateImage() {
+    image.style.transform =
+      `translate(${moveX}px, ${moveY}px) scale(${scale})`;
   }
+
+  function getDistance(a, b) {
+    return Math.hypot(
+      a.x - b.x,
+      a.y - b.y
+    );
+  }
+
+  image.addEventListener("pointerdown", function (event) {
+
+    image.setPointerCapture(event.pointerId);
+
+    pointers.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY
+    });
+
+    if (pointers.size === 1) {
+      lastX = event.clientX;
+      lastY = event.clientY;
+    }
+
+    if (pointers.size === 2) {
+      const points = Array.from(pointers.values());
+
+      startDistance = getDistance(
+        points[0],
+        points[1]
+      );
+
+      startScale = scale;
+    }
+  });
+
+  image.addEventListener("pointermove", function (event) {
+
+    if (!pointers.has(event.pointerId)) return;
+
+    pointers.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY
+    });
+
+    if (pointers.size === 1 && scale > 1) {
+
+      moveX += event.clientX - lastX;
+      moveY += event.clientY - lastY;
+
+      lastX = event.clientX;
+      lastY = event.clientY;
+
+      updateImage();
+    }
+
+    if (pointers.size === 2) {
+
+      const points = Array.from(pointers.values());
+
+      const distance = getDistance(
+        points[0],
+        points[1]
+      );
+
+      scale = Math.min(
+        5,
+        Math.max(
+          1,
+          startScale * distance / startDistance
+        )
+      );
+
+      updateImage();
+    }
+  });
+
+  function endPointer(event) {
+    pointers.delete(event.pointerId);
+
+    if (pointers.size === 1) {
+      const point = Array.from(pointers.values())[0];
+
+      lastX = point.x;
+      lastY = point.y;
+    }
+  }
+
+  image.addEventListener("pointerup", endPointer);
+  image.addEventListener("pointercancel", endPointer);
+
+  // 닫기
+  function closeViewer() {
+    overlay.remove();
+    document.body.style.overflow = "";
+  }
+
+  closeButton.addEventListener("click", closeViewer);
+
+  overlay.addEventListener("click", function (event) {
+    if (event.target === overlay) {
+      closeViewer();
+    }
+  });
+
+  overlay.appendChild(image);
+  overlay.appendChild(closeButton);
+
+  document.body.appendChild(overlay);
+
+  document.body.style.overflow = "hidden";
+}
 
 
   // =========================
@@ -375,8 +555,14 @@ detail.hidden = true;
       });
 
       photo.addEventListener("click", function () {
-        detail.hidden = !detail.hidden;
-      });
+
+  if (!photo.src || photo.classList.contains("no-photo")) {
+    return;
+  }
+
+  openPhotoViewer(photo.src);
+
+});
 
      item.appendChild(photo);
 item.appendChild(info);
