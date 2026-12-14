@@ -422,7 +422,7 @@ title.textContent = record[0];
 top.appendChild(date);
 top.appendChild(title);
 
-// 둘째 줄: 구역번호 및 K열 링크
+// 둘째 줄: 구역번호 및 I열 링크
 const region = document.createElement("div");
 region.className = "owner-list-region";
 
