@@ -1166,7 +1166,7 @@ function openVisitEditor(visitIndex) {
   dateLabel.style.fontWeight = "700";
   dateLabel.style.marginBottom = "6px";
 
-  const dateInput = document.createElement("input");
+   const dateInput = document.createElement("input");
   dateInput.type = "date";
   dateInput.value = convertDateForInput(visit.date);
 
@@ -1174,11 +1174,16 @@ function openVisitEditor(visitIndex) {
   dateInput.style.width = "100%";
   dateInput.style.minWidth = "0";
   dateInput.style.maxWidth = "100%";
-  dateInput.style.boxSizing = "border-box";
-  dateInput.style.padding = "14px 8px";
+  dateInput.style.height = "49px";
+  dateInput.style.padding = "0 4px";
   dateInput.style.marginBottom = "14px";
-  dateInput.style.fontSize = "16px";
-  dateInput.style.textAlign = "center";
+  dateInput.style.fontSize = "14px";
+  dateInput.style.textAlign = "left";
+  dateInput.style.boxSizing = "border-box";
+  dateInput.style.border = "5px solid #66839d";
+  dateInput.style.borderRadius = "8px";
+  dateInput.style.appearance = "none";
+  dateInput.style.webkitAppearance = "none";
 
   const contentLabel = document.createElement("label");
   contentLabel.textContent = "방문내용";
