@@ -305,17 +305,16 @@ addressButton.className = "owner-action-button";
 }
 
 // 전화 버튼: 전화번호가 있을 때만 표시
-if (record[7]) {
+if (record[6]) {
   const phoneButton = document.createElement("a");
   phoneButton.textContent = "📞";
-phoneButton.title = "전화";
-phoneButton.setAttribute("aria-label", "전화");
-phoneButton.className = "owner-action-button";
-  phoneButton.href = "tel:" + record[7].replace(/[^0-9+]/g, "");
-
+  phoneButton.title = "전화";
+  phoneButton.setAttribute("aria-label", "전화");
+  phoneButton.className = "owner-action-button";
+  phoneButton.href = "tel:" + record[6].replace(/[^0-9+]/g, "");
   actions.appendChild(phoneButton);
 }
-
+      
 // 삭제 버튼
 const deleteButton = document.createElement("button");
 deleteButton.type = "button";
