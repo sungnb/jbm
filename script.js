@@ -871,13 +871,6 @@ renderOwnerDetail(detail, record, rowNumber);
       return input;
     }
 
-    // 기타 집주인 정보
-    const basicTitle = document.createElement("h3");
-    basicTitle.textContent = "기타 집주인 정보";
-    basicTitle.className = "owner-visit-title";
-
-    container.appendChild(basicTitle);
-
     const dayInput = createField(
       "요일",
       "select",
