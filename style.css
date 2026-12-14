@@ -607,11 +607,13 @@ body {
 /* 상세 사진 */
 .owner-detail-photo {
   display: block;
-  width: 100%;
-  height: 180px;
+  width: calc(100% + 28px) !important;
+  max-width: none !important;
+  height: auto;
   object-fit: contain;
-  margin-bottom: 12px;
+  margin: -14px -14px 12px;
   border-radius: 8px;
+  cursor: zoom-in;
 }
 
 /* 상세 정보 한 줄 */
@@ -759,5 +761,17 @@ body.dark .owner-edit-field textarea {
   flex: 1;
   width: 50%;
   margin-top: 0;
+}
+
+/* 날짜와 방문내용 입력란 너비 통일 */
+#visitDate,
+#visitContent,
+.owner-detail .owner-edit-field input[type="date"],
+.owner-detail .owner-edit-field textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
