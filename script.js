@@ -145,6 +145,22 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.appendChild(script);
   }
 
+   // =========================
+  // 구글 드라이브 사진 주소 변환
+  // =========================
+
+  function getDriveImageUrl(url) {
+    if (!url) return "";
+
+    const match = String(url).match(/\/d\/([^/]+)/);
+
+    if (!match) return url;
+
+    return "https://drive.google.com/thumbnail?id=" +
+      match[1] + "&sz=w600";
+  }
+
+
   // =========================
   // 날짜 형식 변환
   // =========================
@@ -194,11 +210,11 @@ document.addEventListener("DOMContentLoaded", function () {
       photo.className = "owner-list-photo";
       photo.alt = "집주인 사진";
 
-      if (record[4]) {
-        photo.src = record[4];
-      } else {
-        photo.classList.add("no-photo");
-      }
+     if (record[4]) {
+  photo.src = getDriveImageUrl(record[4]);
+} else {
+  photo.classList.add("no-photo");
+}
 
       photo.onerror = function () {
         photo.removeAttribute("src");
@@ -287,12 +303,12 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
     if (record[4]) {
-      const image = document.createElement("img");
-      image.src = record[4];
-      image.alt = "집주인 사진";
-      image.className = "owner-detail-photo";
-      container.appendChild(image);
-    }
+  const image = document.createElement("img");
+  image.src = getDriveImageUrl(record[4]);
+  image.alt = "집주인 사진";
+  image.className = "owner-detail-photo";
+  container.appendChild(image);
+}
 
     labels.forEach(function (label, index) {
       const line = document.createElement("div");
