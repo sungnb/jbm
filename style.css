@@ -679,15 +679,17 @@ body.dark .owner-list-item {
   flex: 1;
   height: 40px;
   border: none;
-  border-radius: 8px;
-  background: #3374a9;
-  color: white;
-  font-size: 14px;
+  border-radius: 0;
+  background: transparent;
+  color: #3374a9;
+  font-size: 22px;
   font-weight: 700;
+  padding: 0;
 }
 
 .owner-delete-button {
-  background: #c94b4b;
+  background: transparent;
+  color: #c94b4b;
 }
 
 body.dark .owner-list-title {
