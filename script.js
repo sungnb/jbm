@@ -438,17 +438,18 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const data = {
-          ?action=list&callback=
-          ownerDay: inputs[0].value,
-          ownerNumber: inputs[1].value,
-          ownerInfo: inputs[2].value,
-          visitDate: inputs[3].value,
-          ownerAddress: inputs[4].value,
-          visitContent: inputs[5].value,
-          ownerPhone: inputs[6].value,
-          ownerMemo: inputs[7].value,
-          photo: photoData
-        };
+  action: "updateOwner",
+  rowNumber: rowNumber,
+  ownerDay: inputs[0].value,
+  ownerNumber: inputs[1].value,
+  ownerInfo: inputs[2].value,
+  visitDate: inputs[3].value,
+  ownerAddress: inputs[4].value,
+  visitContent: inputs[5].value,
+  ownerPhone: inputs[6].value,
+  ownerMemo: inputs[7].value,
+  photo: photoData
+};
 
         const response = await fetch(SCRIPT_URL, {
           method: "POST",
