@@ -1169,10 +1169,16 @@ function openVisitEditor(visitIndex) {
   const dateInput = document.createElement("input");
   dateInput.type = "date";
   dateInput.value = convertDateForInput(visit.date);
+
+  dateInput.style.display = "block";
   dateInput.style.width = "100%";
+  dateInput.style.minWidth = "0";
+  dateInput.style.maxWidth = "100%";
   dateInput.style.boxSizing = "border-box";
-  dateInput.style.padding = "10px";
+  dateInput.style.padding = "14px 8px";
   dateInput.style.marginBottom = "14px";
+  dateInput.style.fontSize = "16px";
+  dateInput.style.textAlign = "center";
 
   const contentLabel = document.createElement("label");
   contentLabel.textContent = "방문내용";
@@ -1197,13 +1203,24 @@ function openVisitEditor(visitIndex) {
   buttons.style.gap = "10px";
   buttons.style.marginTop = "16px";
 
-  const cancelButton = document.createElement("button");
+   const cancelButton = document.createElement("button");
   cancelButton.type = "button";
   cancelButton.textContent = "취소";
 
   const applyButton = document.createElement("button");
   applyButton.type = "button";
   applyButton.textContent = "적용";
+
+  [cancelButton, applyButton].forEach(function (button) {
+    button.style.minWidth = "100px";
+    button.style.height = "52px";
+    button.style.padding = "10px 22px";
+    button.style.fontSize = "20px";
+    button.style.fontWeight = "700";
+    button.style.border = "none";
+    button.style.borderRadius = "8px";
+    button.style.cursor = "pointer";
+  });
 
   cancelButton.addEventListener("click", function () {
     overlay.remove();
@@ -1414,6 +1431,15 @@ dateLabel.textContent = "이번 방문날짜";
 const newDateInput = document.createElement("input");
 newDateInput.type = "date";
 newDateInput.className = "owner-new-date-input";
+
+newDateInput.style.display = "block";
+newDateInput.style.width = "100%";
+newDateInput.style.minWidth = "0";
+newDateInput.style.maxWidth = "100%";
+newDateInput.style.boxSizing = "border-box";
+newDateInput.style.padding = "14px 8px";
+newDateInput.style.fontSize = "16px";
+newDateInput.style.textAlign = "center";
 
     const today = new Date();
 
