@@ -760,23 +760,40 @@ renderOwnerDetail(detail, record, rowNumber);
       contentBox.className = "owner-visit-content";
       contentBox.hidden = true;
 
+        let visitCount = 0;
+
+    for (let i = 9; i < record.length; i++) {
+
+      const visitValue = String(record[i] || "").trim();
+
+      if (!visitValue) continue;
+
+      visitCount++;
+
+      const parts = visitValue.split(/\r?\n/);
+
+      const visitDate = parts.shift().trim();
+      const visitContent = parts.join("\n").trim();
+
+      const visitBox = document.createElement("div");
+      visitBox.className = "owner-visit-item";
+
+      visitBox.style.width = "100%";
+      visitBox.style.boxSizing = "border-box";
+
       const dateLine = document.createElement("div");
       dateLine.className = "owner-visit-date";
-      dateLine.textContent = "방문날짜 : " + visitDate;
+      dateLine.textContent = visitDate;
 
       const contentLine = document.createElement("div");
       contentLine.className = "owner-visit-text";
       contentLine.textContent = visitContent;
 
-      contentBox.appendChild(dateLine);
-      contentBox.appendChild(contentLine);
+      contentLine.style.whiteSpace = "pre-wrap";
+      contentLine.style.overflowWrap = "anywhere";
 
-      summaryButton.addEventListener("click", function () {
-        contentBox.hidden = !contentBox.hidden;
-      });
-
-      visitBox.appendChild(summaryButton);
-      visitBox.appendChild(contentBox);
+      visitBox.appendChild(dateLine);
+      visitBox.appendChild(contentLine);
 
       container.appendChild(visitBox);
     }
