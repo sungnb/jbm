@@ -829,3 +829,9 @@ body.dark .owner-visit-date {
   padding-bottom: 12px !important;
   margin-bottom: 12px !important;
 }
+
+/* 어두운 화면 - 상세 보기의 주소와 전화번호 글자색 */
+body.dark .owner-detail-line a,
+body.dark .owner-detail-line {
+  color: #FFFFFF !important;
+}
