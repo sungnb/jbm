@@ -596,6 +596,16 @@ summary.textContent = record[2];
 info.appendChild(top);
 info.appendChild(region);
 info.appendChild(summary);
+
+// 다섯째 줄: 비고 내용 (비고라는 제목은 표시하지 않음)
+const memo = document.createElement("div");
+memo.className = "owner-list-memo";
+memo.textContent = String(record[7] || "").trim();
+
+if (memo.textContent) {
+  info.appendChild(memo);
+}
+
 // 목록 아래 기능 버튼
 const actions = document.createElement("div");
 actions.className = "owner-list-actions";
