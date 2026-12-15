@@ -1208,9 +1208,10 @@ function openVisitEditor(visitIndex) {
   buttons.style.gap = "10px";
   buttons.style.marginTop = "16px";
 
-   const cancelButton = document.createElement("button");
+  const cancelButton = document.createElement("button");
   cancelButton.type = "button";
   cancelButton.textContent = "취소";
+  cancelButton.style.color = "red";
 
   const applyButton = document.createElement("button");
   applyButton.type = "button";
