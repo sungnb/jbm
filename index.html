@@ -55,18 +55,17 @@
 </section>
 
     <!-- 추가 화면 -->
-    <section id="pageAdd" class="page hidden">
-      <div class="page-heading">새 집주인 등록</div>
-      <p class="page-description">새로운 집주인의 정보를 입력해 주세요.</p>
+   <section id="pageAdd" class="page hidden">
+  <div class="page-heading">새 집주인 등록</div>
 
-      <form id="addForm">
+  <form id="addForm">
 
         <div class="form-group">
   <label>집주인 구분</label>
 
   <div class="owner-category-row">
     <div class="owner-category-item">
-      <label for="ownerDay">요일 (A열)</label>
+      <label for="ownerDay">요일</label>
       <select id="ownerDay" required>
         <option value="">요일 선택</option>
         <option value="화요일">화요일</option>
@@ -79,7 +78,7 @@
     </div>
 
     <div class="owner-category-item">
-      <label for="ownerNumber">구역번호 (B열)</label>
+      <label for="ownerNumber">구역번호</label>
       <input
         type="number"
         id="ownerNumber"
@@ -130,8 +129,8 @@
             accept="image/*"
           >
           <div id="photoPreview" class="photo-preview">
-            사진을 선택하면 여기에 표시됩니다.
-          </div>
+          사진은 여기에 표시됩니다.
+        </div>
         </div>
 
         <div class="form-group">
@@ -148,7 +147,7 @@
           <textarea
             id="visitContent"
             rows="4"
-            placeholder="방문한 내용이나 대화를 기록해 주세요."
+            placeholder="대화 내용을 기록해 주세요."
           ></textarea>
         </div>
 
@@ -166,7 +165,7 @@
           <textarea
             id="ownerMemo"
             rows="3"
-            placeholder="추가로 기록할 내용을 입력해 주세요."
+            placeholder="예: 201호"
           ></textarea>
         </div>
 
