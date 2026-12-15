@@ -528,7 +528,7 @@ date.className = "owner-list-date";
 if (document.body.classList.contains("dark")) {
   date.style.setProperty("color", "#ffffff", "important");
 } else {
-  date.style.setProperty("color", "#253443", "important");
+  date.style.setProperty("color", "#000000", "important");
 }
 
 const dateMatch = String(latestVisit.date || "").match(
