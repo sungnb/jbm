@@ -529,10 +529,6 @@ date.style.color = "#253443";
 const dateMatch = String(latestVisit.date || "").match(
   /^(\d{4})[.년/-]\s*(\d{1,2})[.월/-]\s*(\d{1,2})/
 );
-    
-} else {
-  date.textContent = latestVisit.date || "";
-}
 
 if (dateMatch) {
   const year = Number(dateMatch[1]);
@@ -548,7 +544,7 @@ if (dateMatch) {
     String(day).padStart(2, "0") +
     " (" + weekDays[visitDay.getDay()] + ")";
 } else {
-  date.textContent = record[3] || "";
+  date.textContent = latestVisit.date || "";
 }
 
 // 둘째 줄: 요일 (클릭 기능 없음)
