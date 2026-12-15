@@ -1171,13 +1171,14 @@ function openVisitEditor(visitIndex) {
   dateInput.value = convertDateForInput(visit.date);
 
   dateInput.style.display = "block";
-  dateInput.style.width = "300px";
+  dateInput.style.width = "200px";
   dateInput.style.maxWidth = "100%";
-  dateInput.style.height = "49px";
+  dateInput.style.height = "30px";
   dateInput.style.margin = "0 auto 14px auto";
-  dateInput.style.padding = "0 12px";
+  dateInput.style.padding = "0";
   dateInput.style.fontSize = "14px";
   dateInput.style.textAlign = "center";
+  dateInput.style.lineHeight = "30px";
   dateInput.style.boxSizing = "border-box";
   dateInput.style.border = "2px solid #66839d";
   dateInput.style.borderRadius = "25px";
