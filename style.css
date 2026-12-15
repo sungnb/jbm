@@ -27,7 +27,7 @@ body {
 }
 
 .header-title {
-  font-size: 30px;
+  font-size: 30px !important;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -170,7 +170,7 @@ body {
   border: none;
   background: transparent;
   color: #89939d;
-  font-size: 22px;
+  font-size: 22px !important;
   font-weight: 600;
   display: flex;
   flex-direction: column;
