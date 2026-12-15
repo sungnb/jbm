@@ -1897,14 +1897,23 @@ loadOwnerList();
   });
 
   // 화면 테마 적용
-  function setTheme(theme) {
-    document.body.classList.toggle("dark", theme === "dark");
+ function setTheme(theme) {
+  document.body.classList.toggle("dark", theme === "dark");
 
-    lightTheme.classList.toggle("active", theme === "light");
-    darkTheme.classList.toggle("active", theme === "dark");
+  lightTheme.classList.toggle("active", theme === "light");
+  darkTheme.classList.toggle("active", theme === "dark");
 
-    localStorage.setItem("revisitTheme", theme);
-  }
+  // 재방문 목록 날짜 글자색 변경
+  document.querySelectorAll(".owner-list-date").forEach(function (date) {
+    date.style.setProperty(
+      "color",
+      theme === "dark" ? "#ffffff" : "#000000",
+      "important"
+    );
+  });
+
+  localStorage.setItem("revisitTheme", theme);
+}
 
   lightTheme.addEventListener("click", function () {
     setTheme("light");
