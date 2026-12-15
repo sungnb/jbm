@@ -1365,7 +1365,7 @@ visitBox.style.borderRadius = "8px";
 visitBox.style.padding = "12px";
 visitBox.style.marginBottom = "10px";
 
-// 제목과 수정 아이콘
+// 제목과 수정 / 삭제 아이콘
 const headingArea = document.createElement("div");
 
 headingArea.style.display = "flex";
@@ -1376,6 +1376,14 @@ headingArea.style.marginBottom = "6px";
 const heading = document.createElement("strong");
 heading.textContent = visitCount + "번째 방문기록";
 
+// 오른쪽 아이콘 영역
+const iconArea = document.createElement("div");
+
+iconArea.style.display = "flex";
+iconArea.style.alignItems = "center";
+iconArea.style.gap = "8px";
+
+// 수정 아이콘
 const editButton = document.createElement("button");
 editButton.type = "button";
 editButton.textContent = "✏️";
@@ -1392,8 +1400,108 @@ editButton.addEventListener("click", function () {
   openVisitEditor(visitIndex);
 });
 
+iconArea.appendChild(editButton);
+
+// 마지막 방문기록에만 휴지통 표시
+const isLastVisit = !record.slice(i + 1).some(function (value) {
+  return String(value || "").trim() !== "";
+});
+
+if (isLastVisit) {
+
+  const deleteVisitButton = document.createElement("button");
+
+  deleteVisitButton.type = "button";
+  deleteVisitButton.textContent = "🗑️";
+  deleteVisitButton.title = "마지막 방문기록 삭제";
+  deleteVisitButton.setAttribute(
+    "aria-label",
+    "마지막 방문기록 삭제"
+  );
+
+  deleteVisitButton.style.border = "none";
+  deleteVisitButton.style.background = "transparent";
+  deleteVisitButton.style.fontSize = "20px";
+  deleteVisitButton.style.cursor = "pointer";
+  deleteVisitButton.style.padding = "4px 8px";
+
+  deleteVisitButton.addEventListener("click", async function () {
+
+    if (!confirm("마지막 방문기록을 삭제하시겠습니까?")) {
+      return;
+    }
+
+    deleteVisitButton.disabled = true;
+    deleteVisitButton.textContent = "⏳";
+
+    try {
+
+      const updatedVisits = visits.slice();
+
+      updatedVisits.splice(visitIndex, 1);
+
+      const latestVisitDate = updatedVisits.length
+        ? updatedVisits[updatedVisits.length - 1].date
+        : "";
+
+      const data = {
+        action: "updateOwner",
+        rowNumber: rowNumber,
+
+        ownerDay: record[0],
+        ownerNumber: record[1],
+        ownerInfo: record[2],
+
+        // 삭제 후 가장 최근 방문날짜로 갱신
+        visitDate: latestVisitDate,
+
+        ownerAddress: record[5],
+        ownerPhone: record[6],
+        ownerMemo: record[7],
+
+        visits: updatedVisits,
+
+        // 사진 변경 없음
+        photo: ""
+      };
+
+      const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (!result.success) {
+        throw new Error(
+          result.message || "방문기록 삭제에 실패했습니다."
+        );
+      }
+
+      alert("마지막 방문기록이 삭제되었습니다.");
+
+      loadOwnerList();
+
+    } catch (error) {
+
+      alert(
+        "방문기록 삭제에 실패했습니다.\n\n" +
+        error.message
+      );
+
+      deleteVisitButton.disabled = false;
+      deleteVisitButton.textContent = "🗑️";
+    }
+  });
+
+  iconArea.appendChild(deleteVisitButton);
+}
+
 headingArea.appendChild(heading);
-headingArea.appendChild(editButton);
+headingArea.appendChild(iconArea);
 
 const dateLine = document.createElement("div");
 dateLine.className = "owner-visit-date";
