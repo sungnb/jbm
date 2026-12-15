@@ -813,8 +813,7 @@ body.dark .owner-edit-field textarea {
   
 }
 
-/* 밝은 화면 - 날짜 글자색 남색 */
-body:not(.dark) .owner-list-date,
+/* 밝은 화면 - 방문기록 날짜만 남색 */
 body:not(.dark) .owner-visit-date {
   color: #253443 !important;
 }
