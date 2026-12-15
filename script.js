@@ -524,7 +524,12 @@ function openPhotoViewer(imageUrl) {
 // 첫째 줄: 최근 방문날짜 + 요일 표시
 const date = document.createElement("div");
 date.className = "owner-list-date";
-date.style.color = "#253443";
+
+if (document.body.classList.contains("dark")) {
+  date.style.color = "#ffffff";
+} else {
+  date.style.color = "#253443";
+}
 
 const dateMatch = String(latestVisit.date || "").match(
   /^(\d{4})[.년/-]\s*(\d{1,2})[.월/-]\s*(\d{1,2})/
