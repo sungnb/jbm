@@ -1973,7 +1973,9 @@ loadOwnerList();
     const hasValue =
       field.type === "file"
         ? field.files.length > 0
-        : String(field.value || "").trim() !== "";
+        : field.id === "visitDate"
+          ? false
+          : String(field.value || "").trim() !== "";
 
     field.style.setProperty(
       "background-color",
