@@ -1694,8 +1694,8 @@ loadOwnerList();
   const darkTheme = document.getElementById("darkTheme");
   const fontMinus = document.getElementById("fontMinus");
   const fontPlus = document.getElementById("fontPlus");
-  const fontSizeDisplay = document.getElementById("fontSizeDisplay");
-
+   const fontSizeDisplay = document.getElementById("fontSizeDisplay");
+  const mainContent = document.querySelector(".main-content");
   let fontSize = Number(localStorage.getItem("revisitFontSize")) || 100;
 
   // 설정 창 열기 / 닫기
@@ -1721,10 +1721,10 @@ loadOwnerList();
     setTheme("dark");
   });
 
-  // 글자 크기 적용
+   // 글자 크기 적용 - 본문만 확대
   function updateFontSize() {
     fontSizeDisplay.textContent = fontSize + "%";
-    document.body.style.zoom = fontSize + "%";
+    mainContent.style.zoom = fontSize + "%";
 
     localStorage.setItem("revisitFontSize", fontSize);
   }
