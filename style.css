@@ -180,7 +180,7 @@ body {
 }
 
 .nav-button span {
-  font-size: 23px;
+  font-size: 23px !important;
   line-height: 1;
 }
 
