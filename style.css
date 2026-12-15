@@ -554,7 +554,7 @@ body {
 
 /* 최근 방문날짜 */
 .owner-list-date {
-  color: #59636d;
+  color: #253443 !important;
   font-size: 14px;
   font-weight: 600;
 }
@@ -810,4 +810,9 @@ body.dark .owner-edit-field textarea {
   min-height: 52px;
   font-size: 20px;
   font-weight: 700;
+  
+}
+/* 방문 기록 날짜 글자색 통일 */
+.owner-visit-date {
+  color: #253443 !important;
 }
