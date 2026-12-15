@@ -842,3 +842,16 @@ body.dark .owner-detail-line a,
 body.dark .owner-detail-line {
   color: #FFFFFF !important;
 }
+
+/* 재방문 목록 비고 내용 */
+.owner-list-memo {
+  margin-top: 3px;
+  color: #253443;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+body.dark .owner-list-memo {
+  color: #e8edf3;
+}
