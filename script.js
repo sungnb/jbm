@@ -409,11 +409,91 @@ function openPhotoViewer(imageUrl) {
       return;
     }
 
+        // 방문기록 5개 중 가장 최근 날짜 찾기
+    function getLatestVisitInfo(record) {
+
+      let latest = null;
+
+      // 방문기록 최대 5개 확인
+      record.slice(9, 14).forEach(function (value) {
+
+        const visitValue = String(value || "").trim();
+
+        if (!visitValue) return;
+
+        const visitDateText =
+          visitValue.split(/\r?\n/)[0].trim();
+
+        const inputDate = convertDateForInput(visitDateText);
+
+        if (!inputDate) return;
+
+        const parts = inputDate.split("-").map(Number);
+
+        const timestamp = new Date(
+          parts[0],
+          parts[1] - 1,
+          parts[2]
+        ).getTime();
+
+        if (!latest || timestamp > latest.timestamp) {
+          latest = {
+            date: visitDateText,
+            timestamp: timestamp
+          };
+        }
+      });
+
+      // 방문기록 날짜가 없으면 기존 최근 방문날짜 사용
+      if (!latest) {
+
+        const fallbackDate = String(record[3] || "").trim();
+        const inputDate = convertDateForInput(fallbackDate);
+
+        if (inputDate) {
+
+          const parts = inputDate.split("-").map(Number);
+
+          latest = {
+            date: fallbackDate,
+            timestamp: new Date(
+              parts[0],
+              parts[1] - 1,
+              parts[2]
+            ).getTime()
+          };
+
+        } else {
+          latest = {
+            date: fallbackDate,
+            timestamp: null
+          };
+        }
+      }
+
+      return latest;
+    }
+
+    // 가장 오래된 날짜부터 정렬
+    records.sort(function (a, b) {
+
+      const dateA = getLatestVisitInfo(a.values).timestamp;
+      const dateB = getLatestVisitInfo(b.values).timestamp;
+
+      if (dateA === null) return dateB === null ? 0 : 1;
+      if (dateB === null) return -1;
+
+      return dateA - dateB;
+    });
+
     records.forEach(function (itemData) {
 
       // 실제 스프레드시트 행 번호와 데이터
       const rowNumber = itemData.rowNumber;
       const record = itemData.values;
+
+      // 방문기록 중 가장 최근 날짜
+      const latestVisit = getLatestVisitInfo(record);
 
       const item = document.createElement("div");
       item.className = "owner-list-item";
@@ -446,9 +526,13 @@ const date = document.createElement("div");
 date.className = "owner-list-date";
 date.style.color = "#253443";
 
-const dateMatch = String(record[3] || "").match(
+const dateMatch = String(latestVisit.date || "").match(
   /^(\d{4})[.년/-]\s*(\d{1,2})[.월/-]\s*(\d{1,2})/
 );
+    
+} else {
+  date.textContent = latestVisit.date || "";
+}
 
 if (dateMatch) {
   const year = Number(dateMatch[1]);
