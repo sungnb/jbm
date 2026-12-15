@@ -772,12 +772,11 @@ if (record[4]) {
       visitBox.style.width = "100%";
       visitBox.style.boxSizing = "border-box";
 
-      const dateLine = document.createElement("div");
+     const dateLine = document.createElement("div");
 
-      dateLine.className = "owner-visit-date";
-      dateLine.textContent = visitDate;
-      dateLine.style.color = "#253443";
-
+dateLine.className = "owner-visit-date";
+dateLine.textContent = visitDate;
+      
       const contentLine = document.createElement("div");
 
       contentLine.className = "owner-visit-text";
@@ -1399,7 +1398,6 @@ headingArea.appendChild(editButton);
 const dateLine = document.createElement("div");
 dateLine.className = "owner-visit-date";
 dateLine.textContent = "방문날짜 : " + date;
-dateLine.style.color = "#253443";
 
 const contentLine = document.createElement("div");
 contentLine.className = "owner-visit-text";
