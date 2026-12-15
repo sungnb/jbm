@@ -775,6 +775,7 @@ if (record[4]) {
 
       dateLine.className = "owner-visit-date";
       dateLine.textContent = visitDate;
+      dateLine.style.color = "#253443";
 
       const contentLine = document.createElement("div");
 
@@ -1397,6 +1398,7 @@ headingArea.appendChild(editButton);
 const dateLine = document.createElement("div");
 dateLine.className = "owner-visit-date";
 dateLine.textContent = "방문날짜 : " + date;
+dateLine.style.color = "#253443";
 
 const contentLine = document.createElement("div");
 contentLine.className = "owner-visit-text";
