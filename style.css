@@ -812,7 +812,15 @@ body.dark .owner-edit-field textarea {
   font-weight: 700;
   
 }
-/* 방문 기록 날짜 글자색 통일 */
+
+/* 모든 화면에서 날짜 글자색 통일 */
+.owner-list-date,
 .owner-visit-date {
+  color: #253443 !important;
+}
+
+/* 어두운 화면에서도 날짜 글자색 유지 */
+body.dark .owner-list-date,
+body.dark .owner-visit-date {
   color: #253443 !important;
 }
