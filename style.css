@@ -822,3 +822,10 @@ body:not(.dark) .owner-visit-date {
 body.dark .owner-visit-date {
   color: #FFFFFF !important;
 }
+
+/* 방문 기록마다 아래쪽 실선 표시 */
+.owner-visit-item {
+  border-bottom: 1px solid #b8c2cc !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 12px !important;
+}
