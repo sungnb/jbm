@@ -814,12 +814,12 @@ body.dark .owner-edit-field textarea {
 }
 
 /* 밝은 화면 - 방문기록 날짜만 남색 */
-body:not(.dark) .owner-visit-date {
+body:not(.dark) .owner-detail .owner-visit-date,
+body:not(.dark) .owner-detail .owner-visit-date {
   color: #253443 !important;
 }
 
-/* 어두운 화면 - 날짜 글자색 흰색 */
-body.dark .owner-list-date,
-body.dark .owner-visit-date {
+/* 어두운 화면 - 방문기록 날짜만 흰색 */
+body.dark .owner-detail .owner-visit-date {
   color: #FFFFFF !important;
 }
