@@ -1166,22 +1166,21 @@ function openVisitEditor(visitIndex) {
   dateLabel.style.fontWeight = "700";
   dateLabel.style.marginBottom = "6px";
 
-   const dateInput = document.createElement("input");
+  const dateInput = document.createElement("input");
   dateInput.type = "date";
   dateInput.value = convertDateForInput(visit.date);
 
   dateInput.style.display = "block";
-  dateInput.style.width = "100%";
-  dateInput.style.minWidth = "0";
+  dateInput.style.width = "300px";
   dateInput.style.maxWidth = "100%";
   dateInput.style.height = "49px";
-  dateInput.style.padding = "0 4px";
-  dateInput.style.marginBottom = "14px";
+  dateInput.style.margin = "0 auto 14px auto";
+  dateInput.style.padding = "0 12px";
   dateInput.style.fontSize = "14px";
-  dateInput.style.textAlign = "left";
+  dateInput.style.textAlign = "center";
   dateInput.style.boxSizing = "border-box";
-  dateInput.style.border = "5px solid #66839d";
-  dateInput.style.borderRadius = "8px";
+  dateInput.style.border = "2px solid #66839d";
+  dateInput.style.borderRadius = "25px";
   dateInput.style.appearance = "none";
   dateInput.style.webkitAppearance = "none";
 
