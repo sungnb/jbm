@@ -1672,7 +1672,7 @@ newDateInput.style.textAlign = "center";
     const newContentInput = document.createElement("textarea");
     newContentInput.rows = 5;
     newContentInput.placeholder =
-      "이번 방문에서 있었던 내용을 입력해 주세요.";
+      "필수: 이번 방문 내용 입력";
 
     contentGroup.appendChild(contentLabel);
     contentGroup.appendChild(newContentInput);
