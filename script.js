@@ -1959,7 +1959,45 @@ loadOwnerList();
   setTheme(localStorage.getItem("revisitTheme") || "light");
   updateFontSize();
 
-  // 처음 화면
+   // 처음 화면
   showPage("pageRevisit");
+
+  // 추가 화면: 입력된 항목은 연한 민트색으로 표시
+  const addForm = document.getElementById("addForm");
+
+  const addFields = addForm.querySelectorAll(
+    "input:not([type='hidden']):not([type='submit']), select, textarea"
+  );
+
+  function updateRecordedField(field) {
+    const hasValue =
+      field.type === "file"
+        ? field.files.length > 0
+        : String(field.value || "").trim() !== "";
+
+    field.style.setProperty(
+      "background-color",
+      hasValue ? "#DCEFE5" : "#FFFFFF",
+      "important"
+    );
+
+    field.style.setProperty(
+      "color",
+      hasValue ? "#245B3D" : "#000000",
+      "important"
+    );
+  }
+
+  addFields.forEach(function (field) {
+    field.addEventListener("input", function () {
+      updateRecordedField(field);
+    });
+
+    field.addEventListener("change", function () {
+      updateRecordedField(field);
+    });
+
+    updateRecordedField(field);
+  });
 
 });
