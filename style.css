@@ -426,8 +426,14 @@ body.dark .owner-category-item label {
   appearance: none;
 }
 
+#visitDate {
+  text-align: center !important;
+}
+
 #visitDate::-webkit-date-and-time-value {
-  text-align: left;
+  text-align: center !important;
+  margin: 0 auto;
+  line-height: 39px;
 }
 
 #visitDate::-webkit-calendar-picker-indicator {
