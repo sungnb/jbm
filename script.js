@@ -526,9 +526,9 @@ const date = document.createElement("div");
 date.className = "owner-list-date";
 
 if (document.body.classList.contains("dark")) {
-  date.style.color = "#ffffff";
+  date.style.setProperty("color", "#ffffff", "important");
 } else {
-  date.style.color = "#253443";
+  date.style.setProperty("color", "#253443", "important");
 }
 
 const dateMatch = String(latestVisit.date || "").match(
