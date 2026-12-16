@@ -68,7 +68,7 @@
   type="file"
   id="ownerPhoto"
   accept="image/*"
-  style="height:46px;"
+  style="height:46px; text-align:left; display:flex; align-items:center;"
 >
     <div id="photoPreview" class="photo-preview">
       사진은 여기 표시됩니다.
@@ -82,7 +82,7 @@
   id="ownerAddress"
   rows="1"
   placeholder="필수: 삼선교로19길 14"
- style="height:46px; min-height:46px; box-sizing:border-box; padding:12px 10px; line-height:20px; resize:none;"
+  style="height:46px; min-height:46px; box-sizing:border-box; padding:13px 10px; line-height:20px; text-align:left; resize:none;"
 ></textarea>
   </div>
 
@@ -147,7 +147,7 @@
   id="ownerMemo"
   rows="1"
   placeholder="예: 1914호"
-  style="height:46px; min-height:46px; box-sizing:border-box; padding:12px 10px; line-height:20px; resize:none;"
+   style="height:46px; min-height:46px; box-sizing:border-box; padding:13px 10px; line-height:20px; text-align:left; resize:none;"
 ></textarea>
 </div>
 
@@ -155,10 +155,11 @@
   <div class="form-group">
     <label for="visitContent">첫 방문내용</label>
     <textarea
-      id="visitContent"
-      rows="4"
-      placeholder="제공 출판물 or 대화 내용 기록"
-    ></textarea>
+  id="visitContent"
+  rows="4"
+  placeholder="제공 출판물 or 대화 내용 기록"
+  style="resize:none;"
+></textarea>
   </div>
 
   <!-- 전화번호 -->
