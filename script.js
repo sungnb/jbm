@@ -2018,19 +2018,20 @@ loadOwnerList();
 function openCamera() {
   const photo = document.getElementById("ownerPhoto");
 
-  photo.setAttribute("accept", "image/*");
+  photo.value = "";
+  photo.accept = "image/*";
   photo.setAttribute("capture", "environment");
 
   photo.click();
 }
 
-// 파일 보관함 - 아이폰 사진 선택
+// 파일 보관함
 function openGallery() {
   const photo = document.getElementById("ownerPhoto");
 
   photo.value = "";
-  photo.removeAttribute("capture");
   photo.accept = "image/*";
+  photo.removeAttribute("capture");
 
   photo.click();
 }
