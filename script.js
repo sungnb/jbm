@@ -494,7 +494,10 @@ function openPhotoViewer(imageUrl) {
       // 실제 스프레드시트 행 번호와 데이터
       const rowNumber = itemData.rowNumber;
       const record = itemData.values;
-
+      
+      console.log("구역번호:", record[1]);
+      console.log("전달받은 링크주소:", itemData.linkUrl);
+      
       // 방문기록 중 가장 최근 날짜
       const latestVisit = getLatestVisitInfo(record);
 
