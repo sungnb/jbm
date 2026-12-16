@@ -61,18 +61,19 @@
  
 <form id="addForm">
 
-  <!-- 사진 -->
+   <!-- 사진 -->
   <div class="form-group">
     <label>사진</label>
 
-    <div style="display:flex; gap:8px; width:100%;">
+    <div class="photo-choice-row">
 
       <button
         type="button"
-        style="flex:1; height:46px;"
+        class="photo-choice-button"
         onclick="
-          document.getElementById('ownerPhoto').setAttribute('capture', 'environment');
-          document.getElementById('ownerPhoto').click();
+          const photo = document.getElementById('ownerPhoto');
+          photo.setAttribute('capture', 'environment');
+          photo.click();
         "
       >
         📷 사진찍기
@@ -80,13 +81,14 @@
 
       <button
         type="button"
-        style="flex:1; height:46px;"
+        class="photo-choice-button"
         onclick="
-          document.getElementById('ownerPhoto').removeAttribute('capture');
-          document.getElementById('ownerPhoto').click();
+          const photo = document.getElementById('ownerPhoto');
+          photo.removeAttribute('capture');
+          photo.click();
         "
       >
-        🖼 사진 보관함
+        🖼 파일 보관함
       </button>
 
     </div>
@@ -96,7 +98,6 @@
       id="ownerPhoto"
       accept="image/*"
       hidden
-      style="display:none !important;"
     >
 
     <div id="photoPreview" class="photo-preview">
