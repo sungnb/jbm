@@ -516,7 +516,7 @@ body {
 /* 집주인 한 명의 목록 */
 .owner-list-item {
   width: 100%;
-  padding: 8px 4px;
+  padding: 4px 4px;
   border-bottom: 1px solid #d9dfe5;
   display: grid;
   grid-template-columns: 90px minmax(0, 1fr);
@@ -556,7 +556,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
+  gap: 1px;
 }
 
 /* 최근 방문날짜 */
@@ -581,7 +581,7 @@ body {
 
 /* 구역번호 */
 .owner-list-region {
-  margin-top: 3px;
+  margin-top: 1px;
   font-size: 22px;
   font-weight: 800;
   text-align: left;
@@ -594,7 +594,7 @@ body {
 
 /* 집주인 정보 */
 .owner-list-summary {
-  margin-top: 3px;
+  margin-top: 1px;
   color: #337fc0;
   font-size: 16px;
   font-weight: 700;
@@ -690,12 +690,12 @@ body.dark .owner-list-item {
   align-items: center;
   gap: 0;
   width: 100%;
-  margin-top: 6px;
+  margin-top: 1px;
 }
 
 .owner-action-button {
   width: 100%;
-  height: 45px;
+  height: 35px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -845,7 +845,7 @@ body.dark .owner-detail-line {
 
 /* 재방문 목록 비고 내용 */
 .owner-list-memo {
-  margin-top: 3px;
+  margin-top: 1px;
   color: #253443;
   font-size: 15px;
   font-weight: 600;
