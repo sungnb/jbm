@@ -902,7 +902,9 @@ body.dark .photo-choice-button {
 #ownerMemo,
 #visitContent {
   box-sizing: border-box;
-  text-align: left;
+  text-align: center !important;
+  padding-top: 9px !important;
+  line-height: 20px !important;
   resize: none !important;
   -webkit-user-select: text !important;
   user-select: text !important;
