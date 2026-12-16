@@ -1044,11 +1044,12 @@ dateLine.textContent = visitDate;
       record[2]
     );
 
-    const addressInput = createField(
-      "주소",
-      "textarea",
-      record[5]
-    );
+   const addressInput = createField(
+  "주소",
+  "textarea",
+  record[5]
+);
+addressInput.id = "editOwnerAddress";
 
     const phoneInput = createField(
       "전화번호",
@@ -1057,10 +1058,11 @@ dateLine.textContent = visitDate;
     );
 
     const memoInput = createField(
-      "비고",
-      "textarea",
-      record[7]
-    );
+  "비고",
+  "textarea",
+  record[7]
+);
+memoInput.id = "editOwnerMemo";
 
     // 사진 변경
     const photoGroup = document.createElement("div");
