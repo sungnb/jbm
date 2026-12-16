@@ -63,23 +63,22 @@ document.addEventListener("DOMContentLoaded", function () {
   );
 
   // 사진 미리보기
-  const ownerPhoto = document.getElementById("ownerPhoto");
+  const cameraPhoto = document.getElementById("cameraPhoto");
+  const galleryPhoto = document.getElementById("galleryPhoto");
   const photoPreview = document.getElementById("photoPreview");
 
-  ownerPhoto.addEventListener("change", function () {
-    const file = ownerPhoto.files[0];
+  let selectedPhotoFile = null;
 
-    if (!file) {
-      photoPreview.textContent =
-        "사진을 선택하면 여기에 표시됩니다.";
-      return;
-    }
+  function previewPhoto(file) {
+
+    if (!file) return;
 
     if (!file.type.startsWith("image/")) {
       alert("이미지 파일을 선택해 주세요.");
-      ownerPhoto.value = "";
       return;
     }
+
+    selectedPhotoFile = file;
 
     const reader = new FileReader();
 
@@ -93,6 +92,14 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     reader.readAsDataURL(file);
+  }
+
+  cameraPhoto.addEventListener("change", function () {
+    previewPhoto(cameraPhoto.files[0]);
+  });
+
+  galleryPhoto.addEventListener("change", function () {
+    previewPhoto(galleryPhoto.files[0]);
   });
 
   // =========================
@@ -1809,7 +1816,7 @@ newDateInput.style.textAlign = "center";
       submitButton.textContent = "저장 중...";
 
       try {
-        const photoFile = ownerPhoto.files[0];
+        const photoFile = selectedPhotoFile;
 
         let photoData = "";
 
@@ -1861,6 +1868,10 @@ const result = await response.json();
     alert(result.message || "집주인 정보가 저장되었습니다.");
 
 this.reset();
+
+cameraPhoto.value = "";
+galleryPhoto.value = "";
+selectedPhotoFile = null;
 
 photoPreview.textContent =
   "사진을 선택하면 여기에 표시됩니다.";
