@@ -2021,12 +2021,13 @@ function openCamera() {
   photo.click();
 }
 
-// 파일 보관함
+// 파일 보관함 - 아이폰 사진 선택
 function openGallery() {
   const photo = document.getElementById("ownerPhoto");
 
-  photo.setAttribute("accept", "image/*");
+  photo.value = "";
   photo.removeAttribute("capture");
+  photo.accept = "image/*";
 
   photo.click();
 }
