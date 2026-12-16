@@ -1675,10 +1675,16 @@ newDateInput.style.textAlign = "center";
     const contentLabel = document.createElement("label");
     contentLabel.textContent = "방문내용";
 
-    const newContentInput = document.createElement("textarea");
-    newContentInput.rows = 5;
-    newContentInput.placeholder =
-      "필수: 이번 방문 내용 입력";
+   const newContentInput = document.createElement("textarea");
+newContentInput.rows = 4;
+newContentInput.style.width = "100%";
+newContentInput.style.minHeight = "110px";
+newContentInput.style.boxSizing = "border-box";
+newContentInput.style.padding = "10px";
+newContentInput.style.lineHeight = "1.5";
+newContentInput.style.resize = "vertical";
+newContentInput.placeholder =
+  "필수: 이번 방문 내용 입력";
 
     contentGroup.appendChild(contentLabel);
     contentGroup.appendChild(newContentInput);
