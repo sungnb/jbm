@@ -456,7 +456,7 @@ body:not(.dark) #ownerAge {
   height: 49px;
   min-height: 49px;
   box-sizing: border-box;
-  border: 5px solid #66839d !important;
+  border: 2px solid #66839d !important;
   border-radius: 8px;
   padding: 0 10px;
   font-size: 16px;
