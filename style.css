@@ -447,6 +447,7 @@ body.dark .owner-category-item label {
    집주인 구분 및 집주인 정보 박스 통일
 ========================= */
 
+
 /* 밝은 화면 */
 body:not(.dark) .owner-category-item input,
 body:not(.dark) .owner-category-item select,
@@ -456,11 +457,12 @@ body:not(.dark) #ownerAge {
   height: 49px;
   min-height: 49px;
   box-sizing: border-box;
-  border: 2px solid #66839d !important;
+  border: 5px solid #66839d !important;
   border-radius: 8px;
   padding: 0 10px;
   font-size: 16px;
 }
+
 
 /* 어두운 화면 */
 body.dark .owner-category-item input,
@@ -894,24 +896,23 @@ body.dark .photo-choice-button {
   color: #f1f3f6;
 }
 
+
 /* 주소·비고·첫 방문내용 글자 이동 방지 */
 #ownerAddress,
 #ownerMemo,
 #visitContent {
   box-sizing: border-box;
   text-align: left;
-
   resize: none !important;
-
-  -webkit-user-select: none !important;
-  user-select: none !important;
-  -webkit-touch-callout: none !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
   -webkit-user-drag: none !important;
-
-  overflow-x: hidden !important;
-  overscroll-behavior-x: none !important;
-  touch-action: pan-y !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: manipulation !important;
 }
+
 
 /* 주소·비고 높이 및 박스 모양 통일 */
 .owner-detail .owner-edit-field textarea {
