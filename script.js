@@ -418,7 +418,7 @@ function openPhotoViewer(imageUrl) {
       let latest = null;
 
       // 방문기록 최대 5개 확인
-      record.slice(9, 14).forEach(function (value) {
+      record.slice(10, 15).forEach(function (value) {
 
         const visitValue = String(value || "").trim();
 
@@ -853,7 +853,7 @@ if (record[4]) {
 
     let visitCount = 0;
 
-    for (let i = 9; i < record.length; i++) {
+   for (let i = 10; i < record.length; i++) {
 
       const visitValue = String(record[i] || "").trim();
 
@@ -1114,7 +1114,7 @@ memoInput.id = "editOwnerMemo";
         // 기존 방문 기록은 그대로 보존
         const visits = [];
 
-        for (let i = 9; i < record.length; i++) {
+       for (let i = 10; i < record.length; i++) {
 
           const visitValue = String(record[i] || "").trim();
 
@@ -1435,7 +1435,7 @@ function openVisitEditor(visitIndex) {
   document.body.appendChild(overlay);
 }
 
-for (let i = 9; i < record.length; i++) {
+for (let i = 10; i < record.length; i++) {
   
       const visitValue = String(record[i] || "").trim();
 
