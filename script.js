@@ -2011,15 +2011,22 @@ loadOwnerList();
 });
 
 
+// 사진찍기
 function openCamera() {
   const photo = document.getElementById("ownerPhoto");
+
+  photo.setAttribute("accept", "image/*");
   photo.setAttribute("capture", "environment");
+
   photo.click();
 }
 
+// 파일 보관함
 function openGallery() {
   const photo = document.getElementById("ownerPhoto");
+
+  photo.setAttribute("accept", "image/*");
   photo.removeAttribute("capture");
+
   photo.click();
 }
-
