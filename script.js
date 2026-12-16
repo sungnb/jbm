@@ -574,7 +574,7 @@ const region = document.createElement("div");
 region.className = "owner-list-region";
 
 // 기존 구역번호 링크 기능 유지
-const regionLinkUrl = record[8] || "";
+const regionLinkUrl = itemData.linkUrl || "";
 
 if (/^https?:\/\//i.test(String(regionLinkUrl).trim())) {
 
