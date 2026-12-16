@@ -62,9 +62,8 @@ document.addEventListener("DOMContentLoaded", function () {
     updateOwnerInfo
   );
 
-  // 사진 미리보기
-  const cameraPhoto = document.getElementById("cameraPhoto");
-  const galleryPhoto = document.getElementById("galleryPhoto");
+   // 사진 미리보기
+  const ownerPhoto = document.getElementById("ownerPhoto");
   const photoPreview = document.getElementById("photoPreview");
 
   let selectedPhotoFile = null;
@@ -75,6 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!file.type.startsWith("image/")) {
       alert("이미지 파일을 선택해 주세요.");
+      ownerPhoto.value = "";
       return;
     }
 
@@ -94,12 +94,8 @@ document.addEventListener("DOMContentLoaded", function () {
     reader.readAsDataURL(file);
   }
 
-  cameraPhoto.addEventListener("change", function () {
-    previewPhoto(cameraPhoto.files[0]);
-  });
-
-  galleryPhoto.addEventListener("change", function () {
-    previewPhoto(galleryPhoto.files[0]);
+  ownerPhoto.addEventListener("change", function () {
+    previewPhoto(ownerPhoto.files[0]);
   });
 
   // =========================
