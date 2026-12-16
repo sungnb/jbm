@@ -574,7 +574,7 @@ body {
   color: #253443;
   text-align: left;
   font-family: inherit;
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 800;
   padding: 0;
 }
@@ -582,7 +582,7 @@ body {
 /* 구역번호 */
 .owner-list-region {
   margin-top: 3px;
-  font-size: 16px;
+  font-size: 22px;
   font-weight: 800;
   text-align: left;
 }
