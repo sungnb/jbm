@@ -555,55 +555,21 @@ if (dateMatch) {
   date.textContent = latestVisit.date || "";
 }
 
-// 둘째 줄: 요일 (클릭 기능 없음)
-const title = document.createElement("div");
-title.className = "owner-list-title";
-title.textContent = record[0];
-
+// 날짜 표시
 top.appendChild(date);
-top.appendChild(title);
 
-// 셋째 줄: 구역번호 및 I열 링크
-const region = document.createElement("div");
-region.className = "owner-list-region";
-
-// 같은 행의 I열 링크 사용
-const regionLinkUrl =
-  itemData.linkUrl ||
-  record[8] ||
-  "";
-
-if (
-  /^https?:\/\//i.test(
-    String(regionLinkUrl).trim()
-  )
-) {
-  const regionLink = document.createElement("a");
-
-  regionLink.href = String(regionLinkUrl).trim();
-  regionLink.target = "_blank";
-  regionLink.rel = "noopener noreferrer";
-  regionLink.textContent = record[1] + "구역";
-
-  region.appendChild(regionLink);
-
-} else {
-  region.textContent = record[1] + "구역";
-}
-
-// 넷째 줄: 집주인 정보
+// 집주인 정보
 const summary = document.createElement("div");
 summary.className = "owner-list-summary";
 summary.textContent = record[2];
 
-info.appendChild(top);
-info.appendChild(region);
-info.appendChild(summary);
-
-// 다섯째 줄: 비고 내용 (비고라는 제목은 표시하지 않음)
+// 방 / 호수 (비고에 입력한 내용)
 const memo = document.createElement("div");
 memo.className = "owner-list-memo";
 memo.textContent = String(record[7] || "").trim();
+
+info.appendChild(top);
+info.appendChild(summary);
 
 if (memo.textContent) {
   info.appendChild(memo);
