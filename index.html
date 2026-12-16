@@ -58,122 +58,124 @@
    <section id="pageAdd" class="page hidden">
   <div class="page-heading">새 집주인 등록</div>
 
-  <form id="addForm">
+ 
+<form id="addForm">
 
-        <div class="form-group">
-  <label>집주인 구분</label>
+  <!-- 사진 -->
+  <div class="form-group">
+    <label for="ownerPhoto">사진</label>
+    <input type="file" id="ownerPhoto" accept="image/*">
+    <div id="photoPreview" class="photo-preview">
+      사진은 여기에 표시됩니다.
+    </div>
+  </div>
 
-  <div class="owner-category-row">
-    <div class="owner-category-item">
-      <label for="ownerDay">요일</label>
-      <select id="ownerDay" required>
-        <option value="">필수:요일</option>
-        <option value="화요일">화요일</option>
-        <option value="수요일">수요일</option>
-        <option value="목요일">목요일</option>
-        <option value="금요일">금요일</option>
-        <option value="토요일">토요일</option>
-        <option value="일요일">일요일</option>
+  <!-- 주소 -->
+  <div class="form-group">
+    <label for="ownerAddress">주소</label>
+    <textarea
+      id="ownerAddress"
+      rows="1"
+      placeholder="필수: 삼선교로23길 41"
+    ></textarea>
+  </div>
+
+  <!-- 집주인 구분 -->
+  <div class="form-group">
+    <label>집주인 구분</label>
+
+    <div class="owner-category-row">
+      <div class="owner-category-item">
+        <label for="ownerDay">요일</label>
+        <select id="ownerDay" required>
+          <option value="">필수:요일</option>
+          <option value="화요일">화요일</option>
+          <option value="수요일">수요일</option>
+          <option value="목요일">목요일</option>
+          <option value="금요일">금요일</option>
+          <option value="토요일">토요일</option>
+          <option value="일요일">일요일</option>
+        </select>
+      </div>
+
+      <div class="owner-category-item">
+        <label for="ownerNumber">구역번호</label>
+        <input
+          type="number"
+          id="ownerNumber"
+          placeholder="필수: 123"
+          inputmode="numeric"
+          required
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- 집주인 정보 -->
+  <div class="form-group">
+    <label>집주인 정보</label>
+
+    <div style="display:flex; gap:8px;">
+      <select id="ownerGender" style="flex:1;">
+        <option value="">필수:성별</option>
+        <option value="남자">남자</option>
+        <option value="여자">여자</option>
+      </select>
+
+      <select id="ownerAge" style="flex:1;">
+        <option value="">필수:연령</option>
+        <option value="10~20대">10~20대</option>
+        <option value="30~40대">30~40대</option>
+        <option value="50~60대">50~60대</option>
+        <option value="70~80대">70~80대</option>
       </select>
     </div>
 
-    <div class="owner-category-item">
-      <label for="ownerNumber">구역번호</label>
-      <input
-        type="number"
-        id="ownerNumber"
-        placeholder="필수: 123"
-        inputmode="numeric"
-        required
-      >
-    </div>
-  </div>
-</div>
-
-       <div class="form-group">
-  <label>집주인 정보</label>
-
-  <div style="display:flex; gap:8px;">
-    <select id="ownerGender" style="flex:1;">
-      <option value="">필수:성별</option>
-      <option value="남자">남자</option>
-      <option value="여자">여자</option>
-    </select>
-
-    <select id="ownerAge" style="flex:1;">
-  <option value="">필수:연령</option>
-  <option value="10~20대">10~20대</option>
-  <option value="30~40대">30~40대</option>
-  <option value="50~60대">50~60대</option>
-  <option value="70~80대">70~80대</option>
-</select>
+    <input type="hidden" id="ownerInfo">
   </div>
 
-  <input type="hidden" id="ownerInfo">
-</div>
+  <!-- 비고 -->
+  <div class="form-group">
+    <label for="ownerMemo">비고</label>
+    <textarea
+      id="ownerMemo"
+      rows="3"
+      placeholder="예: 201호"
+    ></textarea>
+  </div>
 
-        <div class="form-group">
-          <label for="visitDate">최근 방문날짜</label>
-          <input
-            type="date"
-            id="visitDate"
-            required
-          >
-        </div>
+  <!-- 첫 방문내용 -->
+  <div class="form-group">
+    <label for="visitContent">첫 방문내용</label>
+    <textarea
+      id="visitContent"
+      rows="4"
+      placeholder="대화 내용을 기록해 주세요."
+    ></textarea>
+  </div>
 
-        <div class="form-group">
-          <label for="ownerPhoto">사진</label>
-          <input
-            type="file"
-            id="ownerPhoto"
-            accept="image/*"
-          >
-          <div id="photoPreview" class="photo-preview">
-          사진은 여기에 표시됩니다.
-        </div>
-        </div>
+  <!-- 전화번호 -->
+  <div class="form-group">
+    <label for="ownerPhone">전화번호</label>
+    <input
+      type="tel"
+      id="ownerPhone"
+      placeholder="선택 사항"
+    >
+  </div>
 
-        <div class="form-group">
-          <label for="ownerAddress">주소</label>
-          <textarea
-            id="ownerAddress"
-            rows="2"
-            placeholder="필수: 삼선교로23길 41"
-          ></textarea>
-        </div>
+  <!-- 최근 방문날짜 -->
+  <div class="form-group">
+    <label for="visitDate">최근 방문날짜</label>
+    <input type="date" id="visitDate" required>
+  </div>
 
-        <div class="form-group">
-          <label for="visitContent">첫 방문내용</label>
-          <textarea
-            id="visitContent"
-            rows="4"
-            placeholder="대화 내용을 기록해 주세요."
-          ></textarea>
-        </div>
+  <button type="submit" class="save-button">
+    등록하기
+  </button>
 
-        <div class="form-group">
-          <label for="ownerPhone">전화번호</label>
-          <input
-            type="tel"
-            id="ownerPhone"
-            placeholder="선택 사항"
-          >
-        </div>
+</form>
 
-        <div class="form-group">
-          <label for="ownerMemo">비고</label>
-          <textarea
-            id="ownerMemo"
-            rows="3"
-            placeholder="예: 201호"
-          ></textarea>
-        </div>
-
-        <button type="submit" class="save-button">
-          등록하기
-        </button>
-
-      </form>
     </section>
 
     <!-- 기록 화면 -->
