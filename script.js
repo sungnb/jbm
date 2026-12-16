@@ -1865,8 +1865,7 @@ const result = await response.json();
 
 this.reset();
 
-cameraPhoto.value = "";
-galleryPhoto.value = "";
+ownerPhoto.value = "";
 selectedPhotoFile = null;
 
 photoPreview.textContent =
@@ -2007,6 +2006,20 @@ loadOwnerList();
     });
 
     updateRecordedField(field);
-  });
+   });
 
 });
+
+
+function openCamera() {
+  const photo = document.getElementById("ownerPhoto");
+  photo.setAttribute("capture", "environment");
+  photo.click();
+}
+
+function openGallery() {
+  const photo = document.getElementById("ownerPhoto");
+  photo.removeAttribute("capture");
+  photo.click();
+}
+
