@@ -71,7 +71,11 @@
       <button
         type="button"
         class="photo-choice-button"
-        onclick="document.getElementById('cameraPhoto').click()"
+        onclick="
+          const photo = document.getElementById('ownerPhoto');
+          photo.setAttribute('capture', 'environment');
+          photo.click();
+        "
       >
         📷 사진찍기
       </button>
@@ -80,26 +84,20 @@
       <button
         type="button"
         class="photo-choice-button"
-        onclick="document.getElementById('galleryPhoto').click()"
+        onclick="
+          const photo = document.getElementById('ownerPhoto');
+          photo.removeAttribute('capture');
+          photo.click();
+        "
       >
         🖼 파일 보관함
       </button>
 
     </div>
 
-    <!-- 카메라 전용 -->
     <input
       type="file"
-      id="cameraPhoto"
-      accept="image/*"
-      capture="environment"
-      hidden
-    >
-
-    <!-- 사진 보관함 전용 -->
-    <input
-      type="file"
-      id="galleryPhoto"
+      id="ownerPhoto"
       accept="image/*"
       hidden
     >
