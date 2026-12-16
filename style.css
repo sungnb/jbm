@@ -913,12 +913,21 @@ body.dark .photo-choice-button {
   touch-action: pan-y !important;
 }
 
-/* 주소·비고 높이 */
-#ownerAddress,
-#ownerMemo {
-  height: 46px !important;
-  min-height: 46px !important;
-  padding: 8px 10px !important;
-  line-height: 20px !important;
+/* 주소·비고 높이 및 박스 모양 통일 */
+.owner-detail .owner-edit-field textarea {
+  width: 100% !important;
+  height: 49px !important;
+  min-height: 49px !important;
+  padding: 0 10px !important;
+  border: 5px solid #66839d !important;
+  border-radius: 8px !important;
   font-size: 16px !important;
+  line-height: 39px !important;
+  box-sizing: border-box !important;
+  resize: none !important;
+}
+
+/* 어두운 화면 */
+body.dark .owner-detail .owner-edit-field textarea {
+  border-color: #3374a9 !important;
 }
