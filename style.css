@@ -856,18 +856,21 @@ body.dark .owner-list-memo {
   color: #e8edf3;
 }
 
-/* 사진·주소·비고 입력 글자 정렬 */
+
+/* 사진·주소·비고 글자 중앙 정렬 */
 
 #ownerPhoto {
   height: 46px !important;
+  box-sizing: border-box !important;
   padding: 0 10px !important;
-  display: flex;
-  align-items: center;
-  text-align: left;
-  font-size: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  text-align: left !important;
+  font-size: 14px !important;
 }
 
 #ownerPhoto::file-selector-button {
+  height: 28px;
   margin: 0 10px 0 0;
   vertical-align: middle;
 }
@@ -877,8 +880,8 @@ body.dark .owner-list-memo {
   height: 46px !important;
   min-height: 46px !important;
   box-sizing: border-box !important;
-  padding: 0 10px !important;
-  line-height: 44px !important;
+  padding: 8px 10px !important;
+  line-height: 20px !important;
   font-size: 16px !important;
   text-align: left !important;
   resize: none !important;
