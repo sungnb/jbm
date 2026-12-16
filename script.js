@@ -910,23 +910,20 @@ dateLine.textContent = visitDate;
 
     buttonArea.className = "owner-edit-actions";
 
-    const closeButton = document.createElement("button");
+   const closeButton = document.createElement("button");
+closeButton.type = "button";
+closeButton.textContent = "닫기";
+closeButton.className = "owner-edit-button owner-detail-close-button";
 
-    closeButton.type = "button";
-    closeButton.textContent = "닫기";
-    closeButton.className = "owner-edit-button";
+const editButton = document.createElement("button");
+editButton.type = "button";
+editButton.textContent = "수정";
+editButton.className = "owner-edit-button owner-detail-edit-button";
 
-    const editButton = document.createElement("button");
-
-    editButton.type = "button";
-    editButton.textContent = "수정";
-    editButton.className = "owner-edit-button";
-
-    const addButton = document.createElement("button");
-
-    addButton.type = "button";
-    addButton.textContent = "추가";
-    addButton.className = "owner-save-button";
+const addButton = document.createElement("button");
+addButton.type = "button";
+addButton.textContent = "추가";
+addButton.className = "owner-save-button owner-detail-add-button";
 
     buttonArea.appendChild(closeButton);
     buttonArea.appendChild(editButton);
