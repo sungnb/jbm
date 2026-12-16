@@ -932,6 +932,15 @@ body.dark .photo-choice-button {
   resize: none !important;
 }
 
+/* 이번 방문 기록 - 방문내용 4줄 높이 */
+.owner-detail textarea:not(#ownerAddress):not(#ownerMemo):not(#visitContent) {
+  height: 120px !important;
+  min-height: 120px !important;
+  line-height: 1.5 !important;
+  padding: 10px !important;
+  resize: vertical !important;
+}
+
 /* 어두운 화면 */
 body.dark .owner-detail .owner-edit-field textarea {
   border-color: #3374a9 !important;
