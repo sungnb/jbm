@@ -925,3 +925,12 @@ body.dark .photo-choice-button {
   -webkit-touch-callout: none;
   -webkit-user-drag: none;
 }
+/* 기존 파일 선택 버튼 완전히 숨기기 */
+#ownerPhoto {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
