@@ -61,51 +61,41 @@
  
 <form id="addForm">
 
-  <!-- 사진 -->
-  <div class="form-group">
-    <label>사진</label>
+<!-- 사진 -->
+<div class="form-group">
+  <label>사진</label>
 
-    <div class="photo-choice-row">
+  <div class="photo-choice-row">
 
-      <!-- 카메라 촬영 -->
-      <button
-        type="button"
-        class="photo-choice-button"
-        onclick="
-          const photo = document.getElementById('ownerPhoto');
-          photo.setAttribute('capture', 'environment');
-          photo.click();
-        "
-      >
-        📷 사진찍기
-      </button>
-
-      <!-- 사진 보관함 -->
-      <button
-        type="button"
-        class="photo-choice-button"
-        onclick="
-          const photo = document.getElementById('ownerPhoto');
-          photo.removeAttribute('capture');
-          photo.click();
-        "
-      >
-        🖼 파일 보관함
-      </button>
-
-    </div>
-
-    <input
-      type="file"
-      id="ownerPhoto"
-      accept="image/*"
-      hidden
+    <button
+      type="button"
+      class="photo-choice-button"
+      onclick="openCamera()"
     >
+      📷 사진찍기
+    </button>
 
-    <div id="photoPreview" class="photo-preview">
-      사진은 여기 표시됩니다.
-    </div>
+    <button
+      type="button"
+      class="photo-choice-button"
+      onclick="openGallery()"
+    >
+      🖼 파일 보관함
+    </button>
+
   </div>
+
+  <input
+    type="file"
+    id="ownerPhoto"
+    accept="image/*"
+    hidden
+  >
+
+  <div id="photoPreview" class="photo-preview">
+    사진은 여기 표시됩니다.
+  </div>
+</div>
  
   <!-- 주소 -->
   <div class="form-group">
