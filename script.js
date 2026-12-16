@@ -629,7 +629,6 @@ viewButton.addEventListener("click", function () {
   renderOwnerDetail(detail, record, rowNumber);
 });
 
-actions.appendChild(viewButton);
 
 // 주소 버튼: 네이버 지도
 const addressButton = document.createElement("a");
@@ -650,7 +649,6 @@ if (record[5]) {
   addressButton.setAttribute("aria-disabled", "true");
 }
 
-actions.appendChild(addressButton);
 
 // 전화 버튼
 const phoneButton = document.createElement("a");
@@ -666,8 +664,6 @@ if (record[6]) {
   phoneButton.removeAttribute("href");
   phoneButton.setAttribute("aria-disabled", "true");
 }
-
-actions.appendChild(phoneButton);
       
 // 삭제 버튼
 const deleteButton = document.createElement("button");
@@ -718,6 +714,9 @@ deleteButton.addEventListener("click", async function () {
 });
 
 actions.appendChild(deleteButton);
+actions.appendChild(phoneButton);
+actions.appendChild(addressButton);
+actions.appendChild(viewButton);
 
 // 상세 정보
 const detail = document.createElement("div");
