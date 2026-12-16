@@ -555,20 +555,57 @@ if (dateMatch) {
   date.textContent = latestVisit.date || "";
 }
 
-// 날짜 표시
+// 첫째 줄: 최근 방문날짜
 top.appendChild(date);
 
-// 집주인 정보
+// 둘째 줄: 요일 왼쪽 정렬 + 구역번호 오른쪽 정렬
+const dayRegion = document.createElement("div");
+
+dayRegion.style.display = "flex";
+dayRegion.style.justifyContent = "space-between";
+dayRegion.style.alignItems = "center";
+dayRegion.style.width = "100%";
+
+const title = document.createElement("div");
+title.className = "owner-list-title";
+title.textContent = record[0] || "";
+
+const region = document.createElement("div");
+region.className = "owner-list-region";
+
+// 기존 구역번호 링크 기능 유지
+const regionLinkUrl = record[8] || "";
+
+if (/^https?:\/\//i.test(String(regionLinkUrl).trim())) {
+
+  const regionLink = document.createElement("a");
+
+  regionLink.href = String(regionLinkUrl).trim();
+  regionLink.target = "_blank";
+  regionLink.rel = "noopener noreferrer";
+  regionLink.textContent = record[1] || "";
+
+  region.appendChild(regionLink);
+
+} else {
+  region.textContent = record[1] || "";
+}
+
+dayRegion.appendChild(title);
+dayRegion.appendChild(region);
+
+// 셋째 줄: 집주인 정보
 const summary = document.createElement("div");
 summary.className = "owner-list-summary";
-summary.textContent = record[2];
+summary.textContent = record[2] || "";
 
-// 방 / 호수 (비고에 입력한 내용)
+// 넷째 줄: 비고
 const memo = document.createElement("div");
 memo.className = "owner-list-memo";
 memo.textContent = String(record[7] || "").trim();
 
 info.appendChild(top);
+info.appendChild(dayRegion);
 info.appendChild(summary);
 
 if (memo.textContent) {
