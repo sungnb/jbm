@@ -945,3 +945,22 @@ body.dark #editOwnerAddress,
 body.dark #editOwnerMemo {
   border-color: #3374a9 !important;
 }
+
+/* 재방문 상세 보기 버튼별 색상 */
+/* 닫기 - 차분한 회색 */
+.owner-detail-close-button {
+  background-color: #64748B !important;
+  color: #FFFFFF !important;
+}
+
+/* 수정 - 파란색 */
+.owner-detail-edit-button {
+  background-color: #3374A9 !important;
+  color: #FFFFFF !important;
+}
+
+/* 추가 - 녹색 */
+.owner-detail-add-button {
+  background-color: #398568 !important;
+  color: #FFFFFF !important;
+}
