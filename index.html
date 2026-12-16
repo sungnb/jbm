@@ -63,18 +63,46 @@
 
   <!-- 사진 -->
   <div class="form-group">
-    <label for="ownerPhoto">사진</label>
-  <input
-  type="file"
-  id="ownerPhoto"
-  accept="image/*"
-  style="height:46px; text-align:left; padding:0; line-height:46px;"
->
+    <label>사진</label>
+
+    <div style="display:flex; gap:8px; width:100%;">
+
+      <button
+        type="button"
+        style="flex:1; height:46px;"
+        onclick="
+          document.getElementById('ownerPhoto').setAttribute('capture', 'environment');
+          document.getElementById('ownerPhoto').click();
+        "
+      >
+        📷 사진찍기
+      </button>
+
+      <button
+        type="button"
+        style="flex:1; height:46px;"
+        onclick="
+          document.getElementById('ownerPhoto').removeAttribute('capture');
+          document.getElementById('ownerPhoto').click();
+        "
+      >
+        🖼 사진 보관함
+      </button>
+
+    </div>
+
+    <input
+      type="file"
+      id="ownerPhoto"
+      accept="image/*"
+      style="display:none;"
+    >
+
     <div id="photoPreview" class="photo-preview">
       사진은 여기 표시됩니다.
     </div>
   </div>
-
+ 
   <!-- 주소 -->
   <div class="form-group">
   <label for="ownerAddress">주소</label>
