@@ -857,35 +857,15 @@ body.dark .owner-list-memo {
 }
 
 
-/* 사진·주소·비고 글자 중앙 정렬 */
+/* =========================
+   사진 버튼 및 입력창
+========================= */
 
+/* 사진 파일 선택창은 화면에서 숨김 */
 #ownerPhoto {
-  height: 46px !important;
-  box-sizing: border-box !important;
-  padding: 0 10px !important;
-  display: flex !important;
-  align-items: center !important;
-  text-align: left !important;
-  font-size: 14px !important;
+  display: none !important;
 }
 
-#ownerPhoto::file-selector-button {
-  height: 28px;
-  margin: 0 10px 0 0;
-  vertical-align: middle;
-}
-
-#ownerAddress,
-#ownerMemo {
-  height: 46px !important;
-  min-height: 46px !important;
-  box-sizing: border-box !important;
-  padding: 8px 10px !important;
-  line-height: 20px !important;
-  font-size: 16px !important;
-  text-align: left !important;
-  resize: none !important;
-}
 /* 사진찍기·파일 보관함 버튼 */
 .photo-choice-row {
   display: flex;
@@ -895,9 +875,7 @@ body.dark .owner-list-memo {
 
 .photo-choice-button {
   flex: 1;
-  width: 50%;
   height: 46px;
-  box-sizing: border-box;
   border: 5px solid #66839d;
   border-radius: 8px;
   background: white;
@@ -915,22 +893,24 @@ body.dark .photo-choice-button {
   color: #f1f3f6;
 }
 
-/* 주소·비고·첫 방문내용 글자 이동 및 선택 방지 */
+/* 주소·비고·첫 방문내용 */
 #ownerAddress,
 #ownerMemo,
 #visitContent {
+  box-sizing: border-box;
+  text-align: left;
   resize: none !important;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
-  -webkit-user-drag: none;
 }
-/* 기존 파일 선택 버튼 완전히 숨기기 */
-#ownerPhoto {
-  display: none !important;
-  visibility: hidden !important;
-  width: 0 !important;
-  height: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
+
+/* 주소·비고 높이 */
+#ownerAddress,
+#ownerMemo {
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 8px 10px !important;
+  line-height: 20px !important;
+  font-size: 16px !important;
 }
