@@ -477,19 +477,26 @@ function openPhotoViewer(imageUrl) {
       return latest;
     }
 
-    // 가장 오래된 날짜부터 정렬
-    records.sort(function (a, b) {
+   // 방문날짜를 한 번만 계산
+records.forEach(function (itemData) {
+  itemData.latestVisit = getLatestVisitInfo(itemData.values);
+});
 
-      const dateA = getLatestVisitInfo(a.values).timestamp;
-      const dateB = getLatestVisitInfo(b.values).timestamp;
+// 가장 오래된 날짜부터 정렬
+records.sort(function (a, b) {
 
-      if (dateA === null) return dateB === null ? 0 : 1;
-      if (dateB === null) return -1;
+  const dateA = a.latestVisit.timestamp;
+  const dateB = b.latestVisit.timestamp;
 
-      return dateA - dateB;
-    });
+  if (dateA === null) return dateB === null ? 0 : 1;
+  if (dateB === null) return -1;
 
-    records.forEach(function (itemData) {
+  return dateA - dateB;
+});
+
+   const fragment = document.createDocumentFragment();
+
+records.forEach(function (itemData) {
 
       // 실제 스프레드시트 행 번호와 데이터
       const rowNumber = itemData.rowNumber;
@@ -499,15 +506,17 @@ function openPhotoViewer(imageUrl) {
       console.log("전달받은 링크주소:", itemData.linkUrl);
       
       // 방문기록 중 가장 최근 날짜
-      const latestVisit = getLatestVisitInfo(record);
+     const latestVisit = itemData.latestVisit;
 
       const item = document.createElement("div");
       item.className = "owner-list-item";
 
       // 왼쪽 원형 사진
-      const photo = document.createElement("img");
-      photo.className = "owner-list-photo";
-      photo.alt = "집주인 사진";
+    const photo = document.createElement("img");
+photo.className = "owner-list-photo";
+photo.alt = "집주인 사진";
+photo.loading = "lazy";
+photo.decoding = "async";
 
      if (record[4]) {
   photo.src = getDriveImageUrl(record[4]);
@@ -741,8 +750,10 @@ item.appendChild(info);
 item.appendChild(actions);
 item.appendChild(detail);
 
-ownerList.appendChild(item);
+fragment.appendChild(item);
     });
+
+    ownerList.appendChild(fragment);
   }
 
       // =========================
