@@ -1042,7 +1042,7 @@ addButton.className = "owner-save-button owner-detail-add-button";
 
    const addressInput = createField(
   "주소",
-  "textarea",
+  "text",
   record[5]
 );
 addressInput.id = "editOwnerAddress";
@@ -1053,9 +1053,9 @@ addressInput.id = "editOwnerAddress";
       record[6]
     );
 
-    const memoInput = createField(
+   const memoInput = createField(
   "비고",
-  "textarea",
+  "text",
   record[7]
 );
 memoInput.id = "editOwnerMemo";
