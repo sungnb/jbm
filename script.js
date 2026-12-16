@@ -1084,7 +1084,8 @@ memoInput.id = "editOwnerMemo";
     const closeButton = document.createElement("button");
     closeButton.type = "button";
     closeButton.textContent = "닫기";
-    closeButton.className = "owner-edit-button";
+    closeButton.className =
+    "owner-edit-button owner-detail-close-button";
 
     const saveButton = document.createElement("button");
     saveButton.type = "button";
@@ -1694,7 +1695,8 @@ newDateInput.style.textAlign = "center";
     const closeButton = document.createElement("button");
     closeButton.type = "button";
     closeButton.textContent = "닫기";
-    closeButton.className = "owner-edit-button";
+    closeButton.className =
+    "owner-edit-button owner-detail-close-button";
 
     const saveButton = document.createElement("button");
     saveButton.type = "button";
