@@ -855,3 +855,31 @@ body.dark .owner-detail-line {
 body.dark .owner-list-memo {
   color: #e8edf3;
 }
+
+/* 사진·주소·비고 입력 글자 정렬 */
+
+#ownerPhoto {
+  height: 46px !important;
+  padding: 0 10px !important;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  font-size: 16px !important;
+}
+
+#ownerPhoto::file-selector-button {
+  margin: 0 10px 0 0;
+  vertical-align: middle;
+}
+
+#ownerAddress,
+#ownerMemo {
+  height: 46px !important;
+  min-height: 46px !important;
+  box-sizing: border-box !important;
+  padding: 0 10px !important;
+  line-height: 44px !important;
+  font-size: 16px !important;
+  text-align: left !important;
+  resize: none !important;
+}
