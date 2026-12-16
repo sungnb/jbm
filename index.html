@@ -68,7 +68,7 @@
   type="file"
   id="ownerPhoto"
   accept="image/*"
-  style="height:40px;"
+  style="height:46px;"
 >
     <div id="photoPreview" class="photo-preview">
       사진은 여기 표시됩니다.
@@ -82,7 +82,7 @@
   id="ownerAddress"
   rows="1"
   placeholder="필수: 삼선교로23길 41"
-  style="height:40px; min-height:40px; box-sizing:border-box; padding:9px 10px; line-height:20px; resize:none;"
+ style="height:46px; min-height:46px; box-sizing:border-box; padding:12px 10px; line-height:20px; resize:none;"
 ></textarea>
   </div>
 
@@ -147,7 +147,7 @@
   id="ownerMemo"
   rows="1"
   placeholder="예: 201호"
-  style="height:40px; min-height:40px; box-sizing:border-box; padding:9px 10px; line-height:20px; resize:none;"
+  style="height:46px; min-height:46px; box-sizing:border-box; padding:12px 10px; line-height:20px; resize:none;"
 ></textarea>
 </div>
 
@@ -168,14 +168,19 @@
   type="tel"
   id="ownerPhone"
   placeholder="선택 사항 입니다"
-  style="height:40px; box-sizing:border-box; padding:0 10px; line-height:40px;"
+  style="height:46px; box-sizing:border-box; padding:0 10px; line-height:46px;"
 >
   </div>
 
   <!-- 최근 방문날짜 -->
   <div class="form-group">
     <label for="visitDate">최근 방문날짜</label>
-    <input type="date" id="visitDate" required>
+    <input
+  type="date"
+  id="visitDate"
+  required
+  style="height:46px; box-sizing:border-box;"
+>
   </div>
 
   <button type="submit" class="save-button">
