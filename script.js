@@ -733,14 +733,12 @@ detail.hidden = true;
 
 });
 
-     item.appendChild(photo);
+item.appendChild(photo);
 item.appendChild(info);
 item.appendChild(actions);
 item.appendChild(detail);
 
 ownerList.appendChild(item);
-
-renderOwnerDetail(detail, record, rowNumber);
     });
   }
 
