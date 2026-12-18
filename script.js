@@ -897,12 +897,7 @@ function createNumberIcon(number, position, onClick) {
   content.style.boxShadow = "0 2px 5px rgba(0,0,0,0.4)";
   content.style.cursor = "pointer";
 
-  content.addEventListener("click", function (event) {
-    event.stopPropagation();
-    onClick();
-  });
-
-  const overlay = new kakao.maps.CustomOverlay({
+   const overlay = new kakao.maps.CustomOverlay({
     position: position,
     content: content,
     yAnchor: 1,
@@ -941,7 +936,21 @@ async function renderRevisitMap(records) {
   let successCount = 0;
   let addressCount = 0;
 
-  let activePopup = null;
+   let activePopup = null;
+
+  // 지도 바탕을 클릭하면 팝업 닫기
+  const closeMapPopup = function () {
+    if (activePopup) {
+      activePopup.setMap(null);
+      activePopup = null;
+    }
+  };
+
+  kakao.maps.event.addListener(
+    revisitMap,
+    "click",
+    closeMapPopup
+  );
 
   if (myLocation) {
     bounds.extend(myLocation);
@@ -1061,7 +1070,7 @@ async function renderRevisitMap(records) {
         popup.style.lineHeight = "1.7";
         popup.style.position = "relative";
 
-        // 닫기 버튼
+               // 닫기 버튼
         const closeButton = document.createElement("button");
 
         closeButton.textContent = "×";
@@ -1075,10 +1084,7 @@ async function renderRevisitMap(records) {
         closeButton.style.cursor = "pointer";
 
         closeButton.addEventListener("click", function () {
-          if (activePopup) {
-            activePopup.setMap(null);
-            activePopup = null;
-          }
+          closeMapPopup();
         });
 
         popup.appendChild(closeButton);
