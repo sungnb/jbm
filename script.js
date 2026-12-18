@@ -1104,16 +1104,46 @@ async function renderRevisitMap(records) {
 
         popup.appendChild(dateLine);
 
-        // 요일
-        const dayLine = document.createElement("div");
+       // 요일 + 구역번호 같은 줄에 표시
+const dayNumberLine = document.createElement("div");
 
-        dayLine.textContent = record[0] || "";
-        dayLine.style.fontWeight = "700";
+dayNumberLine.style.display = "flex";
+dayNumberLine.style.justifyContent = "space-between";
+dayNumberLine.style.alignItems = "center";
+dayNumberLine.style.width = "100%";
+dayNumberLine.style.fontWeight = "700";
 
-        popup.appendChild(dayLine);
+// 왼쪽 요일
+const dayLine = document.createElement("div");
+dayLine.textContent = record[0] || "";
 
-        // 구역번호 링크
-        const numberLine = document.createElement("div");
+// 오른쪽 구역번호
+const numberLine = document.createElement("div");
+
+if (/^https?:\/\//i.test(String(itemData.linkUrl || "").trim())) {
+
+  const numberLink = document.createElement("a");
+
+  numberLink.href = String(itemData.linkUrl).trim();
+  numberLink.target = "_blank";
+  numberLink.rel = "noopener noreferrer";
+  numberLink.textContent = record[1] || "";
+  numberLink.style.fontWeight = "700";
+  numberLink.style.fontSize = "17px";
+
+  numberLine.appendChild(numberLink);
+
+} else {
+
+  numberLine.textContent = record[1] || "";
+  numberLine.style.fontWeight = "700";
+  numberLine.style.fontSize = "17px";
+}
+
+dayNumberLine.appendChild(dayLine);
+dayNumberLine.appendChild(numberLine);
+
+popup.appendChild(dayNumberLine);
 
         if (/^https?:\/\//i.test(String(itemData.linkUrl || "").trim())) {
 
