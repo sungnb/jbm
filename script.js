@@ -1141,29 +1141,8 @@ dayNumberLine.appendChild(dayLine);
 dayNumberLine.appendChild(numberLine);
 
 popup.appendChild(dayNumberLine);
+      
         
-        if (/^https?:\/\//i.test(String(itemData.linkUrl || "").trim())) {
-
-          const numberLink = document.createElement("a");
-
-          numberLink.href = String(itemData.linkUrl).trim();
-          numberLink.target = "_blank";
-          numberLink.rel = "noopener noreferrer";
-          numberLink.textContent = record[1] || "";
-          numberLink.style.fontWeight = "700";
-          numberLink.style.fontSize = "17px";
-
-          numberLine.appendChild(numberLink);
-
-        } else {
-
-          numberLine.textContent = record[1] || "";
-          numberLine.style.fontWeight = "700";
-          numberLine.style.fontSize = "17px";
-        }
-
-        popup.appendChild(numberLine);
-
         // 집주인 정보
         const ownerInfo = document.createElement("div");
 
