@@ -1143,20 +1143,27 @@ async function renderRevisitMap(records) {
           popup.appendChild(memo);
         }
 
-        // 마지막 방문 기록 내용
-        const visitText = document.createElement("div");
+        // 방문 기록의 마지막 기록 내용 제목
+const visitTitle = document.createElement("div");
 
-        visitText.textContent =
-          latestVisit.content || "방문 기록이 없습니다.";
+visitTitle.textContent = "방문 기록의 마지막 기록 내용";
+visitTitle.style.fontWeight = "700";
+visitTitle.style.marginTop = "8px";
+visitTitle.style.borderTop = "1px solid #dddddd";
+visitTitle.style.paddingTop = "6px";
 
-        visitText.style.fontWeight = "700";
-        visitText.style.marginTop = "8px";
-        visitText.style.borderTop = "1px solid #dddddd";
-        visitText.style.paddingTop = "6px";
-        visitText.style.whiteSpace = "pre-wrap";
-        visitText.style.overflowWrap = "anywhere";
+popup.appendChild(visitTitle);
 
-        popup.appendChild(visitText);
+// 실제 마지막 방문 기록 내용
+const visitText = document.createElement("div");
+
+visitText.textContent =
+  latestVisit.content || "방문 기록이 없습니다.";
+
+visitText.style.whiteSpace = "pre-wrap";
+visitText.style.overflowWrap = "anywhere";
+
+popup.appendChild(visitText);
 
         activePopup = new kakao.maps.CustomOverlay({
           position: position,
@@ -1276,139 +1283,6 @@ function showMyLocation() {
     );
 
   });
-
-}
-
-
-// 재방문 목록 지도 표시
-async function renderRevisitMap(records) {
-
-  initializeRevisitMap();
-
-  if (!revisitMap || !kakaoGeocoder) return;
-
-  // 기존 마커 제거
-  revisitMarkers.forEach(function (marker) {
-    marker.setMap(null);
-  });
-
-  revisitMarkers = [];
-
-  const status = document.getElementById("mapStatus");
-
-  if (status) {
-    status.textContent = "주소 위치를 확인하고 있습니다.";
-  }
-
-  revisitMap.relayout();
-
-  const myLocation = await showMyLocation();
-
-  const bounds = new kakao.maps.LatLngBounds();
-
-  let successCount = 0;
-  let addressCount = 0;
-
-  if (myLocation) {
-    bounds.extend(myLocation);
-  }
-
-  for (let i = 0; i < records.length; i++) {
-
-    const record = records[i].values;
-
-    // 주소는 기존 스프레드시트 데이터의 F열
-    const address = String(record[5] || "").trim();
-
-    if (!address) continue;
-
-    addressCount++;
-
-    const coordinates = await getAddressCoordinates(address);
-
-    if (!coordinates) continue;
-
-    const position = new kakao.maps.LatLng(
-      coordinates.lat,
-      coordinates.lng
-    );
-
-    const marker = createNumberIcon(
-      successCount + 1,
-      position
-    );
-
-    marker.setMap(revisitMap);
-
-    revisitMarkers.push(marker);
-
-    // 숫자 핀 클릭 시 집주인 정보 표시
-    const popup = document.createElement("div");
-
-    popup.style.padding = "10px";
-    popup.style.minWidth = "130px";
-    popup.style.fontSize = "14px";
-    popup.style.lineHeight = "1.6";
-
-    const title = document.createElement("strong");
-
-    title.textContent =
-      (record[0] || "") + " " + (record[1] || "");
-
-    const addressText = document.createElement("div");
-    addressText.textContent = address;
-
-    popup.appendChild(title);
-    popup.appendChild(addressText);
-
-    const infoWindow = new kakao.maps.InfoWindow({
-      content: popup
-    });
-
-    kakao.maps.event.addListener(
-      marker,
-      "click",
-      function () {
-        infoWindow.open(revisitMap, marker);
-      }
-    );
-
-    bounds.extend(position);
-
-    successCount++;
-
-    if (status) {
-      status.textContent =
-        "주소 확인 중: " + successCount + " / " + addressCount;
-    }
-
-  }
-
-  if (!bounds.isEmpty()) {
-
-    revisitMap.setBounds(bounds, 35);
-
-  }
-
-  if (status) {
-
-    if (addressCount === 0) {
-
-      status.textContent = "등록된 주소가 없습니다.";
-
-    } else {
-
-      status.textContent =
-        "전체 주소 " + addressCount +
-        "개 중 지도 표시 " + successCount + "개";
-
-    }
-
-  }
-
-  setTimeout(function () {
-    revisitMap.relayout();
-  }, 300);
 
 }
   
