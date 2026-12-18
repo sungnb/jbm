@@ -1323,13 +1323,27 @@ activeRevisitPopup.setMap(revisitMap);
     closeButton.style.color = "#555555";
     closeButton.style.cursor = "pointer";
 
-    closeButton.addEventListener("click", function (event) {
+    // 안내창 닫기
+function closeAddressCountPopup() {
+  if (popup.parentNode) {
+    popup.remove();
+  }
+
+  clearTimeout(popupTimer);
+}
+
+closeButton.addEventListener("click", function (event) {
   event.stopPropagation();
-  closeRevisitPopup();
+  closeAddressCountPopup();
 });
 
-    popup.appendChild(closeButton);
-    document.body.appendChild(popup);
+popup.appendChild(closeButton);
+document.body.appendChild(popup);
+
+// 5초 후 자동 닫기
+const popupTimer = setTimeout(function () {
+  closeAddressCountPopup();
+}, 5000);
    
   }
 
