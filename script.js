@@ -1063,7 +1063,11 @@ async function renderRevisitMap(records) {
 
       closeRevisitPopup();
 
-        const popup = document.createElement("div");
+       const popup = document.createElement("div");
+
+popup.addEventListener("click", function (event) {
+  event.stopPropagation();
+});
 
         popup.style.background = "#ffffff";
         popup.style.color = "#253443";
