@@ -883,13 +883,13 @@ function createNumberIcon(number, position) {
 
   content.textContent = number;
 
-  content.style.width = "34px";
-  content.style.height = "34px";
+  content.style.width = "15px";
+  content.style.height = "15px";
   content.style.borderRadius = "50%";
   content.style.background = "#234563";
-  content.style.border = "2px solid #ffffff";
+  content.style.border = "1px solid #ffffff";
   content.style.color = "#ffffff";
-  content.style.fontSize = "15px";
+  content.style.fontSize = "8px";
   content.style.fontWeight = "700";
   content.style.display = "flex";
   content.style.alignItems = "center";
@@ -934,7 +934,7 @@ function showMyLocation() {
 
         content.textContent = "●";
         content.style.color = "#1677ff";
-        content.style.fontSize = "30px";
+        content.style.fontSize = "15px";
         content.style.textShadow =
           "0 0 3px #ffffff, 0 0 5px #ffffff";
 
