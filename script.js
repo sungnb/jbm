@@ -877,7 +877,7 @@ function getAddressCoordinates(address) {
 
 
 // 숫자가 표시되는 원형 지도 핀
-function createNumberIcon(number, position) {
+function createNumberIcon(number, position, onClick) {
 
   const content = document.createElement("div");
 
@@ -895,6 +895,12 @@ function createNumberIcon(number, position) {
   content.style.alignItems = "center";
   content.style.justifyContent = "center";
   content.style.boxShadow = "0 2px 5px rgba(0,0,0,0.4)";
+  content.style.cursor = "pointer";
+
+  content.addEventListener("click", function (event) {
+    event.stopPropagation();
+    onClick();
+  });
 
   const overlay = new kakao.maps.CustomOverlay({
     position: position,
@@ -904,6 +910,301 @@ function createNumberIcon(number, position) {
   });
 
   return overlay;
+}
+
+
+// 재방문 목록 지도 표시
+async function renderRevisitMap(records) {
+
+  initializeRevisitMap();
+
+  if (!revisitMap || !kakaoGeocoder) return;
+
+  revisitMarkers.forEach(function (marker) {
+    marker.setMap(null);
+  });
+
+  revisitMarkers = [];
+
+  const status = document.getElementById("mapStatus");
+
+  if (status) {
+    status.textContent = "주소 위치를 확인하고 있습니다.";
+  }
+
+  revisitMap.relayout();
+
+  const myLocation = await showMyLocation();
+
+  const bounds = new kakao.maps.LatLngBounds();
+
+  let successCount = 0;
+  let addressCount = 0;
+
+  let activePopup = null;
+
+  if (myLocation) {
+    bounds.extend(myLocation);
+  }
+
+  for (let i = 0; i < records.length; i++) {
+
+    const itemData = records[i];
+    const record = itemData.values;
+
+    const address = String(record[5] || "").trim();
+
+    if (!address) continue;
+
+    addressCount++;
+
+    const coordinates = await getAddressCoordinates(address);
+
+    if (!coordinates) continue;
+
+    const position = new kakao.maps.LatLng(
+      coordinates.lat,
+      coordinates.lng
+    );
+
+    // 방문 기록 중 가장 최근 날짜와 내용 찾기
+    let latestVisit = null;
+
+    for (let j = 10; j < record.length; j++) {
+
+      const visitValue = String(record[j] || "").trim();
+
+      if (!visitValue) continue;
+
+      const parts = visitValue.split(/\r?\n/);
+
+      const visitDate = parts.shift().trim();
+      const visitContent = parts.join("\n").trim();
+
+      const inputDate = convertDateForInput(visitDate);
+
+      if (!inputDate) continue;
+
+      const dateParts = inputDate.split("-").map(Number);
+
+      const timestamp = new Date(
+        dateParts[0],
+        dateParts[1] - 1,
+        dateParts[2]
+      ).getTime();
+
+      if (!latestVisit || timestamp > latestVisit.timestamp) {
+
+        latestVisit = {
+          date: visitDate,
+          content: visitContent,
+          timestamp: timestamp
+        };
+      }
+    }
+
+    // 방문 기록이 없으면 기본 최근 방문날짜 사용
+    if (!latestVisit) {
+      latestVisit = {
+        date: String(record[3] || "").trim(),
+        content: ""
+      };
+    }
+
+    // 날짜 표시 형식
+    let displayDate = latestVisit.date || "";
+
+    const dateMatch = displayDate.match(
+      /^(\d{4})[.년/-]\s*(\d{1,2})[.월/-]\s*(\d{1,2})/
+    );
+
+    if (dateMatch) {
+
+      const year = Number(dateMatch[1]);
+      const month = Number(dateMatch[2]);
+      const day = Number(dateMatch[3]);
+
+      const visitDay = new Date(year, month - 1, day);
+
+      const weekDays = [
+        "일", "월", "화", "수", "목", "금", "토"
+      ];
+
+      displayDate =
+        year + ". " +
+        String(month).padStart(2, "0") + ". " +
+        String(day).padStart(2, "0") +
+        " (" + weekDays[visitDay.getDay()] + ")";
+    }
+
+    // 번호 핀 생성
+    const marker = createNumberIcon(
+      successCount + 1,
+      position,
+      function () {
+
+        if (activePopup) {
+          activePopup.setMap(null);
+          activePopup = null;
+        }
+
+        const popup = document.createElement("div");
+
+        popup.style.background = "#ffffff";
+        popup.style.color = "#253443";
+        popup.style.padding = "12px";
+        popup.style.minWidth = "190px";
+        popup.style.maxWidth = "260px";
+        popup.style.borderRadius = "8px";
+        popup.style.boxShadow = "0 2px 10px rgba(0,0,0,0.25)";
+        popup.style.fontSize = "14px";
+        popup.style.lineHeight = "1.7";
+        popup.style.position = "relative";
+
+        // 닫기 버튼
+        const closeButton = document.createElement("button");
+
+        closeButton.textContent = "×";
+        closeButton.style.position = "absolute";
+        closeButton.style.right = "7px";
+        closeButton.style.top = "3px";
+        closeButton.style.border = "none";
+        closeButton.style.background = "transparent";
+        closeButton.style.fontSize = "22px";
+        closeButton.style.color = "#555";
+        closeButton.style.cursor = "pointer";
+
+        closeButton.addEventListener("click", function () {
+          if (activePopup) {
+            activePopup.setMap(null);
+            activePopup = null;
+          }
+        });
+
+        popup.appendChild(closeButton);
+
+        // 최근 방문날짜
+        const dateLine = document.createElement("div");
+
+        dateLine.textContent = displayDate;
+        dateLine.style.fontWeight = "700";
+        dateLine.style.marginBottom = "5px";
+
+        popup.appendChild(dateLine);
+
+        // 요일
+        const dayLine = document.createElement("div");
+
+        dayLine.textContent = record[0] || "";
+        dayLine.style.fontWeight = "700";
+
+        popup.appendChild(dayLine);
+
+        // 구역번호 링크
+        const numberLine = document.createElement("div");
+
+        if (/^https?:\/\//i.test(String(itemData.linkUrl || "").trim())) {
+
+          const numberLink = document.createElement("a");
+
+          numberLink.href = String(itemData.linkUrl).trim();
+          numberLink.target = "_blank";
+          numberLink.rel = "noopener noreferrer";
+          numberLink.textContent = record[1] || "";
+          numberLink.style.fontWeight = "700";
+          numberLink.style.fontSize = "17px";
+
+          numberLine.appendChild(numberLink);
+
+        } else {
+
+          numberLine.textContent = record[1] || "";
+          numberLine.style.fontWeight = "700";
+          numberLine.style.fontSize = "17px";
+        }
+
+        popup.appendChild(numberLine);
+
+        // 집주인 정보
+        const ownerInfo = document.createElement("div");
+
+        ownerInfo.textContent = record[2] || "";
+        ownerInfo.style.fontWeight = "700";
+
+        popup.appendChild(ownerInfo);
+
+        // 비고
+        const memo = document.createElement("div");
+
+        memo.textContent = String(record[7] || "").trim();
+        memo.style.fontWeight = "700";
+
+        if (memo.textContent) {
+          popup.appendChild(memo);
+        }
+
+        // 마지막 방문 기록 내용
+        const visitText = document.createElement("div");
+
+        visitText.textContent =
+          latestVisit.content || "방문 기록이 없습니다.";
+
+        visitText.style.fontWeight = "700";
+        visitText.style.marginTop = "8px";
+        visitText.style.borderTop = "1px solid #dddddd";
+        visitText.style.paddingTop = "6px";
+        visitText.style.whiteSpace = "pre-wrap";
+        visitText.style.overflowWrap = "anywhere";
+
+        popup.appendChild(visitText);
+
+        activePopup = new kakao.maps.CustomOverlay({
+          position: position,
+          content: popup,
+          yAnchor: 1.3,
+          zIndex: 20
+        });
+
+        activePopup.setMap(revisitMap);
+      }
+    );
+
+    marker.setMap(revisitMap);
+
+    revisitMarkers.push(marker);
+
+    bounds.extend(position);
+
+    successCount++;
+
+    if (status) {
+      status.textContent =
+        "주소 확인 중: " + successCount + " / " + addressCount;
+    }
+  }
+
+  if (!bounds.isEmpty()) {
+    revisitMap.setBounds(bounds, 35);
+  }
+
+  if (status) {
+
+    if (addressCount === 0) {
+
+      status.textContent = "등록된 주소가 없습니다.";
+
+    } else {
+
+      status.textContent =
+        "전체 주소 " + addressCount +
+        "개 중 지도 표시 " + successCount + "개";
+    }
+  }
+
+  setTimeout(function () {
+    revisitMap.relayout();
+  }, 300);
+
 }
 
 
