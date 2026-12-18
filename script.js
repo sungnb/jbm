@@ -893,54 +893,68 @@ function createNumberIcon(number) {
 // 현재 내 위치 표시
 function showMyLocation() {
 
-  if (!navigator.geolocation) {
-    return;
-  }
+  return new Promise(function (resolve) {
 
-  navigator.geolocation.getCurrentPosition(
-    function (position) {
-
-      const lat = position.coords.latitude;
-      const lng = position.coords.longitude;
-
-      if (userLocationMarker) {
-        userLocationMarker.remove();
-      }
-
-      userLocationMarker = L.circleMarker(
-        [lat, lng],
-        {
-          radius: 9,
-          color: "#ffffff",
-          weight: 3,
-          fillColor: "#1677ff",
-          fillOpacity: 1
-        }
-      ).addTo(revisitMap);
-
-      userLocationMarker.bindPopup("현재 내 위치");
-
-    },
-    function (error) {
-
-      console.warn("현재 위치를 가져오지 못했습니다:", error);
-
-      const status = document.getElementById("mapStatus");
-
-      if (status) {
-        status.textContent =
-          "현재 위치를 표시하려면 위치 권한을 허용해 주세요.";
-      }
-
-    },
-    {
-      enableHighAccuracy: true,
-      timeout: 15000,
-      maximumAge: 60000
+    if (!navigator.geolocation) {
+      resolve(null);
+      return;
     }
-  );
-}
 
+    navigator.geolocation.getCurrentPosition(
+
+      function (position) {
+
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+
+        if (userLocationMarker) {
+          userLocationMarker.remove();
+        }
+
+        userLocationMarker = L.circleMarker(
+          [lat, lng],
+          {
+            radius: 9,
+            color: "#ffffff",
+            weight: 3,
+            fillColor: "#1677ff",
+            fillOpacity: 1
+          }
+        ).addTo(revisitMap);
+
+        userLocationMarker.bindPopup("현재 내 위치");
+
+        // 현재 위치 좌표 반환
+        resolve([lat, lng]);
+
+      },
+
+      function (error) {
+
+        console.warn("현재 위치를 가져오지 못했습니다:", error);
+
+        const status = document.getElementById("mapStatus");
+
+        if (status) {
+          status.textContent =
+            "현재 위치를 표시하려면 위치 권한을 허용해 주세요.";
+        }
+
+        resolve(null);
+
+      },
+
+      {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 60000
+      }
+
+    );
+
+  });
+
+}
 
 // 재방문 목록 지도 표시
 async function renderRevisitMap(records) {
@@ -961,9 +975,13 @@ async function renderRevisitMap(records) {
     revisitMap.invalidateSize();
   }, 200);
 
-  showMyLocation();
+ const myLocation = await showMyLocation();
 
-  const bounds = [];
+const bounds = [];
+
+if (myLocation) {
+  bounds.push(myLocation);
+}
 
   let successCount = 0;
   let addressCount = 0;
@@ -986,7 +1004,7 @@ async function renderRevisitMap(records) {
     const marker = L.marker(
       [coordinates.lat, coordinates.lng],
       {
-        icon: createNumberIcon(i + 1)
+       icon: createNumberIcon(successCount + 1)
       }
     );
 
