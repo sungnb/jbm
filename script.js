@@ -1146,7 +1146,7 @@ async function renderRevisitMap(records) {
         // 방문 기록의 마지막 기록 내용 제목
 const visitTitle = document.createElement("div");
 
-visitTitle.textContent = "방문 기록의 마지막 기록 내용";
+visitTitle.textContent = "최근 방문 내용";
 visitTitle.style.fontWeight = "700";
 visitTitle.style.marginTop = "8px";
 visitTitle.style.borderTop = "1px solid #dddddd";
