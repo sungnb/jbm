@@ -1121,7 +1121,6 @@ dayLine.textContent = record[0] || "";
 const numberLine = document.createElement("div");
 
 if (/^https?:\/\//i.test(String(itemData.linkUrl || "").trim())) {
-
   const numberLink = document.createElement("a");
 
   numberLink.href = String(itemData.linkUrl).trim();
@@ -1132,9 +1131,7 @@ if (/^https?:\/\//i.test(String(itemData.linkUrl || "").trim())) {
   numberLink.style.fontSize = "17px";
 
   numberLine.appendChild(numberLink);
-
 } else {
-
   numberLine.textContent = record[1] || "";
   numberLine.style.fontWeight = "700";
   numberLine.style.fontSize = "17px";
@@ -1144,7 +1141,7 @@ dayNumberLine.appendChild(dayLine);
 dayNumberLine.appendChild(numberLine);
 
 popup.appendChild(dayNumberLine);
-
+        
         if (/^https?:\/\//i.test(String(itemData.linkUrl || "").trim())) {
 
           const numberLink = document.createElement("a");
