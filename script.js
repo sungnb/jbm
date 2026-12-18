@@ -1076,6 +1076,11 @@ async function renderRevisitMap(records) {
         popup.style.lineHeight = "1.7";
         popup.style.position = "relative";
 
+        // 팝업 내부 클릭이 지도 클릭으로 전달되지 않도록 처리
+popup.addEventListener("click", function (event) {
+  event.stopPropagation();
+});
+
                // 닫기 버튼
         const closeButton = document.createElement("button");
 
@@ -1129,6 +1134,11 @@ if (/^https?:\/\//i.test(String(itemData.linkUrl || "").trim())) {
   numberLink.textContent = record[1] || "";
   numberLink.style.fontWeight = "700";
   numberLink.style.fontSize = "17px";
+
+  // 링크 클릭이 지도 클릭으로 전달되지 않도록 처리
+  numberLink.addEventListener("click", function (event) {
+    event.stopPropagation();
+  });
 
   numberLine.appendChild(numberLink);
 } else {
@@ -1317,9 +1327,10 @@ activeRevisitPopup.setMap(revisitMap);
     closeButton.style.color = "#555555";
     closeButton.style.cursor = "pointer";
 
-    closeButton.addEventListener("click", function () {
-      popup.remove();
-    });
+    closeButton.addEventListener("click", function (event) {
+  event.stopPropagation();
+  closeRevisitPopup();
+});
 
     popup.appendChild(closeButton);
     document.body.appendChild(popup);
