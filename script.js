@@ -30,13 +30,13 @@ document.addEventListener("DOMContentLoaded", function () {
       loadOwnerList();
     }
 
-    if (button.dataset.page === "pageMap") {
-      setTimeout(function () {
-        if (revisitMap) {
-          revisitMap.invalidateSize();
-        }
-      }, 200);
+  if (button.dataset.page === "pageMap") {
+  setTimeout(function () {
+    if (revisitMap) {
+      revisitMap.relayout();
     }
+  }, 200);
+}
   });
 });
 
@@ -774,126 +774,136 @@ fragment.appendChild(item);
 
     ownerList.appendChild(fragment);
   }
+  
 // ========================================
-// OpenStreetMap 재방문 지도
+// 카카오맵 재방문 지도
 // ========================================
 
 let revisitMap = null;
-let revisitMarkers = null;
+let revisitMarkers = [];
 let userLocationMarker = null;
-let lastGeocodeTime = 0;
+let kakaoGeocoder = null;
 
+
+// 카카오맵 초기화
 function initializeRevisitMap() {
 
   if (revisitMap) return;
 
   const mapElement = document.getElementById("revisitMap");
 
-  if (!mapElement || !window.L) return;
+  if (!mapElement || !window.kakao || !kakao.maps) {
+    console.error("카카오맵 SDK를 불러오지 못했습니다.");
+    return;
+  }
 
-  revisitMap = L.map("revisitMap");
+  revisitMap = new kakao.maps.Map(mapElement, {
+    center: new kakao.maps.LatLng(36.5, 127.8),
+    level: 13
+  });
 
-  L.tileLayer(
-    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }
-  ).addTo(revisitMap);
-
-  revisitMap.setView([36.5, 127.8], 7);
-
-  revisitMarkers = L.layerGroup().addTo(revisitMap);
+  kakaoGeocoder = new kakao.maps.services.Geocoder();
 }
 
 
 // 주소를 위도·경도로 변환
-async function getAddressCoordinates(address) {
+function getAddressCoordinates(address) {
 
-  if (!address) return null;
+  return new Promise(function (resolve) {
 
-  const cacheKey = "revisitMap_" + address.trim();
-
-  // 저장된 좌표가 있으면 재사용
-  try {
-    const cached = localStorage.getItem(cacheKey);
-
-    if (cached) {
-      return JSON.parse(cached);
+    if (!address || !kakaoGeocoder) {
+      resolve(null);
+      return;
     }
-  } catch (error) {
-    console.warn("지도 좌표 캐시 확인 실패:", error);
-  }
 
-  // Nominatim 요청 간격을 1초 이상 유지
-  const waitTime = Math.max(
-    0,
-    1100 - (Date.now() - lastGeocodeTime)
-  );
+    const cacheKey = "revisitKakaoMap_" + address.trim();
 
-  if (waitTime > 0) {
-    await new Promise(function (resolve) {
-      setTimeout(resolve, waitTime);
-    });
-  }
-
-  lastGeocodeTime = Date.now();
-
-  try {
-
- const normalizedAddress = address
-  .trim()
-  .replace(/\s+/g, "")
-  .replace(/(길|로)(\d)/g, "$1$2");
-
-const searchAddress =
-  "서울특별시 성북구 " + normalizedAddress;
-
-const url =
-  "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kr&accept-language=ko&q=" +
-  encodeURIComponent(searchAddress);
-    const response = await fetch(url);
-
-    if (!response.ok) return null;
-
-    const result = await response.json();
-
-    if (!result.length) return null;
-
-    const coordinates = {
-      lat: Number(result[0].lat),
-      lng: Number(result[0].lon)
-    };
-
+    // 저장된 좌표가 있으면 재사용
     try {
-      localStorage.setItem(
-        cacheKey,
-        JSON.stringify(coordinates)
-      );
+
+      const cached = localStorage.getItem(cacheKey);
+
+      if (cached) {
+        resolve(JSON.parse(cached));
+        return;
+      }
+
     } catch (error) {
-      console.warn("지도 좌표 저장 실패:", error);
+      console.warn("지도 좌표 캐시 확인 실패:", error);
     }
 
-    return coordinates;
+    // 기존처럼 성북구를 기본 지역으로 추가
+    const normalizedAddress = address
+      .trim()
+      .replace(/\s+/g, " ");
 
-  } catch (error) {
+    const searchAddress =
+      "서울특별시 성북구 " + normalizedAddress;
 
-    console.error("주소 좌표 변환 실패:", address, error);
+    kakaoGeocoder.addressSearch(
+      searchAddress,
+      function (result, status) {
 
-    return null;
-  }
+        if (
+          status !== kakao.maps.services.Status.OK ||
+          !result.length
+        ) {
+          resolve(null);
+          return;
+        }
+
+        const coordinates = {
+          lat: Number(result[0].y),
+          lng: Number(result[0].x)
+        };
+
+        try {
+
+          localStorage.setItem(
+            cacheKey,
+            JSON.stringify(coordinates)
+          );
+
+        } catch (error) {
+          console.warn("지도 좌표 저장 실패:", error);
+        }
+
+        resolve(coordinates);
+      }
+    );
+
+  });
 }
 
 
 // 숫자가 표시되는 원형 지도 핀
-function createNumberIcon(number) {
+function createNumberIcon(number, position) {
 
-  return L.divIcon({
-    className: "revisit-number-icon",
-    html: "<div>" + number + "</div>",
-    iconSize: [34, 34],
-    iconAnchor: [17, 17]
+  const content = document.createElement("div");
+
+  content.textContent = number;
+
+  content.style.width = "34px";
+  content.style.height = "34px";
+  content.style.borderRadius = "50%";
+  content.style.background = "#234563";
+  content.style.border = "2px solid #ffffff";
+  content.style.color = "#ffffff";
+  content.style.fontSize = "15px";
+  content.style.fontWeight = "700";
+  content.style.display = "flex";
+  content.style.alignItems = "center";
+  content.style.justifyContent = "center";
+  content.style.boxShadow = "0 2px 5px rgba(0,0,0,0.4)";
+
+  const overlay = new kakao.maps.CustomOverlay({
+    position: position,
+    content: content,
+    yAnchor: 1,
+    zIndex: 2
   });
+
+  return overlay;
 }
 
 
@@ -914,25 +924,30 @@ function showMyLocation() {
         const lat = position.coords.latitude;
         const lng = position.coords.longitude;
 
+        const location = new kakao.maps.LatLng(lat, lng);
+
         if (userLocationMarker) {
-          userLocationMarker.remove();
+          userLocationMarker.setMap(null);
         }
 
-        userLocationMarker = L.circleMarker(
-          [lat, lng],
-          {
-            radius: 9,
-            color: "#ffffff",
-            weight: 3,
-            fillColor: "#1677ff",
-            fillOpacity: 1
-          }
-        ).addTo(revisitMap);
+        const content = document.createElement("div");
 
-        userLocationMarker.bindPopup("현재 내 위치");
+        content.textContent = "●";
+        content.style.color = "#1677ff";
+        content.style.fontSize = "30px";
+        content.style.textShadow =
+          "0 0 3px #ffffff, 0 0 5px #ffffff";
 
-        // 현재 위치 좌표 반환
-        resolve([lat, lng]);
+        userLocationMarker = new kakao.maps.CustomOverlay({
+          position: location,
+          content: content,
+          yAnchor: 0.5,
+          zIndex: 10
+        });
+
+        userLocationMarker.setMap(revisitMap);
+
+        resolve(location);
 
       },
 
@@ -963,14 +978,20 @@ function showMyLocation() {
 
 }
 
+
 // 재방문 목록 지도 표시
 async function renderRevisitMap(records) {
 
   initializeRevisitMap();
 
-  if (!revisitMap || !revisitMarkers) return;
+  if (!revisitMap || !kakaoGeocoder) return;
 
-  revisitMarkers.clearLayers();
+  // 기존 마커 제거
+  revisitMarkers.forEach(function (marker) {
+    marker.setMap(null);
+  });
+
+  revisitMarkers = [];
 
   const status = document.getElementById("mapStatus");
 
@@ -978,20 +999,18 @@ async function renderRevisitMap(records) {
     status.textContent = "주소 위치를 확인하고 있습니다.";
   }
 
-  setTimeout(function () {
-    revisitMap.invalidateSize();
-  }, 200);
+  revisitMap.relayout();
 
- const myLocation = await showMyLocation();
+  const myLocation = await showMyLocation();
 
-const bounds = [];
-
-if (myLocation) {
-  bounds.push(myLocation);
-}
+  const bounds = new kakao.maps.LatLngBounds();
 
   let successCount = 0;
   let addressCount = 0;
+
+  if (myLocation) {
+    bounds.extend(myLocation);
+  }
 
   for (let i = 0; i < records.length; i++) {
 
@@ -1008,16 +1027,30 @@ if (myLocation) {
 
     if (!coordinates) continue;
 
-    const marker = L.marker(
-      [coordinates.lat, coordinates.lng],
-      {
-       icon: createNumberIcon(successCount + 1)
-      }
+    const position = new kakao.maps.LatLng(
+      coordinates.lat,
+      coordinates.lng
     );
 
+    const marker = createNumberIcon(
+      successCount + 1,
+      position
+    );
+
+    marker.setMap(revisitMap);
+
+    revisitMarkers.push(marker);
+
+    // 숫자 핀 클릭 시 집주인 정보 표시
     const popup = document.createElement("div");
 
+    popup.style.padding = "10px";
+    popup.style.minWidth = "130px";
+    popup.style.fontSize = "14px";
+    popup.style.lineHeight = "1.6";
+
     const title = document.createElement("strong");
+
     title.textContent =
       (record[0] || "") + " " + (record[1] || "");
 
@@ -1027,14 +1060,19 @@ if (myLocation) {
     popup.appendChild(title);
     popup.appendChild(addressText);
 
-    marker.bindPopup(popup);
+    const infoWindow = new kakao.maps.InfoWindow({
+      content: popup
+    });
 
-    marker.addTo(revisitMarkers);
+    kakao.maps.event.addListener(
+      marker,
+      "click",
+      function () {
+        infoWindow.open(revisitMap, marker);
+      }
+    );
 
-    bounds.push([
-      coordinates.lat,
-      coordinates.lng
-    ]);
+    bounds.extend(position);
 
     successCount++;
 
@@ -1042,33 +1080,37 @@ if (myLocation) {
       status.textContent =
         "주소 확인 중: " + successCount + " / " + addressCount;
     }
+
   }
 
-  if (bounds.length > 0) {
+  if (!bounds.isEmpty()) {
 
-    revisitMap.fitBounds(bounds, {
-      padding: [35, 35],
-      maxZoom: 16
-    });
+    revisitMap.setBounds(bounds, 35);
 
   }
 
   if (status) {
 
     if (addressCount === 0) {
+
       status.textContent = "등록된 주소가 없습니다.";
+
     } else {
+
       status.textContent =
         "전체 주소 " + addressCount +
         "개 중 지도 표시 " + successCount + "개";
+
     }
 
   }
 
   setTimeout(function () {
-    revisitMap.invalidateSize();
+    revisitMap.relayout();
   }, 300);
+
 }
+  
   // =========================
   // 상세 정보 표시
   // =========================
