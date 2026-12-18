@@ -1165,14 +1165,80 @@ visitText.style.overflowWrap = "anywhere";
 
 popup.appendChild(visitText);
 
-        activePopup = new kakao.maps.CustomOverlay({
-          position: position,
-          content: popup,
-          yAnchor: 1.3,
-          zIndex: 20
-        });
+// 도보 / 자동차 길찾기 버튼 영역
+const routeButtons = document.createElement("div");
 
-        activePopup.setMap(revisitMap);
+routeButtons.style.display = "flex";
+routeButtons.style.gap = "8px";
+routeButtons.style.marginTop = "12px";
+
+function createRouteButton(label, mode) {
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.textContent = label;
+
+  button.style.flex = "1";
+  button.style.padding = "9px 5px";
+  button.style.border = "none";
+  button.style.borderRadius = "6px";
+  button.style.background = "#234563";
+  button.style.color = "#ffffff";
+  button.style.fontSize = "14px";
+  button.style.fontWeight = "700";
+  button.style.cursor = "pointer";
+
+  button.addEventListener("click", function () {
+
+    if (!myLocation) {
+      alert("현재 위치를 확인할 수 없습니다. 위치 권한을 확인해 주세요.");
+      return;
+    }
+
+    const startName = encodeURIComponent("현재 위치");
+    const destinationName = encodeURIComponent(
+      String(record[1] || "방문할 집")
+    );
+
+    const startLat = myLocation.getLat();
+    const startLng = myLocation.getLng();
+
+    const endLat = position.getLat();
+    const endLng = position.getLng();
+
+    const routeUrl =
+      "https://map.kakao.com/link/by/" + mode + "/" +
+      startName + "," + startLat + "," + startLng + "/" +
+      destinationName + "," + endLat + "," + endLng;
+
+    window.open(routeUrl, "_blank");
+
+  });
+
+  return button;
+}
+
+// 걸어서 버튼
+routeButtons.appendChild(
+  createRouteButton("🚶 걸어서", "walk")
+);
+
+// 자동차 버튼
+routeButtons.appendChild(
+  createRouteButton("🚗 자동차", "car")
+);
+
+popup.appendChild(routeButtons);
+
+activePopup = new kakao.maps.CustomOverlay({
+  position: position,
+  content: popup,
+  yAnchor: 1.3,
+  zIndex: 20
+});
+
+activePopup.setMap(revisitMap);
       }
     );
 
