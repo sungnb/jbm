@@ -19,15 +19,26 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelector(".main-content").scrollTop = 0;
   }
 
-   navButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      showPage(button.dataset.page);
+ navButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    showPage(button.dataset.page);
 
-      if (button.dataset.page === "pageRevisit") {
-        loadOwnerList();
-      }
-    });
+    if (
+      button.dataset.page === "pageRevisit" ||
+      button.dataset.page === "pageMap"
+    ) {
+      loadOwnerList();
+    }
+
+    if (button.dataset.page === "pageMap") {
+      setTimeout(function () {
+        if (revisitMap) {
+          revisitMap.invalidateSize();
+        }
+      }, 200);
+    }
   });
+});
 
   // 최근 방문날짜 기본값: 오늘
   const visitDate = document.getElementById("visitDate");
@@ -494,6 +505,14 @@ records.sort(function (a, b) {
   return dateA - dateB;
 });
 
+// 지도가 열려 있으면 정렬된 목록을 지도에 표시
+if (
+  document.getElementById("pageMap") &&
+  !document.getElementById("pageMap").classList.contains("hidden")
+) {
+  renderRevisitMap(records);
+}
+
    const fragment = document.createDocumentFragment();
 
 records.forEach(function (itemData) {
@@ -755,8 +774,277 @@ fragment.appendChild(item);
 
     ownerList.appendChild(fragment);
   }
+// ========================================
+// OpenStreetMap 재방문 지도
+// ========================================
 
-      // =========================
+let revisitMap = null;
+let revisitMarkers = null;
+let userLocationMarker = null;
+let lastGeocodeTime = 0;
+
+function initializeRevisitMap() {
+
+  if (revisitMap) return;
+
+  const mapElement = document.getElementById("revisitMap");
+
+  if (!mapElement || !window.L) return;
+
+  revisitMap = L.map("revisitMap");
+
+  L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }
+  ).addTo(revisitMap);
+
+  revisitMap.setView([36.5, 127.8], 7);
+
+  revisitMarkers = L.layerGroup().addTo(revisitMap);
+}
+
+
+// 주소를 위도·경도로 변환
+async function getAddressCoordinates(address) {
+
+  if (!address) return null;
+
+  const cacheKey = "revisitMap_" + address.trim();
+
+  // 저장된 좌표가 있으면 재사용
+  try {
+    const cached = localStorage.getItem(cacheKey);
+
+    if (cached) {
+      return JSON.parse(cached);
+    }
+  } catch (error) {
+    console.warn("지도 좌표 캐시 확인 실패:", error);
+  }
+
+  // Nominatim 요청 간격을 1초 이상 유지
+  const waitTime = Math.max(
+    0,
+    1100 - (Date.now() - lastGeocodeTime)
+  );
+
+  if (waitTime > 0) {
+    await new Promise(function (resolve) {
+      setTimeout(resolve, waitTime);
+    });
+  }
+
+  lastGeocodeTime = Date.now();
+
+  try {
+
+    const url =
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kr&accept-language=ko&q=" +
+      encodeURIComponent(address);
+
+    const response = await fetch(url);
+
+    if (!response.ok) return null;
+
+    const result = await response.json();
+
+    if (!result.length) return null;
+
+    const coordinates = {
+      lat: Number(result[0].lat),
+      lng: Number(result[0].lon)
+    };
+
+    try {
+      localStorage.setItem(
+        cacheKey,
+        JSON.stringify(coordinates)
+      );
+    } catch (error) {
+      console.warn("지도 좌표 저장 실패:", error);
+    }
+
+    return coordinates;
+
+  } catch (error) {
+
+    console.error("주소 좌표 변환 실패:", address, error);
+
+    return null;
+  }
+}
+
+
+// 숫자가 표시되는 원형 지도 핀
+function createNumberIcon(number) {
+
+  return L.divIcon({
+    className: "revisit-number-icon",
+    html: "<div>" + number + "</div>",
+    iconSize: [34, 34],
+    iconAnchor: [17, 17]
+  });
+}
+
+
+// 현재 내 위치 표시
+function showMyLocation() {
+
+  if (!navigator.geolocation) {
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+
+      if (userLocationMarker) {
+        userLocationMarker.remove();
+      }
+
+      userLocationMarker = L.circleMarker(
+        [lat, lng],
+        {
+          radius: 9,
+          color: "#ffffff",
+          weight: 3,
+          fillColor: "#1677ff",
+          fillOpacity: 1
+        }
+      ).addTo(revisitMap);
+
+      userLocationMarker.bindPopup("현재 내 위치");
+
+    },
+    function (error) {
+
+      console.warn("현재 위치를 가져오지 못했습니다:", error);
+
+      const status = document.getElementById("mapStatus");
+
+      if (status) {
+        status.textContent =
+          "현재 위치를 표시하려면 위치 권한을 허용해 주세요.";
+      }
+
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 60000
+    }
+  );
+}
+
+
+// 재방문 목록 지도 표시
+async function renderRevisitMap(records) {
+
+  initializeRevisitMap();
+
+  if (!revisitMap || !revisitMarkers) return;
+
+  revisitMarkers.clearLayers();
+
+  const status = document.getElementById("mapStatus");
+
+  if (status) {
+    status.textContent = "주소 위치를 확인하고 있습니다.";
+  }
+
+  setTimeout(function () {
+    revisitMap.invalidateSize();
+  }, 200);
+
+  showMyLocation();
+
+  const bounds = [];
+
+  let successCount = 0;
+  let addressCount = 0;
+
+  for (let i = 0; i < records.length; i++) {
+
+    const record = records[i].values;
+
+    // 주소는 기존 스프레드시트 데이터의 F열
+    const address = String(record[5] || "").trim();
+
+    if (!address) continue;
+
+    addressCount++;
+
+    const coordinates = await getAddressCoordinates(address);
+
+    if (!coordinates) continue;
+
+    const marker = L.marker(
+      [coordinates.lat, coordinates.lng],
+      {
+        icon: createNumberIcon(i + 1)
+      }
+    );
+
+    const popup = document.createElement("div");
+
+    const title = document.createElement("strong");
+    title.textContent =
+      (record[0] || "") + " " + (record[1] || "");
+
+    const addressText = document.createElement("div");
+    addressText.textContent = address;
+
+    popup.appendChild(title);
+    popup.appendChild(addressText);
+
+    marker.bindPopup(popup);
+
+    marker.addTo(revisitMarkers);
+
+    bounds.push([
+      coordinates.lat,
+      coordinates.lng
+    ]);
+
+    successCount++;
+
+    if (status) {
+      status.textContent =
+        "주소 확인 중: " + successCount + " / " + addressCount;
+    }
+  }
+
+  if (bounds.length > 0) {
+
+    revisitMap.fitBounds(bounds, {
+      padding: [35, 35],
+      maxZoom: 16
+    });
+
+  }
+
+  if (status) {
+
+    if (addressCount === 0) {
+      status.textContent = "등록된 주소가 없습니다.";
+    } else {
+      status.textContent =
+        "전체 주소 " + addressCount +
+        "개 중 지도 표시 " + successCount + "개";
+    }
+
+  }
+
+  setTimeout(function () {
+    revisitMap.invalidateSize();
+  }, 300);
+}
+  // =========================
   // 상세 정보 표시
   // =========================
 
