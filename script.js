@@ -841,10 +841,12 @@ async function getAddressCoordinates(address) {
 
   try {
 
-    const url =
-      "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kr&accept-language=ko&q=" +
-      encodeURIComponent(address);
+ const searchAddress =
+  "서울특별시 성북구 " + address;
 
+const url =
+  "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kr&accept-language=ko&q=" +
+  encodeURIComponent(searchAddress);
     const response = await fetch(url);
 
     if (!response.ok) return null;
