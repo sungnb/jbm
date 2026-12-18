@@ -841,8 +841,13 @@ async function getAddressCoordinates(address) {
 
   try {
 
- const searchAddress =
-  "서울특별시 성북구 " + address;
+ const normalizedAddress = address
+  .trim()
+  .replace(/\s+/g, "")
+  .replace(/(길|로)(\d)/g, "$1$2");
+
+const searchAddress =
+  "서울특별시 성북구 " + normalizedAddress;
 
 const url =
   "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kr&accept-language=ko&q=" +
