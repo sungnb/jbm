@@ -1262,16 +1262,50 @@ activePopup.setMap(revisitMap);
 
   if (status) {
 
-    if (addressCount === 0) {
+    status.textContent = "";
+    status.style.display = "none";
 
-      status.textContent = "등록된 주소가 없습니다.";
+    const popup = document.createElement("div");
 
-    } else {
+    popup.style.position = "fixed";
+    popup.style.top = "75px";
+    popup.style.left = "50%";
+    popup.style.transform = "translateX(-50%)";
+    popup.style.background = "#ffffff";
+    popup.style.color = "#253443";
+    popup.style.padding = "12px 38px 12px 16px";
+    popup.style.borderRadius = "8px";
+    popup.style.boxShadow = "0 2px 10px rgba(0,0,0,0.25)";
+    popup.style.fontSize = "14px";
+    popup.style.fontWeight = "700";
+    popup.style.zIndex = "9999";
+    popup.style.whiteSpace = "nowrap";
 
-      status.textContent =
-        "전체 주소 " + addressCount +
-        "개 중 지도 표시 " + successCount + "개";
-    }
+    popup.textContent =
+      addressCount === 0
+        ? "등록된 주소가 없습니다."
+        : "전체 주소 " + addressCount +
+          "개 중 지도 표시 " + successCount + "개";
+
+    const closeButton = document.createElement("button");
+
+    closeButton.textContent = "×";
+    closeButton.style.position = "absolute";
+    closeButton.style.right = "7px";
+    closeButton.style.top = "3px";
+    closeButton.style.border = "none";
+    closeButton.style.background = "transparent";
+    closeButton.style.fontSize = "22px";
+    closeButton.style.color = "#555555";
+    closeButton.style.cursor = "pointer";
+
+    closeButton.addEventListener("click", function () {
+      popup.remove();
+    });
+
+    popup.appendChild(closeButton);
+    document.body.appendChild(popup);
+   
   }
 
   setTimeout(function () {
