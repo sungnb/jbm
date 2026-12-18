@@ -1258,7 +1258,8 @@ activeRevisitPopup = new kakao.maps.CustomOverlay({
   position: position,
   content: popup,
   yAnchor: 1.3,
-  zIndex: 20
+  zIndex: 20,
+  clickable: true
 });
 
 activeRevisitPopup.setMap(revisitMap);
