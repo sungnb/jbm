@@ -1061,10 +1061,7 @@ async function renderRevisitMap(records) {
       position,
       function () {
 
-        if (activePopup) {
-          activePopup.setMap(null);
-          activePopup = null;
-        }
+      closeRevisitPopup();
 
         const popup = document.createElement("div");
 
@@ -1093,8 +1090,8 @@ async function renderRevisitMap(records) {
         closeButton.style.cursor = "pointer";
 
         closeButton.addEventListener("click", function () {
-          closeMapPopup();
-        });
+  closeRevisitPopup();
+});
 
         popup.appendChild(closeButton);
 
@@ -1246,14 +1243,14 @@ routeButtons.appendChild(
 
 popup.appendChild(routeButtons);
 
-activePopup = new kakao.maps.CustomOverlay({
+activeRevisitPopup = new kakao.maps.CustomOverlay({
   position: position,
   content: popup,
   yAnchor: 1.3,
   zIndex: 20
 });
 
-activePopup.setMap(revisitMap);
+activeRevisitPopup.setMap(revisitMap);
       }
     );
 
