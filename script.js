@@ -899,13 +899,13 @@ function createNumberIcon(number, position, onClick) {
 
   content.textContent = number;
 
-  content.style.width = "18px";
-  content.style.height = "18px";
+  content.style.width = "22px";
+  content.style.height = "22px";
   content.style.borderRadius = "50%";
   content.style.background = "#234563";
   content.style.border = "1px solid #ffffff";
   content.style.color = "#ffffff";
-  content.style.fontSize = "12px";
+  content.style.fontSize = "16px";
   content.style.fontWeight = "700";
   content.style.display = "flex";
   content.style.alignItems = "center";
