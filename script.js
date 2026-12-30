@@ -1790,22 +1790,6 @@ memoInput.id = "editOwnerMemo";
 
       try {
 
-        // 기존 방문 기록은 그대로 보존
-        const visits = [];
-
-       for (let i = 10; i < record.length; i++) {
-
-          const visitValue = String(record[i] || "").trim();
-
-          if (!visitValue) continue;
-
-          const parts = visitValue.split(/\r?\n/);
-
-          visits.push({
-            date: parts.shift().trim(),
-            content: parts.join("\n").trim()
-          });
-        }
 
         // 사진 변환
         let photoData = "";
@@ -1847,10 +1831,7 @@ memoInput.id = "editOwnerMemo";
           ownerPhone: phoneInput.value,
           ownerMemo: memoInput.value,
 
-          // 기존 방문 기록 유지
-          visits: visits,
-
-          photo: photoData
+         photo: photoData
         };
 
         const response = await fetch(SCRIPT_URL, {
