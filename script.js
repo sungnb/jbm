@@ -853,8 +853,7 @@ function getAddressCoordinates(address) {
       .trim()
       .replace(/\s+/g, " ");
 
-    const searchAddress =
-      "서울특별시 성북구 " + normalizedAddress;
+   const searchAddress = normalizedAddress;
 
     kakaoGeocoder.addressSearch(
       searchAddress,
